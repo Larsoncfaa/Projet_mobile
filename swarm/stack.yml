@@ -1,0 +1,288 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    configs:
+      - source: mobility_schema
+        target: /docker-entrypoint-initdb.d/10-init.sql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [storage, processing]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      placement:
+        constraints: [node.labels.storage == true]
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z
+    command: ["/bin/sh", "-c", "export MINIO_ROOT_USER=\"$(cat /run/secrets/minio_access_key)\" MINIO_ROOT_PASSWORD=\"$(cat /run/secrets/minio_secret_key)\"; exec minio server /data --console-address :9001"]
+    secrets: [minio_access_key, minio_secret_key]
+    volumes:
+      - miniodata:/data
+    networks: [storage, processing]
+    deploy:
+      placement:
+        constraints: [node.labels.storage == true]
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  ingest:
+    image: ${REGISTRY:-registry.local:5000}/mobility-ingest:${IMAGE_TAG:-1.0.0}
+    environment: &app_environment
+      STORAGE_MODE: service
+      MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MINIO_BUCKET: ${MINIO_BUCKET:-raw}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      MIN_FARE: ${MIN_FARE:-0}
+      MAX_FARE: ${MAX_FARE:-500}
+      MAX_DURATION_MIN: ${MAX_DURATION_MIN:-180}
+      BATCH_SIZE: ${BATCH_SIZE:-50000}
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+      MODEL_THREADS: ${MODEL_THREADS:-3}
+      MODEL_VERSION: ${MODEL_VERSION:-hgb-weekly-v1}
+      FORECAST_ORIGIN: ${FORECAST_ORIGIN:-2025-04-01}
+      DATA_DIR: /opt/mobility/data
+      RESULTS_DIR: /opt/mobility/results
+      TMPDIR: /tmp/mobility
+    secrets: [postgres_password, minio_access_key, minio_secret_key]
+    configs:
+      - source: cleaning_bounds
+        target: /run/configs/cleaning_bounds.env
+      - source: taxi_zones_config
+        target: /run/configs/taxi_zones_config.env
+    networks: [processing]
+    deploy:
+      replicas: 0
+      placement:
+        constraints: [node.labels.compute == true]
+      restart_policy:
+        condition: none
+    command: ["python", "-m", "mobility.ingest"]
+
+  clean:
+    image: ${REGISTRY:-registry.local:5000}/mobility-clean:${IMAGE_TAG:-1.0.0}
+    environment: *app_environment
+    secrets: [postgres_password, minio_access_key, minio_secret_key]
+    configs:
+      - source: cleaning_bounds
+        target: /run/configs/cleaning_bounds.env
+      - source: taxi_zones_config
+        target: /run/configs/taxi_zones_config.env
+    networks: [processing]
+    deploy:
+      replicas: 0
+      placement:
+        constraints: [node.labels.compute == true]
+        preferences:
+          - spread: node.id
+      resources:
+        reservations:
+          cpus: "1.0"
+          memory: 2G
+        limits:
+          cpus: "3.0"
+          memory: 6G
+      restart_policy:
+        condition: none
+    command: ["python", "-m", "mobility.clean"]
+
+  aggregate:
+    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    environment:
+      <<: *app_environment
+      AGG_SCHEMA: blue
+    secrets: [postgres_password]
+    configs:
+      - source: cleaning_bounds
+        target: /run/configs/cleaning_bounds.env
+      - source: taxi_zones_config
+        target: /run/configs/taxi_zones_config.env
+    networks: [processing]
+    deploy:
+      replicas: 0
+      placement:
+        constraints: [node.labels.compute == true]
+        preferences:
+          - spread: node.id
+      resources:
+        reservations:
+          cpus: "1.0"
+          memory: 2G
+        limits:
+          cpus: "3.0"
+          memory: 6G
+      restart_policy:
+        condition: none
+    command: ["python", "-m", "mobility.aggregate"]
+
+  aggregate-green:
+    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    environment:
+      <<: *app_environment
+      AGG_SCHEMA: green
+    secrets: [postgres_password]
+    configs:
+      - source: cleaning_bounds
+        target: /run/configs/cleaning_bounds.env
+      - source: taxi_zones_config
+        target: /run/configs/taxi_zones_config.env
+    networks: [processing]
+    deploy:
+      replicas: 0
+      placement:
+        constraints: [node.labels.compute == true]
+      resources:
+        reservations:
+          cpus: "1.0"
+          memory: 2G
+        limits:
+          cpus: "3.0"
+          memory: 6G
+      restart_policy:
+        condition: none
+    command: ["python", "-m", "mobility.aggregate"]
+
+  train:
+    image: ${REGISTRY:-registry.local:5000}/mobility-train:${IMAGE_TAG:-1.0.0}
+    environment:
+      <<: *app_environment
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+    secrets: [postgres_password]
+    configs:
+      - source: cleaning_bounds
+        target: /run/configs/cleaning_bounds.env
+      - source: taxi_zones_config
+        target: /run/configs/taxi_zones_config.env
+    networks: [processing]
+    deploy:
+      replicas: 0
+      placement:
+        constraints: [node.labels.compute == true]
+        preferences:
+          - spread: node.id
+      resources:
+        reservations:
+          cpus: "2.0"
+          memory: 4G
+        limits:
+          cpus: "4.0"
+          memory: 10G
+      restart_policy:
+        condition: none
+    command: ["python", "-m", "mobility.train"]
+
+  dashboard:
+    image: ${REGISTRY:-registry.local:5000}/mobility-dashboard:${IMAGE_TAG:-1.0.0}
+    environment:
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      TMPDIR: /tmp/mobility
+    secrets: [postgres_password]
+    networks: [web, storage]
+    ports:
+      - target: 8501
+        published: 8501
+        protocol: tcp
+        mode: ingress
+    deploy:
+      replicas: 2
+      placement:
+        constraints: [node.labels.compute == true]
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        failure_action: pause
+        order: stop-first
+      resources:
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+        limits:
+          cpus: "1.0"
+          memory: 1G
+      restart_policy:
+        condition: on-failure
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--path.rootfs=/rootfs"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks: [web]
+    ports:
+      - target: 9100
+        published: 9100
+        protocol: tcp
+        mode: host
+    deploy:
+      mode: global
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+networks:
+  storage:
+    driver: overlay
+    attachable: true
+  processing:
+    driver: overlay
+    attachable: true
+  web:
+    driver: overlay
+    attachable: true
+
+volumes:
+  pgdata:
+  miniodata:
+
+secrets:
+  postgres_password:
+    external: true
+  minio_access_key:
+    external: true
+  minio_secret_key:
+    external: true
+
+configs:
+  cleaning_bounds:
+    external: true
+  taxi_zones_config:
+    external: true
+  mobility_schema:
+    external: true
