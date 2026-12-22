@@ -1,0 +1,351 @@
+# Network purpose: storage hosts PostgreSQL and MinIO; processing contains Airflow
+# and pipeline containers, and also joins those stores because jobs must reach
+# them. web contains only the dashboard and Jupyter; the dashboard additionally
+# joins storage for SQL access, while Jupyter cannot reach either data service.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./role1-mobilite/sql/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    networks: [storage, processing]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+    volumes:
+      - miniodata:/data
+    networks: [storage, processing]
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  minio-init:
+    image: quay.io/minio/mc:RELEASE.2025-02-21T16-00-46Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+      MINIO_BUCKET: ${MINIO_BUCKET:-raw}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" && mc mb --ignore-existing "local/$$MINIO_BUCKET"
+    networks: [processing]
+    restart: "no"
+
+  airflow-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: ${AIRFLOW_DB_USER:-airflow}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}
+    volumes:
+      - airflow_pgdata:/var/lib/postgresql/data
+    networks: [processing]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  airflow-init:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+    environment:
+      <<: &airflow-environment
+        AIRFLOW__CORE__EXECUTOR: LocalExecutor
+        AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+        AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Set AIRFLOW_FERNET_KEY in .env}
+        AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD}@airflow-postgres/airflow
+        AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:?Set AIRFLOW_WEBSERVER_SECRET_KEY in .env}
+      AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:?Set AIRFLOW_ADMIN_USERNAME in .env}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}
+      AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:?Set AIRFLOW_ADMIN_EMAIL in .env}
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        if ! airflow users list --output json | grep -Fq "\"username\": \"$$AIRFLOW_ADMIN_USERNAME\""; then
+          airflow users create --username "$$AIRFLOW_ADMIN_USERNAME" --password "$$AIRFLOW_ADMIN_PASSWORD" --firstname Mobility --lastname Admin --role Admin --email "$$AIRFLOW_ADMIN_EMAIL"
+        fi
+    volumes:
+      - airflow_logs:/opt/airflow/logs
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./role1-mobilite/data/raw:/opt/reference:ro
+    networks: [processing]
+    restart: "no"
+
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    environment: *airflow-environment
+    command: ["airflow", "webserver"]
+    volumes:
+      - airflow_logs:/opt/airflow/logs
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./role1-mobilite/data/raw:/opt/reference:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [processing]
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  airflow-scheduler:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      <<: *airflow-environment
+      REGISTRY: ${REGISTRY:-registry.local:5000}
+      IMAGE_TAG: ${IMAGE_TAG:-1.0.0}
+      DOCKER_NETWORK: ${COMPOSE_PROJECT_NAME:-mobility}_processing
+      STORAGE_MODE: ${STORAGE_MODE:-service}
+      MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY in .env}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in .env}
+      MINIO_BUCKET: ${MINIO_BUCKET:-raw}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      DATABASE_URL: ${DATABASE_URL:-}
+      MIN_FARE: ${MIN_FARE:-0}
+      MAX_FARE: ${MAX_FARE:-500}
+      MAX_DURATION_MIN: ${MAX_DURATION_MIN:-180}
+      BATCH_SIZE: ${BATCH_SIZE:-50000}
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+      MODEL_THREADS: ${MODEL_THREADS:-3}
+      MODEL_VERSION: ${MODEL_VERSION:-hgb-weekly-v1}
+      FORECAST_ORIGIN: ${FORECAST_ORIGIN:-2025-04-01}
+      INPUT_DIR: ${INPUT_DIR:-}
+      DATA_DIR: ${DATA_DIR:-/opt/mobility/data}
+      RESULTS_DIR: ${RESULTS_DIR:-/opt/mobility/results}
+    volumes:
+      - airflow_logs:/opt/airflow/logs
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./role1-mobilite/data/raw:/opt/reference:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [processing]
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    image: ${REGISTRY:-registry.local:5000}/mobility-dashboard:${IMAGE_TAG:-1.0.0}
+    environment:
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      DATABASE_URL: ${DATABASE_URL:-}
+      TMPDIR: /tmp/mobility
+    networks: [web, storage]
+    ports: ["8501:8501"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  jupyter:
+    image: quay.io/jupyter/scipy-notebook:2024-12-09
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Set JUPYTER_TOKEN in .env}
+    volumes:
+      - ./role1-mobilite/data/raw:/home/jovyan/reference:ro
+      - ./role1-mobilite/results:/home/jovyan/results:ro
+    networks: [web]
+    ports: ["8888:8888"]
+    command: ["start-notebook.py", "--ServerApp.ip=0.0.0.0", "--ServerApp.port=8888"]
+    restart: unless-stopped
+
+  ingest:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ingest
+    image: ${REGISTRY:-registry.local:5000}/mobility-ingest:${IMAGE_TAG:-1.0.0}
+    profiles: ["pipeline"]
+    environment: &pipeline-environment
+      STORAGE_MODE: ${STORAGE_MODE:-service}
+      MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY in .env}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in .env}
+      MINIO_BUCKET: ${MINIO_BUCKET:-raw}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-mobility}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      DATABASE_URL: ${DATABASE_URL:-}
+      MIN_FARE: ${MIN_FARE:-0}
+      MAX_FARE: ${MAX_FARE:-500}
+      MAX_DURATION_MIN: ${MAX_DURATION_MIN:-180}
+      BATCH_SIZE: ${BATCH_SIZE:-50000}
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+      MODEL_THREADS: ${MODEL_THREADS:-3}
+      MODEL_VERSION: ${MODEL_VERSION:-hgb-weekly-v1}
+      FORECAST_ORIGIN: ${FORECAST_ORIGIN:-2025-04-01}
+      INPUT_DIR: ${INPUT_DIR:-}
+      DATA_DIR: ${DATA_DIR:-/opt/mobility/data}
+      RESULTS_DIR: /opt/mobility/results
+      TMPDIR: /tmp/mobility
+    volumes:
+      - ./role1-mobilite/data/raw:/opt/reference:ro
+    tmpfs:
+      - /tmp/mobility:rw,noexec,nosuid,size=2g,uid=10001,gid=10001
+    networks: [processing]
+    depends_on:
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  clean:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.clean
+    image: ${REGISTRY:-registry.local:5000}/mobility-clean:${IMAGE_TAG:-1.0.0}
+    profiles: ["pipeline"]
+    environment: *pipeline-environment
+    volumes:
+      - ./role1-mobilite/data/raw:/opt/reference:ro
+    tmpfs:
+      - /tmp/mobility:rw,noexec,nosuid,size=2g,uid=10001,gid=10001
+    networks: [processing]
+    depends_on:
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  aggregate-blue:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.aggregate
+    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    profiles: ["pipeline"]
+    environment:
+      <<: *pipeline-environment
+      AGG_SCHEMA: blue
+    tmpfs:
+      - /tmp/mobility:rw,noexec,nosuid,size=1g,uid=10001,gid=10001
+    networks: [processing]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  aggregate-green:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.aggregate
+    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    profiles: ["pipeline"]
+    environment:
+      <<: *pipeline-environment
+      AGG_SCHEMA: green
+    tmpfs:
+      - /tmp/mobility:rw,noexec,nosuid,size=1g,uid=10001,gid=10001
+    networks: [processing]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    image: ${REGISTRY:-registry.local:5000}/mobility-train:${IMAGE_TAG:-1.0.0}
+    profiles: ["pipeline"]
+    environment:
+      <<: *pipeline-environment
+      AGG_SCHEMA: ${AGG_SCHEMA:-blue}
+    volumes:
+      - ./role1-mobilite/results:/opt/mobility/results
+    tmpfs:
+      - /tmp/mobility:rw,noexec,nosuid,size=4g,uid=10001,gid=10001
+    networks: [processing]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  pgdata:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_pgdata
+  miniodata:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_miniodata
+  airflow_pgdata:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_airflow_pgdata
+  airflow_logs:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_airflow_logs
+
+networks:
+  storage:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_storage
+    driver: bridge
+  processing:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_processing
+    driver: bridge
+  web:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_web
+    driver: bridge
