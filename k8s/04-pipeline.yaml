@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: pipeline-daily, namespace: mobility}
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: {labels: {role: pipeline}}
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+          initContainers:
+            - name: ingest
+              image: registry.local:5000/mobility-ingest:1.0.0
+              envFrom: &env
+                - configMapRef: {name: app-config}
+                - secretRef: {name: db-secret}
+                - secretRef: {name: minio-app}
+              resources:
+                requests: {cpu: 250m, memory: 256Mi}
+                limits: {cpu: "2", memory: 1Gi}
+              volumeMounts: &tmp
+                - {name: tmp, mountPath: /tmp/mobility}
+            - name: clean
+              image: registry.local:5000/mobility-clean:1.0.0
+              envFrom: *env
+              resources:
+                requests: {cpu: 250m, memory: 512Mi}
+                limits: {cpu: "2", memory: 2Gi}
+              volumeMounts: *tmp
+            - name: aggregate-blue
+              image: registry.local:5000/mobility-aggregate:1.0.0
+              envFrom: *env
+              env: [{name: AGG_SCHEMA, value: blue}]
+              resources:
+                requests: {cpu: 250m, memory: 256Mi}
+                limits: {cpu: "2", memory: 1Gi}
+              volumeMounts: *tmp
+          containers:
+            - name: aggregate-green
+              image: registry.local:5000/mobility-aggregate:1.0.0
+              envFrom: *env
+              env: [{name: AGG_SCHEMA, value: green}]
+              resources:
+                requests: {cpu: 250m, memory: 256Mi}
+                limits: {cpu: "2", memory: 1Gi}
+              volumeMounts: *tmp
+          volumes:
+            - name: tmp
+              emptyDir: {sizeLimit: 4Gi}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: train-weekly, namespace: mobility}
+spec:
+  schedule: "0 4 * * 0"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: {labels: {role: pipeline}}
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+          containers:
+            - name: train
+              image: registry.local:5000/mobility-train:1.0.0
+              envFrom:
+                - configMapRef: {name: app-config}
+                - secretRef: {name: db-secret}
+                - secretRef: {name: minio-app}
+              env: [{name: AGG_SCHEMA, value: blue}]
+              resources:
+                requests: {cpu: 250m, memory: 1Gi}
+                limits: {cpu: "2", memory: 3Gi}
+              volumeMounts:
+                - {name: tmp, mountPath: /tmp/mobility}
+                - {name: results, mountPath: /opt/mobility/results}
+          volumes:
+            - name: tmp
+              emptyDir: {sizeLimit: 4Gi}
+            - name: results
+              persistentVolumeClaim: {claimName: train-results}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: train-results, namespace: mobility}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
