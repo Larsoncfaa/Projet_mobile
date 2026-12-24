@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z
+    image: netvark/minio:20260213
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
@@ -32,7 +32,7 @@ services:
     networks: [storage, processing]
     ports:
       - "9000:9000"
-      - "9001:9001"
+      - "9002:9001"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 10s
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   minio-init:
-    image: quay.io/minio/mc:RELEASE.2025-02-21T16-00-46Z
+    image: netvark/mc:latest
     depends_on:
       minio:
         condition: service_healthy
@@ -124,7 +124,7 @@ services:
       - ./role1-mobilite/data/raw:/opt/reference:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [processing]
-    ports: ["8080:8080"]
+    ports: ["8089:8080"]
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
       interval: 30s
@@ -171,6 +171,7 @@ services:
       INPUT_DIR: ${INPUT_DIR:-}
       DATA_DIR: ${DATA_DIR:-/opt/mobility/data}
       RESULTS_DIR: ${RESULTS_DIR:-/opt/mobility/results}
+    command: ["airflow", "scheduler"]
     volumes:
       - airflow_logs:/opt/airflow/logs
       - ./airflow/dags:/opt/airflow/dags:ro
