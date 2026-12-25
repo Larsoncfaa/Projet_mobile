@@ -1,0 +1,16 @@
+{
+  "difference_tolerance": [
+    {
+      "significant_differences": 0,
+      "max_duration_delta": 3.197442310920451e-14,
+      "max_fare_delta": 3.375077994860476e-14
+    }
+  ],
+  "green_tip": [
+    {
+      "rows_with_tip": 315546,
+      "min": 0,
+      "max": 162
+    }
+  ]
+}

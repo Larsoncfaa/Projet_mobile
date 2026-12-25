@@ -1,0 +1,41 @@
+{
+  "failed_worker": "mobility-defense-w1",
+  "replacement_worker": "mobility-defense-w2",
+  "checkpoint_before": 13,
+  "checkpoint_after": 60,
+  "seconds_to_completion": 70.06,
+  "managers_during_failure": [
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m1",
+      "ID": "62uj5qpdxv3r8hl9t6wrncdvt",
+      "ManagerStatus": "Leader",
+      "Self": true,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m2",
+      "ID": "e5bs2pa4epno4ckw70y9sg76o",
+      "ManagerStatus": "Reachable",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m3",
+      "ID": "j5dcayusjjb3y43kufi43iqp4",
+      "ManagerStatus": "Reachable",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    }
+  ],
+  "data_loss": false,
+  "synthetic_checkpoint_not_full_nyc_pipeline": true
+}

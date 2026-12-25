@@ -1,0 +1,7 @@
+{
+  "pod_http_before": 200,
+  "service_http_client_ip_affinity_before": "timeout",
+  "service_http_without_affinity_after": 200,
+  "network_policies_unchanged": true,
+  "data_unchanged": true
+}

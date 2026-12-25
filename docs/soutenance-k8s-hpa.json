@@ -1,0 +1,41 @@
+{
+  "replicas_before": 2,
+  "replicas_peak": 5,
+  "replicas_after": 2,
+  "metrics": [
+    {
+      "resource": {
+        "current": {
+          "averageUtilization": 10,
+          "averageValue": "10m"
+        },
+        "name": "cpu"
+      },
+      "type": "Resource"
+    }
+  ],
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-25T16:45:55Z",
+      "message": "the HPA controller was able to update the target scale to 2",
+      "reason": "SucceededRescale",
+      "status": "True",
+      "type": "AbleToScale"
+    },
+    {
+      "lastTransitionTime": "2026-12-25T16:46:56Z",
+      "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+      "reason": "ValidMetricFound",
+      "status": "True",
+      "type": "ScalingActive"
+    },
+    {
+      "lastTransitionTime": "2026-12-25T17:00:02Z",
+      "message": "the desired replica count is less than the minimum replica count",
+      "reason": "TooFewReplicas",
+      "status": "True",
+      "type": "ScalingLimited"
+    }
+  ],
+  "load": "bounded 100-second CPU process in one dashboard Pod; real metrics, no fabricated values"
+}

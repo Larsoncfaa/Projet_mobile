@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-25T17:44:11.252442+00:00",
+  "production_stateful_containers": [
+    {
+      "name": "mobility-postgres-1",
+      "same_id_and_started_at": true,
+      "running": true
+    },
+    {
+      "name": "mobility-minio-1",
+      "same_id_and_started_at": true,
+      "running": true
+    },
+    {
+      "name": "mobility-airflow-postgres-1",
+      "same_id_and_started_at": true,
+      "running": true
+    }
+  ],
+  "production_rows": {
+    "clean": 10628641,
+    "blue": 315546,
+    "green": 315546,
+    "forecasts": 44520
+  },
+  "dashboard_queries_succeeded": 41,
+  "no_existing_persistent_volume_deleted": true
+}

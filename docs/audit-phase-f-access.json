@@ -1,0 +1,223 @@
+[
+  {
+    "test": "DNS pipeline",
+    "passed": true,
+    "detail": {
+      "dns": true
+    }
+  },
+  {
+    "test": "DNS dashboard",
+    "passed": true,
+    "detail": {
+      "dns": true
+    }
+  },
+  {
+    "test": "DNS jupyter",
+    "passed": true,
+    "detail": {
+      "dns": true
+    }
+  },
+  {
+    "test": "DNS untrusted",
+    "passed": true,
+    "detail": {
+      "dns": true
+    }
+  },
+  {
+    "test": "PostgreSQL pipeline SELECT",
+    "passed": true,
+    "detail": {
+      "select": true
+    }
+  },
+  {
+    "test": "PostgreSQL dashboard SELECT",
+    "passed": true,
+    "detail": {
+      "select": true
+    }
+  },
+  {
+    "test": "PostgreSQL pipeline WRITE",
+    "passed": true,
+    "detail": {
+      "write": true
+    }
+  },
+  {
+    "test": "PostgreSQL dashboard WRITE denied",
+    "passed": true,
+    "detail": {
+      "denied": true,
+      "sqlstate": "25006"
+    }
+  },
+  {
+    "test": "Existing schema compatibility pipeline",
+    "passed": true,
+    "detail": {
+      "schema_initialization": true
+    }
+  },
+  {
+    "test": "Existing schema compatibility train",
+    "passed": true,
+    "detail": {
+      "schema_initialization": true
+    }
+  },
+  {
+    "test": "PostgreSQL jupyter network denied",
+    "passed": true,
+    "detail": {
+      "blocked": true,
+      "reason": "network timeout"
+    }
+  },
+  {
+    "test": "PostgreSQL untrusted network denied",
+    "passed": true,
+    "detail": {
+      "blocked": true,
+      "reason": "network timeout"
+    }
+  },
+  {
+    "test": "MinIO pipeline PUT GET",
+    "passed": true,
+    "detail": {
+      "write": true,
+      "read": true
+    }
+  },
+  {
+    "test": "MinIO Jupyter GET",
+    "passed": true,
+    "detail": {
+      "read": true
+    }
+  },
+  {
+    "test": "MinIO Jupyter PUT denied",
+    "passed": true,
+    "detail": {
+      "denied": true,
+      "code": "AccessDenied"
+    }
+  },
+  {
+    "test": "MinIO pipeline DELETE denied",
+    "passed": true,
+    "detail": {
+      "denied": true,
+      "code": "AccessDenied"
+    }
+  },
+  {
+    "test": "Pipeline TLC allowlisted HTTPS HEAD",
+    "passed": true,
+    "detail": {
+      "allowed": true,
+      "status": 200
+    }
+  },
+  {
+    "test": "Pipeline other HTTPS domain denied",
+    "passed": true,
+    "detail": {
+      "denied": true
+    }
+  },
+  {
+    "test": "Pipeline direct public HTTPS denied",
+    "passed": true,
+    "detail": {
+      "blocked": true
+    }
+  },
+  {
+    "test": "Monitoring internal NetworkPolicy",
+    "passed": true,
+    "detail": {
+      "state": 200,
+      "cadvisor": 200,
+      "resource": 200,
+      "alloy": 200
+    }
+  },
+  {
+    "test": "RBAC pipeline get secrets",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC pipeline create pods",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC dashboard get pods",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC jupyter get secrets",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC alloy-k8s get pods/log",
+    "passed": true,
+    "detail": {
+      "answer": true,
+      "expected": true
+    }
+  },
+  {
+    "test": "RBAC alloy-k8s get secrets",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC kube-state-metrics list jobs.batch",
+    "passed": true,
+    "detail": {
+      "answer": true,
+      "expected": true
+    }
+  },
+  {
+    "test": "RBAC kubelet-metrics get nodes/proxy",
+    "passed": true,
+    "detail": {
+      "answer": false,
+      "expected": false
+    }
+  },
+  {
+    "test": "RBAC scoped node metrics",
+    "passed": true,
+    "detail": {
+      "answer": "yes"
+    }
+  }
+]

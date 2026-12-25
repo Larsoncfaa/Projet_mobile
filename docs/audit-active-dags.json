@@ -1,0 +1,155 @@
+{
+  "import_errors": {},
+  "dags": {
+    "mobility_q1_pipeline": {
+      "cron": "0 2 * * *",
+      "paused": false,
+      "max_active_runs": 1,
+      "tasks": [
+        "schema_ready",
+        "ingest",
+        "clean",
+        "aggregate_blue",
+        "aggregate_green"
+      ],
+      "next_run": "2026-12-25 02:00:00+00:00",
+      "next_create_after": "2026-12-26 02:00:00+00:00"
+    },
+    "mobility_weekly_train": {
+      "cron": "0 4 * * 0",
+      "paused": false,
+      "max_active_runs": 1,
+      "tasks": [
+        "wait_daily_success",
+        "train"
+      ],
+      "next_run": "2026-12-20 04:00:00+00:00",
+      "next_create_after": "2026-12-27 04:00:00+00:00"
+    }
+  },
+  "runs": [
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "state": "success",
+      "logical_date": "2026-12-25 15:58:36+00:00"
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "manual__2026-12-24T20:00:47.425103+00:00",
+      "state": "success",
+      "logical_date": "2026-12-24 20:00:47.425103+00:00"
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "manual__2026-12-24T19:14:18.370929+00:00",
+      "state": "success",
+      "logical_date": "2026-12-24 19:14:18.370929+00:00"
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "manual__2026-12-24T15:21:19+00:00",
+      "state": "success",
+      "logical_date": "2026-12-24 15:21:19+00:00"
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "state": "success",
+      "logical_date": "2026-12-24 02:00:00+00:00"
+    },
+    {
+      "dag": "mobility_weekly_train",
+      "run_id": "scheduled__2026-12-13T04:00:00+00:00",
+      "state": "success",
+      "logical_date": "2026-12-13 04:00:00+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "task": "aggregate_green",
+      "state": "success",
+      "duration": 65.081165
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "task": "clean",
+      "state": "success",
+      "duration": 17.655163
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "task": "aggregate_blue",
+      "state": "success",
+      "duration": 85.478398
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "task": "schema_ready",
+      "state": "success",
+      "duration": 5.558401
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "task": "ingest",
+      "state": "success",
+      "duration": 10.609261
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "task": "aggregate_blue",
+      "state": "success",
+      "duration": 6.775505
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "audit_1_2_0_daily",
+      "task": "aggregate_green",
+      "state": "success",
+      "duration": 6.616195
+    },
+    {
+      "dag": "mobility_weekly_train",
+      "run_id": "scheduled__2026-12-13T04:00:00+00:00",
+      "task": "wait_daily_success",
+      "state": "success",
+      "duration": 0.64612
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "task": "ingest",
+      "state": "success",
+      "duration": 122.243091
+    },
+    {
+      "dag": "mobility_weekly_train",
+      "run_id": "scheduled__2026-12-13T04:00:00+00:00",
+      "task": "train",
+      "state": "success",
+      "duration": 39.228376
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "task": "schema_ready",
+      "state": "success",
+      "duration": 8.004191
+    },
+    {
+      "dag": "mobility_q1_pipeline",
+      "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+      "task": "clean",
+      "state": "success",
+      "duration": 1056.753822
+    }
+  ],
+  "dag_sha256": "46356123f0a82a79843946d1620016112a287bc99b99ff3ea7cb4ca5bbfe50c1"
+}

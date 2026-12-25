@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+  namespace: mobility
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: dashboard
+  template:
+    metadata:
+      labels:
+        app: dashboard
+        role: dashboard
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+      - name: dashboard
+        image: mobility-registry:5000/mobility-dashboard:1.2.0
+        ports:
+        - containerPort: 8501
+        envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: db-dashboard
+        env:
+        - name: AGG_SCHEMA
+          value: blue
+        readinessProbe:
+          httpGet:
+            path: /_stcore/health
+            port: 8501
+        livenessProbe:
+          httpGet:
+            path: /_stcore/health
+            port: 8501
+          initialDelaySeconds: 30
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - python
+              - -c
+              - import time;time.sleep(5)
+      serviceAccountName: dashboard
+      automountServiceAccountToken: false
+  replicas: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard
+  namespace: mobility
+spec:
+  type: ClusterIP
+  sessionAffinity: None
+  selector:
+    app: dashboard
+  ports:
+  - port: 8501
+    targetPort: 8501
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: dashboard
+  namespace: mobility
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: dashboard
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: soutenance-dashboard-client
+  namespace: mobility
+spec:
+  podSelector:
+    matchLabels:
+      role: demo-client
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: dashboard
+    ports:
+    - protocol: TCP
+      port: 8501
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: soutenance-dashboard-ingress
+  namespace: mobility
+spec:
+  podSelector:
+    matchLabels:
+      app: dashboard
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          role: demo-client
+    ports:
+    - protocol: TCP
+      port: 8501

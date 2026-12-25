@@ -22,6 +22,21 @@ def backup():
  with (out/'mobility.dump').open('wb') as f:
   p=subprocess.run(['docker','exec','mobility-postgres-1','sh','-c','pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc --no-owner --no-acl'],stdout=f,stderr=subprocess.PIPE)
  if p.returncode:raise RuntimeError('Online pg_dump failed; no active service was stopped')
+ # Include Airflow metadata and durable task/model files in the daily backup.
+ # Never tar a live PostgreSQL data directory: use a consistent pg_dump instead.
+ supplements=[]
+ with (out/'airflow.dump').open('wb') as f:
+  p=subprocess.run(['docker','exec','mobility-airflow-postgres-1','sh','-c','pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc --no-owner --no-acl'],stdout=f,stderr=subprocess.PIPE)
+ if p.returncode:raise RuntimeError('Airflow metadata pg_dump failed')
+ airflow_runs=sql('mobility-airflow-postgres-1',"SELECT COALESCE(json_agg(t ORDER BY id),'[]'::json) FROM (SELECT id,dag_id,run_id,state FROM dag_run) t;")
+ supplements.append({'name':'airflow.dump','sha256':sha(out/'airflow.dump'),'bytes':(out/'airflow.dump').stat().st_size,'kind':'airflow-database','dag_runs':airflow_runs})
+ logvol=next(m['Name'] for m in inspect('mobility-airflow-scheduler-1')['Mounts'] if m['Destination']=='/opt/airflow/logs')
+ resultvol=env_of('mobility-airflow-scheduler-1').get('RESULTS_VOLUME','mobility_model_results')
+ for volume,label in [(logvol,'airflow-logs'),(resultvol,'model-results')]:
+  docker('volume','inspect',volume)
+  archive=out/(label+'.tar.gz')
+  docker('run','--rm','--network','none','--mount','type=volume,source='+volume+',target=/source,readonly','--mount','type=bind,source='+str(out)+',target=/out','--entrypoint','tar','postgres:16-alpine','-czf','/out/'+archive.name,'-C','/source','.',timeout=600)
+  supplements.append({'name':archive.name,'sha256':sha(archive),'bytes':archive.stat().st_size,'kind':label,'source_volume':volume})
  e=env_of('mobility-minio-1');s=client('http://127.0.0.1:9000',e['MINIO_ROOT_USER'],e['MINIO_ROOT_PASSWORD']);objects=[]
  for bucket in s.list_buckets()['Buckets']:
   name=bucket['Name']
@@ -33,7 +48,7 @@ def backup():
  with tarfile.open(out/'minio-objects.tar.gz','w:gz') as tar:
   for x in objects:tar.add(out/x['file'],arcname=x['file'])
  after=sql('mobility-postgres-1',SIGNATURE);assert before==after,'Source changed during backup; retain archive but do not certify it'
- manifest={'timestamp':stamp,'database_signature':before,'objects':objects,'dump_sha256':sha(out/'mobility.dump'),'s3_archive_sha256':sha(out/'minio-objects.tar.gz')}
+ manifest={'timestamp':stamp,'database_signature':before,'objects':objects,'dump_sha256':sha(out/'mobility.dump'),'s3_archive_sha256':sha(out/'minio-objects.tar.gz'),'supplements':supplements}
  (out/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8');(WORK/'latest-backup.txt').write_text(str(out),encoding='utf-8')
  print('Online backup complete: database stable, '+str(len(objects))+' S3 objects; all SHA-256 recorded.',flush=True);return out,manifest
 def wait_pg(name):

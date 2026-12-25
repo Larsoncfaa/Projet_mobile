@@ -1,0 +1,218 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pipeline-daily
+  namespace: mobility
+  labels:
+    soutenance-dataset: synthetic
+spec:
+  schedule: 0 2 * * *
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            role: pipeline
+            access-minio: 'true'
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+          initContainers:
+          - name: ingest
+            image: mobility-registry:5000/mobility-ingest:1.2.0
+            envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-pipeline
+            - secretRef:
+                name: minio-ingest
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: '2'
+                memory: 1Gi
+            volumeMounts: &id001
+            - name: tmp
+              mountPath: /tmp/mobility
+            env:
+            - name: MONTHS
+              value: 2025-01,2025-02,2025-03
+            - name: FORECAST_ORIGIN
+              value: '2025-04-01'
+            - name: MODEL_THREADS
+              value: '1'
+            - name: BATCH_SIZE
+              value: '2000'
+            - name: INPUT_DIR
+              value: /fixture-unavailable
+          - name: clean
+            image: mobility-registry:5000/mobility-clean:1.2.0
+            envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-pipeline
+            - secretRef:
+                name: minio-reader
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+              limits:
+                cpu: '2'
+                memory: 2Gi
+            volumeMounts: *id001
+            env:
+            - name: MONTHS
+              value: 2025-01,2025-02,2025-03
+            - name: FORECAST_ORIGIN
+              value: '2025-04-01'
+            - name: MODEL_THREADS
+              value: '1'
+            - name: BATCH_SIZE
+              value: '2000'
+            - name: INPUT_DIR
+              value: /fixture-unavailable
+          - name: aggregate-blue
+            image: mobility-registry:5000/mobility-aggregate:1.2.0
+            envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-pipeline
+            env:
+            - name: AGG_SCHEMA
+              value: blue
+            - name: MONTHS
+              value: 2025-01,2025-02,2025-03
+            - name: FORECAST_ORIGIN
+              value: '2025-04-01'
+            - name: MODEL_THREADS
+              value: '1'
+            - name: BATCH_SIZE
+              value: '2000'
+            - name: INPUT_DIR
+              value: /fixture-unavailable
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: '2'
+                memory: 1Gi
+            volumeMounts: *id001
+          containers:
+          - name: aggregate-green
+            image: mobility-registry:5000/mobility-aggregate:1.2.0
+            envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-pipeline
+            env:
+            - name: AGG_SCHEMA
+              value: green
+            - name: MONTHS
+              value: 2025-01,2025-02,2025-03
+            - name: FORECAST_ORIGIN
+              value: '2025-04-01'
+            - name: MODEL_THREADS
+              value: '1'
+            - name: BATCH_SIZE
+              value: '2000'
+            - name: INPUT_DIR
+              value: /fixture-unavailable
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: '2'
+                memory: 1Gi
+            volumeMounts: *id001
+          volumes:
+          - name: tmp
+            emptyDir:
+              sizeLimit: 4Gi
+          serviceAccountName: pipeline
+          automountServiceAccountToken: false
+  suspend: false
+  startingDeadlineSeconds: 300
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: train-weekly
+  namespace: mobility
+  labels:
+    soutenance-dataset: synthetic
+spec:
+  schedule: 0 4 * * 0
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            role: train
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+          containers:
+          - name: train
+            image: mobility-registry:5000/mobility-train:1.2.0
+            envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-train
+            env:
+            - name: AGG_SCHEMA
+              value: blue
+            - name: MONTHS
+              value: 2025-01,2025-02,2025-03
+            - name: FORECAST_ORIGIN
+              value: '2025-04-01'
+            - name: MODEL_THREADS
+              value: '1'
+            - name: BATCH_SIZE
+              value: '2000'
+            - name: INPUT_DIR
+              value: /fixture-unavailable
+            resources:
+              requests:
+                cpu: 250m
+                memory: 1Gi
+              limits:
+                cpu: '2'
+                memory: 3Gi
+            volumeMounts:
+            - name: tmp
+              mountPath: /tmp/mobility
+            - name: results
+              mountPath: /opt/mobility/results
+          volumes:
+          - name: tmp
+            emptyDir:
+              sizeLimit: 4Gi
+          - name: results
+            persistentVolumeClaim:
+              claimName: train-results
+          serviceAccountName: train
+          automountServiceAccountToken: false
+  suspend: false
+  startingDeadlineSeconds: 300

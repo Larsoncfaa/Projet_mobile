@@ -1,0 +1,96 @@
+[
+  {
+    "image": "registry.local:5000/mobility-ingest:1.0.0",
+    "id": "sha256:284017ac7fc17d643277a5d0329950dc1069e3cb9fb82fcd4a5b6e2151cafee5",
+    "size_bytes": 1482743424,
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.8.0",
+      "boto3": "1.45.5",
+      "psycopg": "3.3.10",
+      "matplotlib": "3.10.8",
+      "pytest": "9.2.0"
+    },
+    "os": [
+      "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "NAME=\"Debian GNU/Linux\"",
+      "VERSION_ID=\"13\""
+    ],
+    "source_hashes": {
+      "verify.py": "d98a5c5538fbf22564879f05f87bfb0b7ffa14ca6c9955f0fd6bc4a1cc855b34",
+      "clean.py": "2e604aa3b34683191b4ef82b5309a116af9587fcf2967dc923f213319e7cdfcf",
+      "figures.py": "b0287f72cf528c8e60fa72d332293d706250bcf72e3dd032992f3fdc2f1b4d29",
+      "ingest.py": "32dd897ae74dfbeda989a4bcc499932e22e65e26faef0375ac16b312cb626092",
+      "common.py": "650e191f10bf221e093983aec0be1d779003ca1c3b6c5eb2d12596b958051dfd",
+      "train.py": "99258fd4ce4dc0d3a035f926c2960716e02bf4e65aa87f713541b670d528f863",
+      "__init__.py": "72e927fa59916473751346a2b5242d3eb010ddb342dddf5f6d05e6137c54ac8a",
+      "aggregate.py": "bbb58c2b6aa38e798d97335b4863009ce0edf48a0b578466461180166a660093"
+    }
+  },
+  {
+    "image": "localhost:5001/mobility-ingest:1.1.0",
+    "id": "sha256:7c027dff1f04004b064661ea1170eb07cef960e4f24eb6e5e9032fde71e4aa21",
+    "size_bytes": 1491536013,
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.8.0",
+      "boto3": "1.45.5",
+      "psycopg": "3.3.10",
+      "matplotlib": "3.10.8",
+      "pytest": "9.2.0"
+    },
+    "os": [
+      "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"",
+      "NAME=\"Debian GNU/Linux\"",
+      "VERSION_ID=\"12\""
+    ],
+    "source_hashes": {
+      "verify.py": "d98a5c5538fbf22564879f05f87bfb0b7ffa14ca6c9955f0fd6bc4a1cc855b34",
+      "clean.py": "14fac436e009dba07fbfad3e48e1997fc9a232ceda5579987015d5b2ab93e9cf",
+      "schema.py": "fd820d9da6861e7f5052832231bd98c3de7cabdda0003ce1e7b09171bddcddc6",
+      "figures.py": "b0287f72cf528c8e60fa72d332293d706250bcf72e3dd032992f3fdc2f1b4d29",
+      "migrate.py": "33ff8434a98905b95934e03c926476e7fcfc923b347ce0ad3b9284da202a18ce",
+      "ingest.py": "32dd897ae74dfbeda989a4bcc499932e22e65e26faef0375ac16b312cb626092",
+      "common.py": "b6b7e3b5454441142e2091cdab190b20bceea3bf6470bdefe580edef8a31b5c0",
+      "train.py": "75fda46a5274e501811b6687ad7c7d90d0e2a899987fabb7f00817ed2402d787",
+      "__init__.py": "72e927fa59916473751346a2b5242d3eb010ddb342dddf5f6d05e6137c54ac8a",
+      "aggregate.py": "29d9c1820dc55ffe91e456215b1b92031a3f4c19d5a0c970631421e012bd89d8"
+    }
+  },
+  {
+    "image": "localhost:5001/mobility-ingest:1.1.1",
+    "id": "sha256:1ea2d72ce553f68bc812bf1a0631160b5a319ad569f6a5048a95b3795da9c74a",
+    "size_bytes": 1564416412,
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.8.0",
+      "boto3": "1.45.5",
+      "psycopg": "3.3.10",
+      "matplotlib": "3.10.8",
+      "pytest": "9.2.0"
+    },
+    "os": [
+      "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "NAME=\"Debian GNU/Linux\"",
+      "VERSION_ID=\"13\""
+    ],
+    "source_hashes": {
+      "verify.py": "d98a5c5538fbf22564879f05f87bfb0b7ffa14ca6c9955f0fd6bc4a1cc855b34",
+      "clean.py": "14fac436e009dba07fbfad3e48e1997fc9a232ceda5579987015d5b2ab93e9cf",
+      "schema.py": "fd820d9da6861e7f5052832231bd98c3de7cabdda0003ce1e7b09171bddcddc6",
+      "figures.py": "b0287f72cf528c8e60fa72d332293d706250bcf72e3dd032992f3fdc2f1b4d29",
+      "migrate.py": "33ff8434a98905b95934e03c926476e7fcfc923b347ce0ad3b9284da202a18ce",
+      "ingest.py": "32dd897ae74dfbeda989a4bcc499932e22e65e26faef0375ac16b312cb626092",
+      "common.py": "b6b7e3b5454441142e2091cdab190b20bceea3bf6470bdefe580edef8a31b5c0",
+      "train.py": "75fda46a5274e501811b6687ad7c7d90d0e2a899987fabb7f00817ed2402d787",
+      "__init__.py": "72e927fa59916473751346a2b5242d3eb010ddb342dddf5f6d05e6137c54ac8a",
+      "aggregate.py": "29d9c1820dc55ffe91e456215b1b92031a3f4c19d5a0c970631421e012bd89d8"
+    }
+  }
+]

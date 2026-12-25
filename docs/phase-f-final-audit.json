@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-25T11:07:28.127268+00:00",
+  "timestamp_utc": "2026-12-25T16:44:55.170278+00:00",
   "queries": [
     {
       "expr": "mobility_quality_rows_received",
@@ -13,7 +13,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.151,
+            1798217095.208,
             "4145257"
           ]
         }
@@ -31,7 +31,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.155,
+            1798217095.263,
             "3912629"
           ]
         }
@@ -49,7 +49,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.16,
+            1798217095.273,
             "232628"
           ]
         }
@@ -66,7 +66,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.166,
+            1798217095.282,
             "5.611907777973718"
           ]
         }
@@ -83,8 +83,8 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.171,
-            "10.467513390845722"
+            1798217095.293,
+            "0.5892969910966025"
           ]
         }
       ]
@@ -99,8 +99,8 @@
             "task_id": "clean"
           },
           "value": [
-            1798196848.198,
-            "532.666566591"
+            1798217095.323,
+            "452.761744517"
           ]
         },
         {
@@ -109,8 +109,8 @@
             "task_id": "aggregate_blue"
           },
           "value": [
-            1798196848.198,
-            "33.935963899"
+            1798217095.323,
+            "45.477705899"
           ]
         },
         {
@@ -119,18 +119,48 @@
             "task_id": "aggregate_green"
           },
           "value": [
-            1798196848.198,
-            "40.776728029"
+            1798217095.323,
+            "35.202254003"
           ]
         },
         {
           "metric": {
             "dag_id": "mobility_q1_pipeline",
+            "task_id": "schema_ready"
+          },
+          "value": [
+            1798217095.323,
+            "6.2424043425"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_weekly_train",
+            "task_id": "wait_daily_success"
+          },
+          "value": [
+            1798217095.323,
+            "0.3548580302105263"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_q1_pipeline",
+            "task_id": "ingest"
+          },
+          "value": [
+            1798217095.323,
+            "18.074178524"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_weekly_train",
             "task_id": "train"
           },
           "value": [
-            1798196848.198,
-            "34.037115105999995"
+            1798217095.323,
+            "39.009147172999995"
           ]
         }
       ]
@@ -149,7 +179,7 @@
             "target": "airflow_metadata"
           },
           "value": [
-            1798196848.205,
+            1798217095.367,
             "1"
           ]
         }
@@ -171,7 +201,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.21,
+            1798217095.373,
             "1"
           ]
         }
@@ -188,7 +218,7 @@
             "job": "prometheus"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -200,7 +230,7 @@
             "target": "mobility_postgres"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -211,7 +241,7 @@
             "job": "mobility-sql-exporter"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -223,7 +253,7 @@
             "target": "airflow_metadata"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -234,7 +264,7 @@
             "job": "airflow-sql-exporter"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -245,7 +275,7 @@
             "job": "airflow-statsd-exporter"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -256,7 +286,7 @@
             "job": "cadvisor"
           },
           "value": [
-            1798196848.214,
+            1798217095.39,
             "1"
           ]
         },
@@ -268,8 +298,8 @@
             "job": "kubernetes-state"
           },
           "value": [
-            1798196848.214,
-            "1"
+            1798217095.39,
+            "0"
           ]
         },
         {
@@ -280,8 +310,8 @@
             "job": "kubernetes-cadvisor"
           },
           "value": [
-            1798196848.214,
-            "1"
+            1798217095.39,
+            "0"
           ]
         },
         {
@@ -292,8 +322,8 @@
             "job": "kubernetes-resource"
           },
           "value": [
-            1798196848.214,
-            "1"
+            1798217095.39,
+            "0"
           ]
         },
         {
@@ -304,8 +334,8 @@
             "job": "kubernetes-alloy"
           },
           "value": [
-            1798196848.214,
-            "1"
+            1798217095.39,
+            "0"
           ]
         }
       ]
@@ -321,14 +351,74 @@
             "job": "prometheus"
           },
           "value": [
-            1798196848.219,
-            "24044"
+            1798217095.402,
+            "27438"
           ]
         }
       ]
     }
   ],
   "airflow_readonly_task_instances": [
+    {
+      "task_id": "aggregate_blue",
+      "state": "success",
+      "duration": 6.775505,
+      "elapsed": 6.775505
+    },
+    {
+      "task_id": "aggregate_green",
+      "state": "success",
+      "duration": 6.616195,
+      "elapsed": 6.616195
+    },
+    {
+      "task_id": "clean",
+      "state": "success",
+      "duration": 17.655163,
+      "elapsed": 17.655163
+    },
+    {
+      "task_id": "ingest",
+      "state": "success",
+      "duration": 10.609261,
+      "elapsed": 10.609261
+    },
+    {
+      "task_id": "schema_ready",
+      "state": "success",
+      "duration": 5.558401,
+      "elapsed": 5.558401
+    },
+    {
+      "task_id": "aggregate_blue",
+      "state": "success",
+      "duration": 85.478398,
+      "elapsed": 85.478398
+    },
+    {
+      "task_id": "aggregate_green",
+      "state": "success",
+      "duration": 65.081165,
+      "elapsed": 65.081165
+    },
+    {
+      "task_id": "clean",
+      "state": "success",
+      "duration": 1056.753822,
+      "elapsed": 1056.753822
+    },
+    {
+      "task_id": "ingest",
+      "state": "success",
+      "duration": 122.243091,
+      "elapsed": 122.243091
+    },
+    {
+      "task_id": "schema_ready",
+      "state": "success",
+      "duration": 8.004191,
+      "elapsed": 8.004191
+    },
     {
       "task_id": "train",
       "state": "success",
@@ -358,66 +448,6 @@
       "state": "success",
       "duration": 10.577787,
       "elapsed": 10.577787
-    },
-    {
-      "task_id": "train",
-      "state": "success",
-      "duration": 22.92922,
-      "elapsed": 22.92922
-    },
-    {
-      "task_id": "aggregate_blue",
-      "state": "success",
-      "duration": 36.541737,
-      "elapsed": 36.541737
-    },
-    {
-      "task_id": "aggregate_green",
-      "state": "success",
-      "duration": 30.525375,
-      "elapsed": 30.525375
-    },
-    {
-      "task_id": "clean",
-      "state": "success",
-      "duration": 534.842865,
-      "elapsed": 534.842865
-    },
-    {
-      "task_id": "ingest",
-      "state": "success",
-      "duration": 7.368444,
-      "elapsed": 7.368444
-    },
-    {
-      "task_id": "train",
-      "state": "success",
-      "duration": 17.986814,
-      "elapsed": 17.986814
-    },
-    {
-      "task_id": "aggregate_blue",
-      "state": "success",
-      "duration": 24.021296,
-      "elapsed": 24.021296
-    },
-    {
-      "task_id": "aggregate_green",
-      "state": "success",
-      "duration": 19.348275,
-      "elapsed": 19.348275
-    },
-    {
-      "task_id": "clean",
-      "state": "success",
-      "duration": 367.9792,
-      "elapsed": 367.9792
-    },
-    {
-      "task_id": "ingest",
-      "state": "success",
-      "duration": 26.175038,
-      "elapsed": 26.175038
     }
   ],
   "airflow_sql_readonly_success": true,
@@ -430,8 +460,8 @@
         {
           "metric": {},
           "value": [
-            1798196851.853,
-            "1074"
+            1798217101.57,
+            "1808"
           ]
         }
       ]
@@ -444,8 +474,8 @@
         {
           "metric": {},
           "value": [
-            1798196851.885,
-            "368"
+            1798217101.839,
+            "8"
           ]
         }
       ]
@@ -587,59 +617,59 @@
   "dashboard_queries": [
     {
       "uid": "mobility-airflow",
-      "panel": "État de la dernière exécution",
+      "panel": "Ãƒâ€°tat de la derniÃƒÂ¨re exÃƒÂ©cution",
       "status": "success",
       "series": 0,
       "expr": "airflow_last_dag_run_state{dag_id=~\"$dag\"}"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Dernière exécution",
+      "panel": "DerniÃƒÂ¨re exÃƒÂ©cution",
       "status": "success",
       "series": 0,
       "expr": "(airflow_last_dag_run_timestamp_seconds{dag_id=~\"$dag\"} > 0) * 1000"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Exécutions réussies conservées",
+      "panel": "ExÃƒÂ©cutions rÃƒÂ©ussies conservÃƒÂ©es",
       "status": "success",
       "series": 0,
       "expr": "airflow_dag_runs_successful{dag_id=~\"$dag\"}"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Exécutions échouées conservées",
+      "panel": "ExÃƒÂ©cutions ÃƒÂ©chouÃƒÂ©es conservÃƒÂ©es",
       "status": "success",
       "series": 0,
       "expr": "airflow_dag_runs_failed{dag_id=~\"$dag\"}"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Durée moyenne cumulée par tâche",
+      "panel": "DurÃƒÂ©e moyenne cumulÃƒÂ©e par tÃƒÂ¢che",
       "status": "success",
       "series": 0,
-      "expr": "sum by(dag_id,task_id) (airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}) / (sum by(dag_id,task_id) (airflow_task_duration_seconds_count{dag_id=~\"$dag\"}) > 0)"
+      "expr": "(sum by(dag_id,task_id) (airflow_task_verified_duration_seconds_sum{dag_id=~\"$dag\"}) / (sum by(dag_id,task_id) (airflow_task_verified_duration_seconds_count{dag_id=~\"$dag\"}) > 0)) or on(dag_id,task_id) (sum by(dag_id,task_id) (airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}) / (sum by(dag_id,task_id) (airflow_task_duration_seconds_count{dag_id=~\"$dag\"}) > 0))"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Durée moyenne sur la fenêtre",
+      "panel": "DurÃƒÂ©e moyenne sur la fenÃƒÂªtre",
       "status": "success",
       "series": 0,
-      "expr": "sum by(task_id) (increase(airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}[2m])) / (sum by(task_id) (increase(airflow_task_duration_seconds_count{dag_id=~\"$dag\"}[2m])) > 0)"
+      "expr": "(sum by(task_id) (increase(airflow_task_verified_duration_seconds_sum{dag_id=~\"$dag\"}[2m])) / (sum by(task_id) (increase(airflow_task_verified_duration_seconds_count{dag_id=~\"$dag\"}[2m])) > 0)) or on(dag_id,task_id) (sum by(task_id) (increase(airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}[2m])) / (sum by(task_id) (increase(airflow_task_duration_seconds_count{dag_id=~\"$dag\"}[2m])) > 0))"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Durée p95 sur la fenêtre",
+      "panel": "DurÃƒÂ©e p95 sur la fenÃƒÂªtre",
       "status": "success",
       "series": 0,
-      "expr": "histogram_quantile(0.95, sum by(le,task_id) (rate(airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"}[2m])))"
+      "expr": "(histogram_quantile(0.95, sum by(le,task_id) (rate(airflow_task_verified_duration_seconds_bucket{dag_id=~\"$dag\"}[2m])))) or on(dag_id,task_id) (histogram_quantile(0.95, sum by(le,task_id) (rate(airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"}[2m]))))"
     },
     {
       "uid": "mobility-airflow",
-      "panel": "Distribution cumulée des durées (bornes en secondes)",
+      "panel": "Distribution cumulÃƒÂ©e des durÃƒÂ©es (bornes en secondes)",
       "status": "success",
       "series": 0,
-      "expr": "airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"}"
+      "expr": "(airflow_task_verified_duration_seconds_bucket{dag_id=~\"$dag\"}) or on(dag_id,task_id) (airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"})"
     },
     {
       "uid": "mobility-infrastructure",
@@ -701,21 +731,21 @@
       "uid": "mobility-kubernetes",
       "panel": "Jobs actifs",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "sum(kube_job_status_active{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Jobs réussis",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "sum(kube_job_status_succeeded{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Tentatives de Jobs échouées",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "sum(kube_job_status_failed{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
     },
     {
@@ -729,49 +759,49 @@
       "uid": "mobility-kubernetes",
       "panel": "CPU par Job (cœurs)",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "sum by(namespace,owner_name) (rate(container_cpu_usage_seconds_total{job=\"kubernetes-resource\",namespace=\"mobility\",container!=\"\",cluster=\"mobility-lab\"}[2m]) * on(namespace,pod) group_left(owner_name) max by(namespace,pod,owner_name) (kube_pod_owner{namespace=\"mobility\",owner_kind=\"Job\",owner_name=~\".*\",cluster=\"mobility-lab\"}))"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "RAM par Job",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "sum by(namespace,owner_name) (container_memory_working_set_bytes{job=\"kubernetes-resource\",namespace=\"mobility\",container!=\"\",cluster=\"mobility-lab\"} * on(namespace,pod) group_left(owner_name) max by(namespace,pod,owner_name) (kube_pod_owner{namespace=\"mobility\",owner_kind=\"Job\",owner_name=~\".*\",cluster=\"mobility-lab\"}))"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Durée des Jobs terminés",
       "status": "success",
-      "series": 4,
+      "series": 0,
       "expr": "kube_job_status_completion_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"} - kube_job_status_start_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"}"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Âge des Jobs encore actifs",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "(time() - kube_job_status_start_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"}) and on(namespace,job_name) (kube_job_status_active{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"} > 0)"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Échecs confirmés de Jobs",
       "status": "success",
-      "series": 1,
+      "series": 0,
       "expr": "kube_job_failed{namespace=\"mobility\",job_name=~\".*\",condition=\"true\",cluster=\"mobility-lab\"}"
     },
     {
       "uid": "mobility-kubernetes",
       "panel": "Logs Kubernetes",
       "status": "success",
-      "series": 5,
+      "series": 2,
       "expr": "{project=\"mobility-k8s\",namespace=\"mobility\",service=~\".*\"}"
     },
     {
       "uid": "mobility-logs",
       "panel": "Volume de logs",
       "status": "success",
-      "series": 7,
+      "series": 9,
       "expr": "sum by(service) (count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"}[1m]))"
     },
     {
@@ -792,7 +822,7 @@
       "uid": "mobility-logs",
       "panel": "Répartition par service",
       "status": "success",
-      "series": 7,
+      "series": 15,
       "expr": "sum by(service) (count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"}[1h]))"
     },
     {
@@ -869,7 +899,7 @@
       "uid": "mobility-quality",
       "panel": "Alertes actives",
       "status": "success",
-      "series": 2,
+      "series": 5,
       "expr": "ALERTS{alertstate=\"firing\",project=\"mobility\"}"
     }
   ]

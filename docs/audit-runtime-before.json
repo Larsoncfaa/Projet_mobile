@@ -1,0 +1,137 @@
+{
+  "mobility-airflow-scheduler-1": {
+    "image": "registry.local:5000/mobility-airflow:1.0.0",
+    "image_id": "sha256:83393dba05380a46aadfecd006bb471f1ab66b7253aa8e6dc36b8b148d91384d",
+    "mounts": [
+      {
+        "source": "/run/desktop/mnt/host/c/Users/LENOVO/Documents/Projet_mobile/role1-mobilite/data/raw",
+        "target": "/opt/reference"
+      },
+      {
+        "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags_next",
+        "target": "/opt/airflow/dags"
+      },
+      {
+        "source": "/var/lib/docker/volumes/mobility_airflow_logs/_data",
+        "target": "/opt/airflow/logs"
+      },
+      {
+        "source": "/run/host-services/docker.proxy.sock",
+        "target": "/var/run/docker.sock"
+      }
+    ],
+    "config_files": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\compose.yaml",
+    "settings": {
+      "REGISTRY": "registry.local:5000",
+      "IMAGE_TAG": "1.0.0",
+      "MOBILITY_ENABLE_SCHEDULES": "false",
+      "MONTHS": "2025-01,2025-02,2025-03",
+      "FORECAST_ORIGIN": "2025-04-01",
+      "AGG_SCHEMA": "blue"
+    }
+  },
+  "mobility-airflow-webserver-1": {
+    "image": "registry.local:5000/mobility-airflow:1.0.0",
+    "image_id": "sha256:83393dba05380a46aadfecd006bb471f1ab66b7253aa8e6dc36b8b148d91384d",
+    "mounts": [
+      {
+        "source": "/run/desktop/mnt/host/c/Users/LENOVO/Documents/Projet_mobile/role1-mobilite/data/raw",
+        "target": "/opt/reference"
+      },
+      {
+        "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags_next",
+        "target": "/opt/airflow/dags"
+      },
+      {
+        "source": "/var/lib/docker/volumes/mobility_airflow_logs/_data",
+        "target": "/opt/airflow/logs"
+      },
+      {
+        "source": "/run/host-services/docker.proxy.sock",
+        "target": "/var/run/docker.sock"
+      }
+    ],
+    "config_files": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\compose.yaml",
+    "settings": {
+      "REGISTRY": null,
+      "IMAGE_TAG": null,
+      "MOBILITY_ENABLE_SCHEDULES": null,
+      "MONTHS": null,
+      "FORECAST_ORIGIN": null,
+      "AGG_SCHEMA": null
+    }
+  },
+  "mobility-dashboard-1": {
+    "image": "registry.local:5000/mobility-dashboard:1.0.0",
+    "image_id": "sha256:3163664491fdc8285ae23a599aa88629f66fbefae5170cb4e661b5c47138e0bb",
+    "mounts": [],
+    "config_files": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\compose.yaml",
+    "settings": {
+      "REGISTRY": null,
+      "IMAGE_TAG": null,
+      "MOBILITY_ENABLE_SCHEDULES": null,
+      "MONTHS": null,
+      "FORECAST_ORIGIN": null,
+      "AGG_SCHEMA": "blue"
+    }
+  },
+  "sql": {
+    "clean": [
+      {
+        "rows": 10628641,
+        "duplicates": 0
+      }
+    ],
+    "blue_green": [
+      {
+        "schema": "blue",
+        "rows": 315546,
+        "trips": 10628641,
+        "min": "2025-01-01T00:00:00",
+        "max": "2025-03-31T23:00:00"
+      },
+      {
+        "schema": "green",
+        "rows": 315546,
+        "trips": 10628641,
+        "min": "2025-01-01T00:00:00",
+        "max": "2025-03-31T23:00:00"
+      }
+    ],
+    "forecast": [
+      {
+        "forecast_origin": "2025-04-01T00:00:00",
+        "rows": 44520,
+        "hours": 168,
+        "zones": 265,
+        "min": "2025-04-01T00:00:00",
+        "max": "2025-04-07T23:00:00"
+      }
+    ],
+    "quality": [
+      {
+        "source_month": "2025-01-01",
+        "rows_received": 3475226,
+        "rows_accepted": 3327633,
+        "rows_rejected": 147593
+      },
+      {
+        "source_month": "2025-02-01",
+        "rows_received": 3577543,
+        "rows_accepted": 3388379,
+        "rows_rejected": 189164
+      },
+      {
+        "source_month": "2025-03-01",
+        "rows_received": 4145257,
+        "rows_accepted": 3912629,
+        "rows_rejected": 232628
+      }
+    ],
+    "comparison": [
+      {
+        "differences": 7778
+      }
+    ]
+  }
+}

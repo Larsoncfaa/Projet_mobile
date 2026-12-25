@@ -1,0 +1,35 @@
+{
+  "compose_images": {
+    "aggregate-blue": "localhost:5001/mobility-aggregate:1.2.0",
+    "aggregate-green": "localhost:5001/mobility-aggregate:1.2.0",
+    "airflow-init": "localhost:5001/mobility-airflow:1.2.0",
+    "airflow-scheduler": "localhost:5001/mobility-airflow:1.2.0",
+    "airflow-webserver": "localhost:5001/mobility-airflow:1.2.0",
+    "clean": "localhost:5001/mobility-clean:1.2.0",
+    "dashboard": "localhost:5001/mobility-dashboard:1.2.0",
+    "ingest": "localhost:5001/mobility-ingest:1.2.0",
+    "train": "localhost:5001/mobility-train:1.2.0"
+  },
+  "swarm_stack_config_exit": 0,
+  "swarm_images": {
+    "aggregate": "localhost:5001/mobility-aggregate:1.2.0",
+    "aggregate-green": "localhost:5001/mobility-aggregate:1.2.0",
+    "clean": "localhost:5001/mobility-clean:1.2.0",
+    "dashboard": "localhost:5001/mobility-dashboard:1.2.0",
+    "ingest": "localhost:5001/mobility-ingest:1.2.0",
+    "train": "localhost:5001/mobility-train:1.2.0"
+  },
+  "kubernetes_images": [
+    "mobility-registry:5000/mobility-aggregate:1.2.0",
+    "mobility-registry:5000/mobility-clean:1.2.0",
+    "mobility-registry:5000/mobility-dashboard:1.2.0",
+    "mobility-registry:5000/mobility-ingest:1.2.0",
+    "mobility-registry:5000/mobility-train:1.2.0"
+  ],
+  "source_matches": {
+    "ingest": true,
+    "clean": true,
+    "aggregate": true,
+    "train": true
+  }
+}

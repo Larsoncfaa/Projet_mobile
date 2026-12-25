@@ -27,13 +27,16 @@ st.title("NYC Yellow Taxi — mobility observatory")
 st.caption(f"Active aggregation schema: {SCHEMA}")
 
 with connect() as connection:
+    indicator_columns = ["hour", "zone_id", "trip_count", "avg_duration_min", "avg_fare_amount"]
+    if SCHEMA == "green":
+        indicator_columns.append("avg_tip_amount")
     aggregate_rows = connection.execute(
-        f"""SELECT hour, zone_id, trip_count, avg_duration_min, avg_fare_amount
+        f"""SELECT {', '.join(indicator_columns)}
             FROM {SCHEMA}.hourly_indicators ORDER BY hour DESC LIMIT 10000""",
     ).fetchall()
     aggregates = pd.DataFrame(
         aggregate_rows,
-        columns=["hour", "zone_id", "trip_count", "avg_duration_min", "avg_fare_amount"],
+        columns=indicator_columns,
     )
     forecast_rows = connection.execute(
         """SELECT forecast_origin, hour, zone_id, model_version, prediction

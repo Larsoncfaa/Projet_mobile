@@ -1,0 +1,53 @@
+{
+  "initial_inventory_timestamp": "2026-12-25T15:41:23.796100+00:00",
+  "containers": [
+    {
+      "name": "mobility-postgres-1",
+      "id": "8317af52c7358f25fe3bb17d87315e2efdd8fd5ba0fe570249b1f8049598b0f4",
+      "started_at": "2026-12-25T00:32:04.688767795Z",
+      "running": true,
+      "started_before_initial_inventory": true,
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\role1-mobilite\\sql\\init.sql",
+          "target": "/docker-entrypoint-initdb.d/10-init.sql"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/mobility_pgdata/_data",
+          "target": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "mobility-minio-1",
+      "id": "013d998dde912a13fbd1c9fd876946e174a6f054b3a922b0f3113eabca5fc70f",
+      "started_at": "2026-12-25T14:49:38.285070757Z",
+      "running": true,
+      "started_before_initial_inventory": true,
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/mobility_miniodata/_data",
+          "target": "/data"
+        }
+      ]
+    },
+    {
+      "name": "mobility-airflow-postgres-1",
+      "id": "ac83f02eba0c3020af30b0bfd938b85f3d24cc2113651b14290df1d6ad67a2b5",
+      "started_at": "2026-12-25T00:32:04.542156316Z",
+      "running": true,
+      "started_before_initial_inventory": true,
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/mobility_airflow_pgdata/_data",
+          "target": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "note": "Historical .foundation-work/baseline.json predates this audit; its MinIO ID was already obsolete before this task."
+}

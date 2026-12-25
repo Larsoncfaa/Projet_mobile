@@ -11,8 +11,11 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001}
       containers:
         - name: dashboard
-          image: mobility-registry:5000/mobility-dashboard:1.1.1
+          image: mobility-registry:5000/mobility-dashboard:1.2.0
           ports: [{containerPort: 8501}]
+          lifecycle:
+            preStop:
+              exec: {command: [python, -c, "import time; time.sleep(5)"]}
           envFrom:
             - configMapRef: {name: app-config}
             - secretRef: {name: db-secret}
@@ -30,7 +33,7 @@ kind: Service
 metadata: {name: dashboard, namespace: mobility}
 spec:
   type: NodePort
-  sessionAffinity: ClientIP
+  sessionAffinity: None
   selector: {app: dashboard}
   ports: [{port: 8501, targetPort: 8501}]
 ---

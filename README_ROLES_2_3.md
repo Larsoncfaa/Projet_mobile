@@ -1,170 +1,273 @@
-# Rôles 2 et 3 — Docker, sauvegarde et Swarm
+1. Présentation de l’épreuve 
+Cet examen évalue votre capacité à appliquer l’ensemble du module à un problème réel de Data 
+Science : conteneuriser un traitement de données ou un modèle, le faire tourner en plusieurs 
+services, l’orchestrer avec Docker Swarm puis Kubernetes, le mettre à jour sans interruption, puis le 
+superviser et le sécuriser.
+Quatre sujets sont proposés. Les trois premiers reprennent les projets de fin de module annoncés au 
+chapitre VIII (P1 Serving ML scalable, P2 Pipeline de données, P3 Plateforme MLOps) ; le quatrième 
+porte sur le calcul distribué, autre cas d’usage du chapitre VIII. Chaque groupe traite un seul sujet. 
+Quel que soit le sujet, tous les chapitres du cours sont mobilisés.
+Modalité Règle
+Groupes Quatre ou cinq étudiants par groupe. Chaque membre doit pouvoir 
+expliquer et refaire n’importe quelle partie du projet.
+Rôles Chaque membre est référent d’un domaine : (1) données et modèle, (2) 
+images Docker et Compose, (3) Docker Swarm, (4) Kubernetes et stratégies 
+de déploiement, (5) supervision et sécurité. Dans un groupe de quatre, les 
+domaines 2 et 3 sont confiés au même référent. Être référent signifie 
+coordonner et vérifier ce domaine, pas en être le seul auteur ; les rôles sont 
+indiqués dans le README.
+Choix du sujet Chaque groupe classe les quatre sujets par ordre de préférence le premier 
+jour. L’enseignant attribue les sujets de façon à équilibrer leur répartition 
+dans la promotion.
+Environnement Docker Engine ou Docker Desktop, Docker Compose v2, un cluster 
+Kubernetes local (Minikube ou kind), kubectl, Helm, Git. Prévoir 8 Go de 
+RAM au minimum (16 Go recommandés).
+Cluster Swarm Simulé sur un seul poste avec des nœuds docker:dind, comme au TP3, ou 
+sur plusieurs machines ou VM du groupe.
+Rendu Un dépôt Git (lien transmis à l’enseignant, accès en lecture), un rapport PDF 
+de 12 à 20 pages, une démonstration en direct.
+2. Objectifs pédagogiques 
+À l’issue du projet, chaque étudiant doit être capable de :
+Code Objectif Chapitres
+OS 1 Expliquer la conteneurisation (namespaces, 
+cgroups, UnionFS, comparaison avec les VM) et 
+justifier son intérêt pour la reproductibilité d’un 
+travail de Data Science.
+I, II
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 3 / 20
+Code Objectif Chapitres
+OS 2 Écrire des Dockerfiles optimisés (image slim, 
+ordre des couches, .dockerignore, multi-stage, 
+utilisateur non root, tags fixes) et composer une 
+application multi-conteneurs.
+II, II suite
+OS 3 Gérer la persistance (volumes nommés, bind 
+mounts, tmpfs, sauvegarde) et la 
+communication entre conteneurs (réseaux 
+utilisateurs, DNS, segmentation).
+III
+OS 4 Orchestrer des services avec Docker Swarm 
+(stack, overlay, secrets, placement, quorum, 
+rollback) puis Kubernetes (Deployment, Service, 
+ConfigMap, Secret, PVC, HPA).
+IV, V
+OS 5 Mettre à jour une application sans interruption 
+(rolling update, Blue/Green ou Canary) et 
+revenir en arrière en cas d’échec.
+VI
+OS 6 Superviser (Prometheus, Grafana, alertes, logs) 
+et sécuriser (Trivy, non-root, RBAC, 
+NetworkPolicy, secrets) une application 
+conteneurisée.
+VII
+OS DS Relier ces techniques à un cycle de vie de Data 
+Science : données, entraînement, 
+versionnement de modèle, mise en production, 
+suivi.
+VIII
+3. Exigences communes aux quatre sujets 
+Les exigences ci-dessous s’appliquent à tous les groupes. Les sujets précisent ensuite ce qui leur est 
+propre.
+Domaine Exigence minimale
+Images Au moins une image construite en multi-stage ; image de base slim ou 
+alpine ; .dockerignore ; utilisateur non root (USER) ; HEALTHCHECK ; 
+aucun tag latest dans les fichiers de déploiement.
+Registre Les images sont publiées dans un registre (Docker Hub, GitHub 
+Container Registry ou registre local registry:2) avec un tag de version 
+(1.0.0, 1.1.0, …).
+Compose Un compose.yaml qui lance l’ensemble de l’application en local avec 
+docker compose up -d, avec volumes nommés et au moins deux 
+réseaux séparés.
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 4 / 20
 
-Cette couche d'infrastructure enveloppe le pipeline existant dans `role1-mobilite/`.
-Elle ne modifie pas les modules métier. Les images du pipeline appellent les mêmes
-modules (`mobility.ingest`, `mobility.clean`, `mobility.aggregate`, `mobility.train`)
-et utilisent les tables documentées dans `role1-mobilite/sql/init.sql`.
-
-## Démarrage local avec Compose
-
-Prérequis : Docker Desktop avec Compose v2, Git Bash ou un shell Bash pour les
-scripts, et environ 190 Mo de libre pour les sources (plus l'espace de travail).
-
-1. Depuis la racine `projet_mobilite`, créer une copie locale de l'environnement :
-
-   ```sh
-   cp .env.example .env
-   ```
-
-2. Définir des valeurs fortes et uniques pour `POSTGRES_USER`, `POSTGRES_PASSWORD`,
-   `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD`, `MINIO_ACCESS_KEY`,
-   `MINIO_SECRET_KEY`, `AIRFLOW_DB_PASSWORD`, `AIRFLOW_ADMIN_USERNAME`,
-   `AIRFLOW_ADMIN_PASSWORD`, `AIRFLOW_ADMIN_EMAIL`, `AIRFLOW_WEBSERVER_SECRET_KEY`,
-   `AIRFLOW_FERNET_KEY`
-   et `JUPYTER_TOKEN`. Ne jamais commiter `.env`. Le `MINIO_ACCESS_KEY` et le
-   `MINIO_SECRET_KEY` de l'application doivent correspondre à `MINIO_ROOT_USER`
-   et `MINIO_ROOT_PASSWORD` pour cette installation locale.
-   Générer `AIRFLOW_FERNET_KEY` avec
-   `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-   Si le mot de passe Airflow contient des caractères réservés d'URL, encoder
-   ceux-ci dans `AIRFLOW_DB_PASSWORD` ou choisir un mot de passe généré URL-safe.
-
-3. Construire et démarrer la plateforme :
-
-   ```sh
-   make build
-   make up
-   ```
-
-   Cela lance PostgreSQL, MinIO et son initialiseur de bucket, la base Airflow,
-   Airflow, le dashboard et Jupyter. Les traitements restent inactifs sans le
-   profil `pipeline`.
-
-4. Lancer les étapes de traitement dans l'ordre :
-
-   ```sh
-   make pipeline
-   ```
-
-   Le premier passage télécharge les fichiers TLC si `INPUT_DIR` est vide.
-   Si les fichiers locaux complets sont disponibles dans `role1-mobilite/data/raw`,
-   définir `INPUT_DIR=/opt/reference` dans `.env`. Les sorties de train sont
-   écrites dans `role1-mobilite/results/`. Pour d'autres mois que le Q1 2025,
-   adapter `FORECAST_ORIGIN` à une heure valide de fin de période.
-
-5. Interfaces : dashboard `http://localhost:8501`, Airflow `http://localhost:8080`,
-   MinIO `http://localhost:9001`, Jupyter `http://localhost:8888`. La connexion
-   Airflow utilise les valeurs admin de `.env`.
-
-`make down` arrête les services sans supprimer les volumes. `make clean` a le même
-comportement prudent. Pour supprimer les données locales de façon volontaire,
-exécuter `docker compose down -v` après avoir sauvegardé ce qui doit être conservé.
-
-## Réseaux Compose
-
-- `storage` contient PostgreSQL et MinIO. PostgreSQL n'expose aucun port hôte ;
-  MinIO expose seulement son API et sa console pour le travail local.
-- `processing` contient Airflow et les conteneurs du pipeline. PostgreSQL et
-  MinIO sont aussi membres de ce réseau, car les traitements doivent les joindre.
-- `web` contient le dashboard et Jupyter. Le dashboard est aussi relié à `storage`
-  pour lire PostgreSQL ; Jupyter n'est relié qu'à `web` et ne reçoit ni secret ni
-  chemin réseau vers MinIO ou PostgreSQL.
-
-Le socket Docker est monté en lecture-écriture dans Airflow afin que
-`DockerOperator` puisse lancer les images de traitement. Ce privilège équivaut à
-un contrôle élevé du démon : il est destiné à un hôte de démonstration isolé, pas
-à un service Airflow exposé à des utilisateurs non fiables.
-
-## Sauvegarde et restauration
-
-`scripts/backup.sh` crée `backups/YYYYMMDD_HHMMSS/`, un dump PostgreSQL au format
-custom et des archives des volumes PostgreSQL, MinIO et Airflow. Les services
-doivent tourner et `.env` doit être rempli :
-
-```sh
-make backup
-```
-
-Pour restaurer, choisir le dossier produit par la sauvegarde :
-
-```sh
-make restore BACKUP_DIR=backups/20261221_200000
-```
-
-La restauration remplace les contenus des trois volumes ciblés, restaure le dump
-dans PostgreSQL et exécute `role1-mobilite/sql/verify.sql`. Le rapport de
-vérification capturé avant sauvegarde est comparé aux résultats restaurés ; toute
-différence fait échouer le script. Faire cette opération uniquement avec une
-sauvegarde validée : elle remplace les données courantes.
-
-## Déploiement Swarm et placement
-
-Pour un essai à plusieurs machines, initialiser un manager, joindre au moins deux
-autres managers et deux workers avec les commandes `docker swarm join` affichées
-par Docker, puis enregistrer les noms des nœuds dans `.env` :
-
-```dotenv
-STORAGE_NODES=manager1,worker-storage
-COMPUTE_NODES=manager1,worker1,worker2
-```
-
-Fournir au script les trois valeurs de secrets soit via l'environnement du shell,
-soit via `POSTGRES_PASSWORD_FILE`, `MINIO_ACCESS_KEY_FILE` et
-`MINIO_SECRET_KEY_FILE`, en pointant vers des fichiers hors Git. Ensuite :
-
-```sh
-./swarm/init_cluster.sh
-set -a
-source .env
-set +a
-docker login "$REGISTRY"
-./scripts/build_and_push.sh
-docker stack deploy -c swarm/stack.yml mobility
-```
-
-Swarm demande un quorum de managers : avec trois managers, une panne d'un manager
-est tolérée (deux restent majoritaires). Les nœuds portant `storage=true` hébergent
-PostgreSQL et MinIO ; `compute=true` borne le calcul et évite de placer ces tâches
-lourdes sur des nœuds non prévus. Les services de traitement sont initialement à
-zéro réplique car ce sont des tâches ponctuelles ; les lancer par étape après que
-les dépendances soient saines, par exemple `docker service scale
-mobility_ingest=1`, puis `mobility_clean=1`, les agrégations et enfin `mobility_train=1`.
-Les images de traitement lisent les secrets montés sous `/run/secrets/` via le
-petit entrypoint : `/run/secrets/postgres_password`,
-`/run/secrets/minio_access_key` et `/run/secrets/minio_secret_key`, sans valeur
-de secret intégrée dans l'image. Les configs de traitement sont montées sous
-`/run/configs/cleaning_bounds.env` et `/run/configs/taxi_zones_config.env` ;
-`mobility_schema` initialise PostgreSQL via
-`/docker-entrypoint-initdb.d/10-init.sql`.
-
-Les secrets/configs Swarm sont immuables : pour changer un secret, planifier une
-rotation, supprimer l'ancien après retrait des services qui l'utilisent, puis le
-recréer. Les configs non sensibles sont `cleaning_bounds` et
-`taxi_zones_config`, créées depuis `swarm/configs/`.
-
-## Démonstration du failover
-
-Déployer le stack avec au moins deux nœuds `compute=true` et démarrer les services
-nécessaires. Pour démontrer le déplacement des réplicas dashboard :
-
-```sh
-./swarm/test_failover.sh worker1
-```
-
-Le script affiche les nœuds et tâches, passe le worker en `drain`, permet
-d'observer la replanification, puis le remet en `active`. Pour constater la
-tolérance à une panne de manager, ne drainer qu'un seul manager sur trois et
-vérifier que les deux autres conservent le quorum.
-
-## Vérifications
-
-```sh
-docker compose config
-docker compose --profile pipeline config
-make verify
-docker compose logs --tail=100
-```
-
-`swarm/stack.yml` utilise des secrets/configs externes créés par
-`swarm/init_cluster.sh`. Les tags d'images sont fixes et paramétrés par
-`REGISTRY` et `IMAGE_TAG`; aucun déploiement ne dépend d'un tag flottant.
+5. Sujet 2 – Pipeline de données : observatoire de la mobilité 
+urbaine 
+En bref
+Type de projet : P2 – pipeline de données conteneurisé et orchestré.
+Données : fichiers mensuels « NYC Yellow Taxi Trip Records » au format Parquet publiés par la 
+NYC Taxi & Limousine Commission, avec la table des zones (Taxi Zone Lookup). Au moins trois 
+mois de données. Un jeu public équivalent (transports, énergie, qualité de l’air) est accepté 
+après accord.
+Résultat attendu : un pipeline planifié qui ingère, nettoie, agrège les données, entraîne un 
+modèle de prévision de la demande et alimente un tableau de bord, avec persistance et 
+sauvegardes.
+5.1 Contexte
+Une autorité de transport souhaite un observatoire qui calcule chaque jour les indicateurs de 
+mobilité (courses par zone et par heure, durée et tarif moyens) et prévoit la demande de la semaine 
+suivante. Les données arrivent sous forme de fichiers ; le traitement doit être planifié, reprendre 
+proprement après une panne et ne jamais perdre l’historique.
+5.2 Objectifs spécifiques
+• Construire une architecture « lac de données + entrepôt » : fichiers bruts dans MinIO (stockage 
+objet compatible S3), données nettoyées et agrégées dans PostgreSQL.
+• Orchestrer les traitements avec Apache Airflow, une tâche = un conteneur (DockerOperator en 
+local, KubernetesPodOperator ou Jobs sur Kubernetes).
+• Entraîner chaque semaine un modèle de prévision du nombre de courses par zone et par heure 
+(baseline saisonnière, puis modèle de régression ou de gradient boosting) et stocker ses 
+prévisions.
+• Garantir la persistance, les sauvegardes et la restauration, et superviser la fraîcheur des 
+données.
+5.3 Travail demandé
+Phase A – Images des traitements (Chapitres I, II, VIII)
+1. Quatre images versionnées, une par étape : ingest (télécharge ou dépose les Parquet dans 
+MinIO, bucket raw), clean (contrôles de qualité, suppression des courses aberrantes : durée 
+nulle, distance négative, tarif hors bornes), aggregate (indicateurs par zone et par heure dans 
+PostgreSQL), train (modèle de prévision et écriture des prévisions).
+2. Chaque image : multi-stage si des dépendances compilées sont nécessaires (pyarrow, etc.), non 
+root, paramétrée uniquement par variables d’environnement (période traitée, adresses des 
+services).
+3. Chaque étape est idempotente : relancée sur la même période, elle produit le même résultat 
+sans doublon.
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 9 / 20
+Phase B – Plateforme en local (Chapitres II suite, III)
+1. compose.yaml : postgres (entrepôt), minio, airflow (webserver, scheduler et sa propre base 
+de métadonnées), dashboard (Streamlit ou Metabase) et jupyter pour l’exploration.
+2. Trois réseaux : storage (PostgreSQL, MinIO), processing (Airflow et conteneurs de 
+traitement), web (tableau de bord, Jupyter). Justifier qui est connecté à quoi.
+3. Volumes nommés pour PostgreSQL, MinIO et Airflow ; bind mount en lecture seule (:ro) pour 
+les DAGs et les fichiers de référence ; tmpfs pour les fichiers temporaires des traitements.
+4. Script de sauvegarde quotidienne de l’entrepôt (pg_dump) et des volumes (archive tar) ; 
+démonstration d’une restauration complète après suppression des conteneurs et des volumes.
+Phase C – Docker Swarm (Chapitre IV)
+1. Cluster de 3 managers et 2 workers. Services de stockage épinglés par label (storage=true) ; 
+traitements lourds placés sur un nœud étiqueté compute=true avec réservation mémoire.
+2. Identifiants PostgreSQL et MinIO en secrets Swarm ; configuration non sensible (liste des 
+zones, bornes de nettoyage) en configs Swarm.
+3. Node-exporter en mode global. Test de panne : arrêt du nœud de calcul en cours d’exécution, 
+puis reprise du DAG.
+Phase D – Kubernetes (Chapitre V)
+1. PostgreSQL et MinIO avec PVC ; Secrets et ConfigMaps ; tableau de bord en Deployment + 
+Service.
+2. Traitements en Jobs lancés par Airflow (KubernetesPodOperator) ou, à défaut, par des 
+CronJobs. Le train déclare des requests et limits adaptés ; HPA sur le tableau de bord.
+3. Démonstration que la suppression d’un Pod PostgreSQL ne perd aucune donnée.
+Phase E – Évolution du pipeline (Chapitre VI)
+1. Rolling update du tableau de bord sans interruption, avec readinessProbe.
+2. Blue/Green de l’étape aggregate : la version 2 (nouvel indicateur, par exemple pourboire 
+moyen) écrit dans un schéma green ; bascule du tableau de bord par changement de sélecteur 
+de Service ou de variable, puis retour instantané au schéma blue.
+3. Comparer les deux versions sur la même période avant la bascule (nombre de lignes, totaux).
+Phase F – Supervision et sécurité (Chapitre VII)
+1. Tableau de bord Grafana : durée de chaque tâche, nombre de lignes traitées et rejetées, 
+ancienneté de la dernière donnée chargée, ressources consommées par les Jobs.
+2. Alertes : données plus vieilles que 26 heures, taux de lignes rejetées supérieur à 5 %, échec 
+d’un DAG.
+3. Logs centralisés (Loki ou EFK). Trivy sur les images ; NetworkPolicy : seuls les Pods de 
+traitement et le tableau de bord peuvent joindre l’entrepôt ; aucun accès de Jupyter à MinIO 
+en écriture.
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 10 / 20
+8. Planning conseillé sur deux semaines 
+Le planning ci-dessous vaut pour les quatre sujets. Les points de contrôle sont des échanges courts 
+(15 minutes) avec l’enseignant ; ils ne sont pas notés mais permettent de corriger la trajectoire.
+Jour Travail Point de contrôle
+J1 Constitution des groupes, choix du sujet, dépôt Git, 
+répartition des rôles, exploration des données.
+Sujet attribué, dépôt créé
+J2 Phase A : préparation des données, entraînement ou 
+premiers traitements, premières images.
+J3 Phase A terminée : Dockerfiles optimisés, images 
+publiées dans le registre.
+Contrôle 1 : images et 
+premier compose.yaml
+J4 Phase B : application complète en Compose, volumes, 
+réseaux, sauvegarde.
+J5 Phase C : cluster Swarm, stack, secrets, tests de panne 
+et de rollback.
+J6 Phase D : manifestes Kubernetes ou chart Helm, PVC, 
+HPA.
+J7 Phase D terminée et tests de charge. Contrôle 2 : application sur 
+Kubernetes
+J8 Phase E : rolling update, Canary ou Blue/Green, retour 
+arrière.
+J9 Phase F : Prometheus, Grafana, alertes, Trivy, 
+NetworkPolicy, RBAC.
+J10 Finalisation du README, du rapport et répétition de 
+la démonstration. Remise à 23 h 59.
+Remise des livrables
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 18 / 20
+9. Livrables 
+9.1 Dépôt Git
+Organisation attendue (à adapter au sujet) :
+projet/
+├── README.md # installation pas à pas depuis un poste vierge
+├── Makefile # build, up, swarm-deploy, k8s-deploy, test, clean
+├── data/ # scripts de téléchargement (pas de données lourdes)
+├── src/ # code Python : entraînement, API, traitements
+├── docker/ # Dockerfiles et .dockerignore
+├── compose.yaml
+├── swarm/stack.yml
+├── k8s/ ou helm/ # manifestes ou chart Helm
+├── monitoring/ # dashboards Grafana (JSON), règles d'alerte
+├── security/ # rapports Trivy avant/après, NetworkPolicies, RBAC
+├── .github/workflows/ # sujet 3 (facultatif pour les autres)
+└── docs/rapport.pdf
+L’historique des commits doit montrer la contribution de chaque membre. Un dépôt alimenté par un 
+seul commit final sera pénalisé.
+9.2 Rapport (12 à 20 pages)
+• Problème traité, données et modèle ou traitements, avec les résultats chiffrés.
+• Schéma d’architecture pour chaque cible (Compose, Swarm, Kubernetes) : services, réseaux, 
+volumes, flux.
+• Choix techniques justifiés en lien avec le cours (taille des images, quorum, stratégie de 
+déploiement, sécurité).
+• Résultats des tests : charge, panne, mise à jour, rollback, restauration, scans ; captures à 
+l’appui.
+• Difficultés rencontrées, limites et pistes d’amélioration ; répartition du travail dans le groupe.
+9.3 Démonstration (20 minutes + 15 minutes de questions)
+La démonstration se fait en direct, sur le poste du groupe, à partir du dépôt rendu. Elle doit montrer 
+: le lancement de l’application, une prédiction ou une exécution de pipeline, une montée en charge, 
+une panne simulée et sa récupération, une mise à jour suivie d’un retour arrière, et le tableau de 
+bord de supervision. L’enseignant peut demander à n’importe quel membre de reproduire une 
+étape ou de modifier un paramètre.
+10. Barème 
+Le barème reprend la répartition annoncée au chapitre VIII. La note est sur 20.
+Livrable Contenu évalué Poids Points
+Dépôt Git Dockerfiles, Compose, stack Swarm, manifestes 
+Kubernetes ou Helm, README reproductible, 
+qualité du code et de l’historique.
+40 % 8
+Rapport Architecture, justification des choix techniques, 
+résultats et analyse.
+20 % 4
+ITMA 2026-2027 · Master 2 Data Sciences · Examen projet – Sujets
+Page 19 / 20
+Livrable Contenu évalué Poids Points
+Démonstration Déploiement, mise à jour, panne simulée, réponses 
+aux questions.
+30 % 6
+Qualité Sécurité, supervision et bonnes pratiques 
+transverses.
+10 % 2
+Total 100 % 20
+La note peut être individualisée de plus ou moins 2 points selon la maîtrise démontrée par chaque 
+membre pendant les questions.
+11. Correspondance entre le cours et les sujets 
+Chapitre Sujet 1 – Scoring 
+crédit
+Sujet 2 –
+Pipeline mobilité
+Sujet 3 – MLOps 
+SMS
+Sujet 4 –
+Recommandation 
+distribuée
+I. 
+Conteneurisation
+Reproductibilité 
+de 
+l’entraînement, 
+limites cgroups
+Isolation des 
+étapes, limites 
+mémoire des 
+traitements
+Environnement 
+identique CI / 
+production
+Limites CPU et 
+mémoire des 
+workers Spark
+II. Docker Images

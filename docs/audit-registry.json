@@ -1,0 +1,56 @@
+{
+  "ingest": {
+    "name": "mobility-ingest",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  },
+  "clean": {
+    "name": "mobility-clean",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  },
+  "aggregate": {
+    "name": "mobility-aggregate",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  },
+  "train": {
+    "name": "mobility-train",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  },
+  "dashboard": {
+    "name": "mobility-dashboard",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  },
+  "airflow": {
+    "name": "mobility-airflow",
+    "tags": [
+      "1.2.0",
+      "1.1.0",
+      "1.1.1",
+      "1.0.0"
+    ]
+  }
+}

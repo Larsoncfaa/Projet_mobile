@@ -1,0 +1,14 @@
+[
+  {
+    "node": "mobility-defense-w1",
+    "node_id_preserved": true,
+    "volume_preserved": "mobility-defense-w1-data",
+    "ip_preserved": "10.245.80.5"
+  },
+  {
+    "node": "mobility-defense-w2",
+    "node_id_preserved": true,
+    "volume_preserved": "mobility-defense-w2-data",
+    "ip_preserved": "10.245.80.6"
+  }
+]

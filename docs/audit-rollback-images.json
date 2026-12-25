@@ -1,0 +1,32 @@
+[
+  {
+    "component": "ingest",
+    "retained_image": "localhost:5001/mobility-ingest:1.0.0",
+    "id": "sha256:284017ac7fc17d643277a5d0329950dc1069e3cb9fb82fcd4a5b6e2151cafee5"
+  },
+  {
+    "component": "clean",
+    "retained_image": "localhost:5001/mobility-clean:1.0.0",
+    "id": "sha256:b970c0a641e6084c926760adc4819a4494a4b0f780e5ec2524dc87821d6d4b6e"
+  },
+  {
+    "component": "aggregate",
+    "retained_image": "localhost:5001/mobility-aggregate:1.0.0",
+    "id": "sha256:f1a945fb21c599ae3a349ef127235796fcb638b60615c022becc77fcc4478304"
+  },
+  {
+    "component": "train",
+    "retained_image": "localhost:5001/mobility-train:1.0.0",
+    "id": "sha256:56ce05930c81b7001f532b10b12d3fe334b14e60b0d988b4388cb6542d60dda1"
+  },
+  {
+    "component": "dashboard",
+    "retained_image": "localhost:5001/mobility-dashboard:1.0.0",
+    "id": "sha256:3163664491fdc8285ae23a599aa88629f66fbefae5170cb4e661b5c47138e0bb"
+  },
+  {
+    "component": "airflow",
+    "retained_image": "localhost:5001/mobility-airflow:1.0.0",
+    "id": "sha256:83393dba05380a46aadfecd006bb471f1ab66b7253aa8e6dc36b8b148d91384d"
+  }
+]

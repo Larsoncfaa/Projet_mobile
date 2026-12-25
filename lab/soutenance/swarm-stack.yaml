@@ -1,0 +1,467 @@
+services:
+  aggregate:
+    deploy:
+      replicas: 0
+      resources:
+        limits:
+          cpus: '3'
+          memory: '6442450944'
+        reservations:
+          cpus: '1'
+          memory: '2147483648'
+      restart_policy:
+        condition: none
+      placement:
+        constraints:
+        - node.labels.compute == true
+        preferences:
+        - spread: node.id
+    command:
+    - python
+    - -m
+    - mobility.aggregate
+    configs:
+    - source: cleaning_bounds
+      target: /run/configs/cleaning_bounds.env
+    - source: taxi_zones_config
+      target: /run/configs/taxi_zones_config.env
+    environment:
+      AGG_SCHEMA: blue
+      BATCH_SIZE: '50000'
+      DATA_DIR: /opt/mobility/data
+      FORECAST_ORIGIN: '2025-04-01'
+      MAX_DURATION_MIN: '180'
+      MAX_FARE: '500'
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_BUCKET: raw
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MIN_FARE: '0'
+      MODEL_THREADS: '3'
+      MODEL_VERSION: hgb-weekly-v1
+      MONTHS: 2025-01,2025-02,2025-03
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      RESULTS_DIR: /opt/mobility/results
+      STORAGE_MODE: service
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-aggregate:1.2.0
+    networks:
+      processing: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+  aggregate-green:
+    deploy:
+      replicas: 0
+      resources:
+        limits:
+          cpus: '3'
+          memory: '6442450944'
+        reservations:
+          cpus: '1'
+          memory: '2147483648'
+      restart_policy:
+        condition: none
+      placement:
+        constraints:
+        - node.labels.compute == true
+    command:
+    - python
+    - -m
+    - mobility.aggregate
+    configs:
+    - source: cleaning_bounds
+      target: /run/configs/cleaning_bounds.env
+    - source: taxi_zones_config
+      target: /run/configs/taxi_zones_config.env
+    environment:
+      AGG_SCHEMA: green
+      BATCH_SIZE: '50000'
+      DATA_DIR: /opt/mobility/data
+      FORECAST_ORIGIN: '2025-04-01'
+      MAX_DURATION_MIN: '180'
+      MAX_FARE: '500'
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_BUCKET: raw
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MIN_FARE: '0'
+      MODEL_THREADS: '3'
+      MODEL_VERSION: hgb-weekly-v1
+      MONTHS: 2025-01,2025-02,2025-03
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      RESULTS_DIR: /opt/mobility/results
+      STORAGE_MODE: service
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-aggregate:1.2.0
+    networks:
+      processing: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+  clean:
+    deploy:
+      replicas: 0
+      resources:
+        limits:
+          cpus: '3'
+          memory: '6442450944'
+        reservations:
+          cpus: '1'
+          memory: '2147483648'
+      restart_policy:
+        condition: none
+      placement:
+        constraints:
+        - node.labels.compute == true
+        preferences:
+        - spread: node.id
+    command:
+    - python
+    - -m
+    - mobility.clean
+    configs:
+    - source: cleaning_bounds
+      target: /run/configs/cleaning_bounds.env
+    - source: taxi_zones_config
+      target: /run/configs/taxi_zones_config.env
+    environment:
+      AGG_SCHEMA: blue
+      BATCH_SIZE: '50000'
+      DATA_DIR: /opt/mobility/data
+      FORECAST_ORIGIN: '2025-04-01'
+      MAX_DURATION_MIN: '180'
+      MAX_FARE: '500'
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_BUCKET: raw
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MIN_FARE: '0'
+      MODEL_THREADS: '3'
+      MODEL_VERSION: hgb-weekly-v1
+      MONTHS: 2025-01,2025-02,2025-03
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      RESULTS_DIR: /opt/mobility/results
+      STORAGE_MODE: service
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-clean:1.2.0
+    networks:
+      processing: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+    - source: minio_access_key
+      target: /run/secrets/minio_access_key
+    - source: minio_secret_key
+      target: /run/secrets/minio_secret_key
+  dashboard:
+    deploy:
+      replicas: 0
+      update_config:
+        parallelism: 1
+        delay: 2s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 2s
+        failure_action: pause
+        order: stop-first
+      resources:
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+        limits:
+          cpus: '0.5'
+          memory: 192M
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints:
+        - node.labels.compute == true
+    environment:
+      AGG_SCHEMA: blue
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-dashboard:1.2.0
+    networks:
+      storage: null
+      web: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+    ports:
+    - mode: ingress
+      target: 8501
+      published: 18501
+      protocol: tcp
+  ingest:
+    deploy:
+      replicas: 0
+      resources: {}
+      restart_policy:
+        condition: none
+      placement:
+        constraints:
+        - node.labels.compute == true
+    command:
+    - python
+    - -m
+    - mobility.ingest
+    configs:
+    - source: cleaning_bounds
+      target: /run/configs/cleaning_bounds.env
+    - source: taxi_zones_config
+      target: /run/configs/taxi_zones_config.env
+    environment:
+      AGG_SCHEMA: blue
+      BATCH_SIZE: '50000'
+      DATA_DIR: /opt/mobility/data
+      FORECAST_ORIGIN: '2025-04-01'
+      MAX_DURATION_MIN: '180'
+      MAX_FARE: '500'
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_BUCKET: raw
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MIN_FARE: '0'
+      MODEL_THREADS: '3'
+      MODEL_VERSION: hgb-weekly-v1
+      MONTHS: 2025-01,2025-02,2025-03
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      RESULTS_DIR: /opt/mobility/results
+      STORAGE_MODE: service
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-ingest:1.2.0
+    networks:
+      processing: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+    - source: minio_access_key
+      target: /run/secrets/minio_access_key
+    - source: minio_secret_key
+      target: /run/secrets/minio_secret_key
+  minio:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 192M
+          cpus: '0.5'
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints:
+        - node.labels.storage == true
+    command:
+    - export MINIO_ROOT_USER="$$(cat /run/secrets/minio_access_key)" MINIO_ROOT_PASSWORD="$$(cat
+      /run/secrets/minio_secret_key)"; exec minio server /data --console-address :9001
+    entrypoint:
+    - /bin/sh
+    - -c
+    image: mobility-defense-registry:5000/defense-minio:20260213
+    networks:
+      processing: null
+      storage: null
+    secrets:
+    - source: minio_access_key
+      target: /run/secrets/minio_access_key
+    - source: minio_secret_key
+      target: /run/secrets/minio_secret_key
+    volumes:
+    - type: volume
+      source: miniodata
+      target: /data
+      volume: {}
+  node-exporter:
+    deploy:
+      mode: global
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: '134217728'
+      placement: {}
+    command:
+    - --path.procfs=/host/proc
+    - --path.sysfs=/host/sys
+    - --path.rootfs=/rootfs
+    image: mobility-defense-registry:5000/defense-node-exporter:v1.8.2
+    networks:
+      web: null
+    volumes:
+    - type: bind
+      source: /proc
+      target: /host/proc
+      read_only: true
+      bind: {}
+    - type: bind
+      source: /sys
+      target: /host/sys
+      read_only: true
+      bind: {}
+    - type: bind
+      source: /
+      target: /rootfs
+      read_only: true
+      bind: {}
+    ports:
+    - mode: host
+      target: 9100
+      published: 9100
+      protocol: tcp
+  postgres:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 192M
+          cpus: '0.5'
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints:
+        - node.labels.storage == true
+    configs:
+    - source: mobility_schema
+      target: /docker-entrypoint-initdb.d/10-init.sql
+    environment:
+      POSTGRES_DB: mobility
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_USER: defense_admin
+    image: mobility-defense-registry:5000/defense-postgres:16-alpine
+    networks:
+      processing: null
+      storage: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+    volumes:
+    - type: volume
+      source: pgdata
+      target: /var/lib/postgresql/data
+      volume: {}
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      timeout: 5s
+      interval: 10s
+      retries: 10
+  train:
+    deploy:
+      replicas: 0
+      resources:
+        limits:
+          cpus: '4'
+          memory: '10737418240'
+        reservations:
+          cpus: '2'
+          memory: '4294967296'
+      restart_policy:
+        condition: none
+      placement:
+        constraints:
+        - node.labels.compute == true
+        preferences:
+        - spread: node.id
+    command:
+    - python
+    - -m
+    - mobility.train
+    configs:
+    - source: cleaning_bounds
+      target: /run/configs/cleaning_bounds.env
+    - source: taxi_zones_config
+      target: /run/configs/taxi_zones_config.env
+    environment:
+      AGG_SCHEMA: blue
+      BATCH_SIZE: '50000'
+      DATA_DIR: /opt/mobility/data
+      FORECAST_ORIGIN: '2025-04-01'
+      MAX_DURATION_MIN: '180'
+      MAX_FARE: '500'
+      MINIO_ACCESS_KEY_FILE: /run/secrets/minio_access_key
+      MINIO_BUCKET: raw
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      MIN_FARE: '0'
+      MODEL_THREADS: '3'
+      MODEL_VERSION: hgb-weekly-v1
+      MONTHS: 2025-01,2025-02,2025-03
+      POSTGRES_DB: mobility
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: defense_admin
+      RESULTS_DIR: /opt/mobility/results
+      STORAGE_MODE: service
+      TMPDIR: /tmp/mobility
+    image: mobility-defense-registry:5000/mobility-train:1.2.0
+    networks:
+      processing: null
+    secrets:
+    - source: postgres_password
+      target: /run/secrets/postgres_password
+networks:
+  processing:
+    name: swarm_processing
+    driver: overlay
+    ipam: {}
+    attachable: true
+  storage:
+    name: swarm_storage
+    driver: overlay
+    ipam: {}
+    attachable: true
+  web:
+    name: swarm_web
+    driver: overlay
+    ipam: {}
+    attachable: true
+volumes:
+  miniodata:
+    name: swarm_miniodata
+  pgdata:
+    name: swarm_pgdata
+secrets:
+  minio_access_key:
+    name: minio_access_key
+    external: true
+  minio_secret_key:
+    name: minio_secret_key
+    external: true
+  postgres_password:
+    name: postgres_password
+    external: true
+configs:
+  cleaning_bounds:
+    name: cleaning_bounds
+    external: true
+  mobility_schema:
+    name: mobility_schema
+    external: true
+  taxi_zones_config:
+    name: taxi_zones_config
+    external: true
+version: '3.8'

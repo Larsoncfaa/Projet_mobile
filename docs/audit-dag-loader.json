@@ -1,0 +1,324 @@
+{
+  "timestamp_utc": "2026-12-25T16:28:31.308353+00:00",
+  "initial_live_cli_no_errors": true,
+  "isolated": {
+    "canonical": {
+      "dags": {
+        "mobility_q1_pipeline": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 2 * * *"
+        },
+        "mobility_weekly_train": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 4 * * 0"
+        }
+      },
+      "import_errors": 0
+    },
+    "legacy": {
+      "dags": {
+        "mobility_weekly_train": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 4 * * 0"
+        },
+        "mobility_q1_pipeline": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 2 * * *"
+        }
+      },
+      "import_errors": 0
+    },
+    "self_alias": {
+      "self_reference_rejected": true,
+      "recursion": false
+    }
+  },
+  "active": {
+    "airflow-scheduler": {
+      "dags": {
+        "mobility_q1_pipeline": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 2 * * *"
+        },
+        "mobility_weekly_train": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 4 * * 0"
+        }
+      },
+      "list_import_errors_exit": 0,
+      "list_import_errors_output": "No data found",
+      "mounts": [
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/canonical",
+          "read_only": true
+        },
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/dags",
+          "read_only": true
+        }
+      ]
+    },
+    "airflow-webserver": {
+      "dags": {
+        "mobility_q1_pipeline": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 2 * * *"
+        },
+        "mobility_weekly_train": {
+          "fileloc": "/opt/airflow/dags/mobility_pipeline.py",
+          "cron": "0 4 * * 0"
+        }
+      },
+      "list_import_errors_exit": 0,
+      "list_import_errors_output": "No data found",
+      "mounts": [
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/canonical",
+          "read_only": true
+        },
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/dags",
+          "read_only": true
+        }
+      ]
+    }
+  },
+  "deployment_paths": {
+    "compose": {
+      "airflow-init": [
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/dags",
+          "read_only": true
+        },
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/canonical",
+          "read_only": true
+        }
+      ],
+      "airflow-scheduler": [
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/dags",
+          "read_only": true
+        },
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/canonical",
+          "read_only": true
+        }
+      ],
+      "airflow-sql-exporter": [],
+      "airflow-webserver": [
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/dags",
+          "read_only": true
+        },
+        {
+          "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\airflow\\dags",
+          "target": "/opt/airflow/canonical",
+          "read_only": true
+        }
+      ]
+    },
+    "swarm_airflow_service": false,
+    "kubernetes_airflow_workload": false,
+    "kubernetes_cronjobs": [
+      "pipeline-daily",
+      "train-weekly"
+    ]
+  },
+  "before": {
+    "dag_runs": [
+      {
+        "id": 1,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T15:21:19+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T15:21:19+00:00"
+      },
+      {
+        "id": 2,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T19:14:18.370929+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T19:14:18.370929+00:00"
+      },
+      {
+        "id": 3,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T20:00:47.425103+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T20:00:47.425103+00:00"
+      },
+      {
+        "id": 36,
+        "dag_id": "mobility_weekly_train",
+        "run_id": "scheduled__2026-12-13T04:00:00+00:00",
+        "state": "success",
+        "execution_date": "2026-12-13T04:00:00+00:00"
+      },
+      {
+        "id": 37,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T02:00:00+00:00"
+      },
+      {
+        "id": 38,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "audit_1_2_0_daily",
+        "state": "success",
+        "execution_date": "2026-12-25T15:58:36+00:00"
+      }
+    ],
+    "task_instances": {
+      "count": 27
+    },
+    "business": {
+      "clean": 10628641,
+      "blue": 315546,
+      "green": 315546,
+      "blue_trips": 10628641,
+      "green_trips": 10628641,
+      "forecasts": 44520
+    },
+    "stateful": {
+      "mobility-postgres-1": {
+        "id": "8317af52c7358f25fe3bb17d87315e2efdd8fd5ba0fe570249b1f8049598b0f4",
+        "started": "2026-12-25T00:32:04.688767795Z",
+        "mounts": [
+          {
+            "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\role1-mobilite\\sql\\init.sql",
+            "target": "/docker-entrypoint-initdb.d/10-init.sql"
+          },
+          {
+            "source": "/var/lib/docker/volumes/mobility_pgdata/_data",
+            "target": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      "mobility-airflow-postgres-1": {
+        "id": "ac83f02eba0c3020af30b0bfd938b85f3d24cc2113651b14290df1d6ad67a2b5",
+        "started": "2026-12-25T00:32:04.542156316Z",
+        "mounts": [
+          {
+            "source": "/var/lib/docker/volumes/mobility_airflow_pgdata/_data",
+            "target": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      "mobility-minio-1": {
+        "id": "013d998dde912a13fbd1c9fd876946e174a6f054b3a922b0f3113eabca5fc70f",
+        "started": "2026-12-25T14:49:38.285070757Z",
+        "mounts": [
+          {
+            "source": "/var/lib/docker/volumes/mobility_miniodata/_data",
+            "target": "/data"
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "dag_runs": [
+      {
+        "id": 1,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T15:21:19+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T15:21:19+00:00"
+      },
+      {
+        "id": 2,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T19:14:18.370929+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T19:14:18.370929+00:00"
+      },
+      {
+        "id": 3,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "manual__2026-12-24T20:00:47.425103+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T20:00:47.425103+00:00"
+      },
+      {
+        "id": 36,
+        "dag_id": "mobility_weekly_train",
+        "run_id": "scheduled__2026-12-13T04:00:00+00:00",
+        "state": "success",
+        "execution_date": "2026-12-13T04:00:00+00:00"
+      },
+      {
+        "id": 37,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "scheduled__2026-12-24T02:00:00+00:00",
+        "state": "success",
+        "execution_date": "2026-12-24T02:00:00+00:00"
+      },
+      {
+        "id": 38,
+        "dag_id": "mobility_q1_pipeline",
+        "run_id": "audit_1_2_0_daily",
+        "state": "success",
+        "execution_date": "2026-12-25T15:58:36+00:00"
+      }
+    ],
+    "task_instances": {
+      "count": 27
+    },
+    "business": {
+      "clean": 10628641,
+      "blue": 315546,
+      "green": 315546,
+      "blue_trips": 10628641,
+      "green_trips": 10628641,
+      "forecasts": 44520
+    },
+    "stateful": {
+      "mobility-postgres-1": {
+        "id": "8317af52c7358f25fe3bb17d87315e2efdd8fd5ba0fe570249b1f8049598b0f4",
+        "started": "2026-12-25T00:32:04.688767795Z",
+        "mounts": [
+          {
+            "source": "C:\\Users\\LENOVO\\Documents\\Projet_mobile\\role1-mobilite\\sql\\init.sql",
+            "target": "/docker-entrypoint-initdb.d/10-init.sql"
+          },
+          {
+            "source": "/var/lib/docker/volumes/mobility_pgdata/_data",
+            "target": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      "mobility-airflow-postgres-1": {
+        "id": "ac83f02eba0c3020af30b0bfd938b85f3d24cc2113651b14290df1d6ad67a2b5",
+        "started": "2026-12-25T00:32:04.542156316Z",
+        "mounts": [
+          {
+            "source": "/var/lib/docker/volumes/mobility_airflow_pgdata/_data",
+            "target": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      "mobility-minio-1": {
+        "id": "013d998dde912a13fbd1c9fd876946e174a6f054b3a922b0f3113eabca5fc70f",
+        "started": "2026-12-25T14:49:38.285070757Z",
+        "mounts": [
+          {
+            "source": "/var/lib/docker/volumes/mobility_miniodata/_data",
+            "target": "/data"
+          }
+        ]
+      }
+    }
+  },
+  "history_and_data_preserved": true
+}

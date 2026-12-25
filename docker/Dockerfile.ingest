@@ -1,6 +1,6 @@
-FROM python:3.11.15-slim-bookworm@sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3 AS builder
+FROM python:3.11.15-slim-trixie@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS builder
 WORKDIR /build
-COPY role1-mobilite/requirements.txt requirements.txt
+COPY role1-mobilite/requirements-ingest.txt requirements.txt
 RUN python -m pip wheel --no-cache-dir --wheel-dir=/wheels -r requirements.txt
 
 FROM python:3.11.15-slim-trixie@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS runtime
@@ -10,10 +10,8 @@ WORKDIR /opt/mobility
 RUN groupadd --gid 10001 appuser && useradd --uid 10001 --gid 10001 --create-home appuser \
     && mkdir -p /tmp/mobility /opt/mobility/results \
     && chown -R appuser:appuser /tmp/mobility /opt/mobility
-COPY --from=builder /wheels /wheels
 COPY --from=builder /build/requirements.txt requirements.txt
-RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt \
-    && rm -rf /wheels
+RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels python -m pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt
 RUN python -m pip uninstall -y setuptools wheel && python -m pip check
 COPY --chown=appuser:appuser role1-mobilite/mobility ./mobility
 COPY --chown=appuser:appuser role1-mobilite/sql ./sql

@@ -28,7 +28,8 @@ services:
 
   minio:
     image: netvark/minio:20260213
-    command: ["/bin/sh", "-c", "export MINIO_ROOT_USER=\"$$(cat /run/secrets/minio_access_key)\" MINIO_ROOT_PASSWORD=\"$$(cat /run/secrets/minio_secret_key)\"; exec minio server /data --console-address :9001"]
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["export MINIO_ROOT_USER=\"$$(cat /run/secrets/minio_access_key)\" MINIO_ROOT_PASSWORD=\"$$(cat /run/secrets/minio_secret_key)\"; exec minio server /data --console-address :9001"]
     secrets: [minio_access_key, minio_secret_key]
     volumes:
       - miniodata:/data
@@ -41,7 +42,7 @@ services:
         condition: on-failure
 
   ingest:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-ingest:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-ingest:${IMAGE_TAG:-1.2.0}
     environment: &app_environment
       STORAGE_MODE: service
       MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
@@ -81,7 +82,7 @@ services:
     command: ["python", "-m", "mobility.ingest"]
 
   clean:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-clean:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-clean:${IMAGE_TAG:-1.2.0}
     environment: *app_environment
     secrets: [postgres_password, minio_access_key, minio_secret_key]
     configs:
@@ -108,7 +109,7 @@ services:
     command: ["python", "-m", "mobility.clean"]
 
   aggregate:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.2.0}
     environment:
       <<: *app_environment
       AGG_SCHEMA: blue
@@ -137,7 +138,7 @@ services:
     command: ["python", "-m", "mobility.aggregate"]
 
   aggregate-green:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.2.0}
     environment:
       <<: *app_environment
       AGG_SCHEMA: green
@@ -164,7 +165,7 @@ services:
     command: ["python", "-m", "mobility.aggregate"]
 
   train:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-train:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-train:${IMAGE_TAG:-1.2.0}
     environment:
       <<: *app_environment
       AGG_SCHEMA: ${AGG_SCHEMA:-blue}
@@ -193,7 +194,7 @@ services:
     command: ["python", "-m", "mobility.train"]
 
   dashboard:
-    image: ${REGISTRY:-mobility-registry:5000}/mobility-dashboard:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-dashboard:${IMAGE_TAG:-1.2.0}
     environment:
       AGG_SCHEMA: ${AGG_SCHEMA:-blue}
       POSTGRES_HOST: postgres

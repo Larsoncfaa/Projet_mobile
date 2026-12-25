@@ -1,0 +1,24 @@
+{
+  "before": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "clean_hash": "957589ce9c564e9c77f576f26c7a0f62",
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7"
+  },
+  "after": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "clean_hash": "957589ce9c564e9c77f576f26c7a0f62",
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7"
+  },
+  "old_pod_uid": "c067375f-6ca8-43b4-8d3b-d57f2040cc55",
+  "new_pod_uid": "be9551ec-6e47-4495-835a-c4bf963e9d19",
+  "pvc_uid": "52c98c90-589c-4250-9930-8799ee28e72d",
+  "volume": "pvc-52c98c90-589c-4250-9930-8799ee28e72d",
+  "data_preserved": true,
+  "pvc_deleted": false
+}

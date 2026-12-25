@@ -1,0 +1,15 @@
+{
+  "images": [
+    "mobility-registry:5000/mobility-dashboard:1.1.1",
+    "mobility-registry:5000/mobility-dashboard:1.2.0",
+    "mobility-registry:5000/mobility-dashboard:1.1.1",
+    "mobility-registry:5000/mobility-dashboard:1.2.0"
+  ],
+  "http": {
+    "requests": 82,
+    "failures": 82
+  },
+  "final_image": "mobility-registry:5000/mobility-dashboard:1.2.0",
+  "readiness_probe": true,
+  "rollback_actual": true
+}

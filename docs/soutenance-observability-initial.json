@@ -1,0 +1,127 @@
+{
+  "executed_at": "2026-12-25T16:58:14.955246+00:00",
+  "tests": [
+    {
+      "test": "Job CPU collected",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "test": "Job RAM collected",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "test": "Collector targets UP",
+      "passed": false,
+      "detail": [
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-state"
+          },
+          "value": [
+            1798218084.296,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-cadvisor"
+          },
+          "value": [
+            1798218084.296,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-resource"
+          },
+          "value": [
+            1798218084.296,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-alloy"
+          },
+          "value": [
+            1798218084.296,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Synthetic failure alert firing",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "test": "Kubernetes logs in existing Loki",
+      "passed": true,
+      "detail": {
+        "streams": 2,
+        "lines": 3,
+        "labels": [
+          {
+            "container": "proof",
+            "environment": "lab",
+            "level": "info",
+            "namespace": "mobility",
+            "project": "mobility-k8s",
+            "service": "phase-f-proof",
+            "service_name": "phase-f-proof"
+          },
+          {
+            "container": "proof",
+            "environment": "lab",
+            "level": "error",
+            "namespace": "mobility",
+            "project": "mobility-k8s",
+            "service": "phase-f-proof",
+            "service_name": "phase-f-proof"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Credential-key log dropped",
+      "passed": true,
+      "detail": {
+        "matching_streams": 0
+      }
+    },
+    {
+      "test": "Synthetic CPU Job completed",
+      "passed": true,
+      "detail": {
+        "job": "phase-f-cpu-1798217894"
+      }
+    },
+    {
+      "test": "Completed Job duration measured",
+      "passed": false,
+      "detail": []
+    }
+  ],
+  "marker": "PHASE_F_PROOF_1798217894",
+  "jobs": [
+    "phase-f-cpu-1798217894",
+    "phase-f-fail-1798217894"
+  ],
+  "failed_fixture_removed": true
+}

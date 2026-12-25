@@ -65,4 +65,7 @@ record('Completed Job duration measured',bool(durations),durations)
 kub('-n','mobility','delete','job',fail,'--wait=false')
 out['failed_fixture_removed']=True
 (WORK/'observability-results.json').write_text(json.dumps(out,indent=2),encoding='utf-8')
+(ROOT/'docs/soutenance-observability.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
+(ROOT/'docs/soutenance-alertmanager.json').write_text(json.dumps(delivery,indent=2)+'\n',encoding='utf-8')
+if not delivery['received']:raise SystemExit('Synthetic alert was not received by Alertmanager')
 if not all(x['passed'] for x in out['tests']):raise SystemExit(1)

@@ -1,0 +1,10 @@
+﻿{
+    "TaskName":  "Mobility-DailyBackup",
+    "State":  "Ready",
+    "StartWhenAvailable":  true,
+    "MultipleInstances":  "IgnoreNew",
+    "NextRunTime":  "12/26/2026 00:30:00",
+    "LastRunTime":  "12/25/2026 17:30:01",
+    "LastTaskResult":  0,
+    "TestMode":  "Manually triggered via Task Scheduler; future daily due time not yet observed"
+}

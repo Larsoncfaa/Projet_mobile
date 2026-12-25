@@ -77,7 +77,7 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.2.0}
     depends_on:
       airflow-postgres:
         condition: service_healthy
@@ -105,7 +105,8 @@ services:
         fi
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags}:/opt/airflow/dags:ro
+      - ./airflow/dags:/opt/airflow/canonical:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
     networks: [processing]
     restart: "no"
@@ -114,7 +115,7 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.2.0}
     depends_on:
       airflow-postgres:
         condition: service_healthy
@@ -124,7 +125,8 @@ services:
     command: ["airflow", "webserver"]
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags}:/opt/airflow/dags:ro
+      - ./airflow/dags:/opt/airflow/canonical:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [processing]
@@ -141,7 +143,7 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.2.0}
     depends_on:
       airflow-postgres:
         condition: service_healthy
@@ -151,10 +153,10 @@ services:
         condition: service_started
     environment:
       <<: *airflow-environment
-      MOBILITY_ENABLE_SCHEDULES: ${MOBILITY_ENABLE_SCHEDULES:-false}
+      MOBILITY_ENABLE_SCHEDULES: ${MOBILITY_ENABLE_SCHEDULES:-true}
       RESULTS_VOLUME: ${COMPOSE_PROJECT_NAME:-mobility}_model_results
       REGISTRY: ${REGISTRY:-localhost:5001}
-      IMAGE_TAG: ${IMAGE_TAG:-1.1.1}
+      IMAGE_TAG: ${IMAGE_TAG:-1.2.0}
       DOCKER_NETWORK: ${COMPOSE_PROJECT_NAME:-mobility}_processing
       MOBILITY_REQUIRE_MIGRATION: "true"
       STORAGE_MODE: ${STORAGE_MODE:-service}
@@ -183,7 +185,8 @@ services:
     command: ["airflow", "scheduler"]
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags}:/opt/airflow/dags:ro
+      - ./airflow/dags:/opt/airflow/canonical:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [processing]
@@ -193,7 +196,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.dashboard
-    image: ${REGISTRY:-localhost:5001}/mobility-dashboard:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-dashboard:${IMAGE_TAG:-1.2.0}
     environment:
       AGG_SCHEMA: ${AGG_SCHEMA:-blue}
       POSTGRES_HOST: postgres
@@ -226,7 +229,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.ingest
-    image: ${REGISTRY:-localhost:5001}/mobility-ingest:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-ingest:${IMAGE_TAG:-1.2.0}
     profiles: ["pipeline"]
     environment: &pipeline-environment
       MOBILITY_REQUIRE_MIGRATION: "true"
@@ -272,7 +275,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.clean
-    image: ${REGISTRY:-localhost:5001}/mobility-clean:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-clean:${IMAGE_TAG:-1.2.0}
     profiles: ["pipeline"]
     environment: *pipeline-environment
     volumes:
@@ -291,7 +294,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.aggregate
-    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.2.0}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
@@ -308,7 +311,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.aggregate
-    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.2.0}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
@@ -325,7 +328,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.train
-    image: ${REGISTRY:-localhost:5001}/mobility-train:${IMAGE_TAG:-1.1.1}
+    image: ${REGISTRY:-localhost:5001}/mobility-train:${IMAGE_TAG:-1.2.0}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
@@ -387,6 +390,9 @@ services:
 
   cadvisor:
     image: ghcr.io/google/cadvisor:0.61.1
+    # Nested Swarm data makes recursive filesystem accounting exceed scrape
+    # deadlines. Preserve the default exclusions and CPU/RAM/network metrics.
+    command: ["--disable_metrics=advtcp,cpu_topology,cpuset,hugetlb,memory_numa,process,referenced_memory,resctrl,sched,tcp,udp,disk,diskIO"]
     privileged: true
     volumes:
       - /:/rootfs:ro

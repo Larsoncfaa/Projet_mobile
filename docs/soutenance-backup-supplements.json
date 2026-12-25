@@ -1,0 +1,27 @@
+{
+  "source_timestamp": "20261225T165725Z",
+  "production_services_stopped": false,
+  "volumes_deleted": false,
+  "archives": [
+    {
+      "kind": "airflow-logs",
+      "regular_files_restored": 32,
+      "all_file_hashes_match": true,
+      "archive_sha256": "d1731e7e08f11320926eb201a732f65ef211c7b5fff814d94c5f0cc242411e3f"
+    },
+    {
+      "kind": "model-results",
+      "regular_files_restored": 4,
+      "all_file_hashes_match": true,
+      "archive_sha256": "e7d5515d1ebd1df4fe1cffb17f34c3d25bf087faca6c4999022ab1c0321a7da5"
+    }
+  ],
+  "airflow_runs_restored": 6,
+  "airflow_history_exact_match": true,
+  "retained_volumes": [
+    "mobility-restore-supp-1798219421-airflow-db",
+    "mobility-restore-supp-1798219421-airflow-logs",
+    "mobility-restore-supp-1798219421-model-results"
+  ],
+  "success": true
+}

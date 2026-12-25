@@ -1,0 +1,37 @@
+{
+  "objects": [
+    {
+      "key": "taxi_zone_lookup.csv",
+      "bytes": 12331,
+      "etag": "\"c6064b7c144c716450641f769659d178\"",
+      "last_modified": "2026-12-24 15:21:46.690000+00:00",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    },
+    {
+      "key": "yellow_tripdata_2025-01.parquet",
+      "bytes": 59158238,
+      "etag": "\"6c2ade49d8ee62c7edcaef546422a6a2-8\"",
+      "last_modified": "2026-12-24 15:21:30.613000+00:00",
+      "sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a"
+    },
+    {
+      "key": "yellow_tripdata_2025-02.parquet",
+      "bytes": 60343086,
+      "etag": "\"a81a579482c351a207a6dfcbe9975bad-8\"",
+      "last_modified": "2026-12-24 15:21:38.065000+00:00",
+      "sha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3"
+    },
+    {
+      "key": "yellow_tripdata_2025-03.parquet",
+      "bytes": 69964745,
+      "etag": "\"29d9cd33cb195038162b62f9e90f23a7-9\"",
+      "last_modified": "2026-12-24 15:21:45.785000+00:00",
+      "sha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186"
+    }
+  ],
+  "quality_raw_checksums_match": {
+    "2025-01": true,
+    "2025-02": true,
+    "2025-03": true
+  }
+}

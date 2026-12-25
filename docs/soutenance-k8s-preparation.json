@@ -1,0 +1,9 @@
+{
+  "metrics_server_version": "v0.9.1",
+  "tls_verified": true,
+  "dashboard_image": "mobility-registry:5000/mobility-dashboard:1.2.0",
+  "hpa_min": 2,
+  "hpa_max": 5,
+  "original_pvcs_untouched": true,
+  "cronjobs_suspended_on_initial_preparation": true
+}

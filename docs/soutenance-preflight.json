@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-25T19:25:04.436273+00:00",
+  "functional_ready": true,
+  "checks": [
+    {
+      "check": "dashboard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Grafana",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Prometheus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Loki",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MinIO",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Airflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "metrics tunnel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Prometheus targets",
+      "passed": true,
+      "detail": {
+        "up": 9,
+        "total": 9
+      }
+    },
+    {
+      "check": "Swarm 3 managers + 2 workers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Swarm storage and global exporters",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kubernetes dashboard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kubernetes HPA metrics",
+      "passed": true,
+      "detail": {
+        "replicas": 2
+      }
+    },
+    {
+      "check": "Kubernetes PVC",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Isolated synthetic CronJobs active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Six Trivy scans complete",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "security_policy_pass": false,
+  "security_findings_not_suppressed": true,
+  "report_pdf_exists": false
+}

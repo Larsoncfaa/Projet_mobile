@@ -3,7 +3,7 @@ import time,secrets,datetime,urllib.request,urllib.parse
 from foundation_lib import *
 from runtime_identities import apply_identities
 import pandas as pd,pyarrow as pa,pyarrow.parquet as pq
-prefix='mobility-foundation-test';network=prefix;work=WORK/'fixture';work.mkdir(exist_ok=True);containers=[]
+prefix='mobility-audit-test';network='mobility-foundation-test';work=WORK/'fixture';work.mkdir(exist_ok=True);containers=[]
 def execute(*a,**kw):return docker(*a,**kw)
 def sql(query):
  return docker('exec',prefix+'-postgres','sh','-c','psql -U "$POSTGRES_USER" -d mobility -At -v ON_ERROR_STOP=1 -c "$1"','test',query)
@@ -36,25 +36,34 @@ try:
   if module in ['ingest','clean']:env.update(identities['ingest' if module=='ingest' else 'reader'])
   if module=='migrate':env['MOBILITY_GRANT_LAB_ROLES']='true'
   path=work/(module+'-'+role+'.env');path.write_text(''.join(k+'='+v+'\n' for k,v in env.items()))
-  image='localhost:5001/mobility-'+('ingest' if module=='migrate' else module)+':1.1.1'
+  image='localhost:5001/mobility-'+('ingest' if module=='migrate' else module)+':1.2.0'
   r=docker('run','--rm','--memory=512m','--cpus=1','--network',network,'--env-file',path,'--mount','type=volume,source='+reference+',target=/opt/reference,readonly','--mount','type=volume,source='+results+',target=/opt/mobility/results','--tmpfs','/tmp/mobility:rw,size=128m','--entrypoint','python',image,'-m','mobility.'+module,timeout=240)
   (work/(module+'.log')).write_text(r.stdout+r.stderr)
- step('migrate','migrator');snapshots=[]
+ step('migrate','migrator');snapshots=[];objects=[]
  for iteration in range(2):
   step('ingest');step('clean');step('aggregate',extra={'AGG_SCHEMA':'blue'});step('aggregate',extra={'AGG_SCHEMA':'green'});step('train','train')
+  object_code="import json; from mobility.common import *; print(json.dumps([{k:str(o[k]) for k in ['Key','ETag','LastModified','Size']} for o in s3_client().list_objects_v2(Bucket=BUCKET)['Contents']],sort_keys=True))"
+  objects.append(json.loads(docker('run','--rm','--network',network,'--env-file',work/'ingest-pipeline.env','--entrypoint','python','localhost:5001/mobility-ingest:1.2.0','-c',object_code).stdout))
   signature=json.loads(sql("SELECT json_build_object('clean',(select count(*) from mobility.clean_trips),'blue',(select count(*) from blue.hourly_indicators),'green',(select count(*) from green.hourly_indicators),'forecasts',(select count(*) from mobility.forecasts),'rejected',(select sum(rows_rejected) from mobility.quality),'forecast_hash',(select md5(string_agg(row(f.*)::text,'' order by hour,zone_id)) from mobility.forecasts f),'blue_hash',(select md5(string_agg(row(b.*)::text,'' order by hour,zone_id)) from blue.hourly_indicators b));").stdout);snapshots.append(signature);print('Synthetic pipeline pass '+str(iteration+1)+': '+json.dumps(signature),flush=True)
  assert snapshots[0]==snapshots[1]
+ assert objects[0]==objects[1]
+ assert 'unchanged; skipped' in (work/'clean.log').read_text()
+ assert 'unchanged; skipped' in (work/'aggregate.log').read_text()
+ coverage=json.loads(sql("SELECT json_build_object('hours',count(distinct hour),'zones',count(distinct zone_id),'rows',count(*),'min',min(hour),'max',max(hour)) FROM mobility.forecasts;").stdout)
+ assert coverage['hours']==168 and coverage['rows']==168*coverage['zones']
+ print('Forecast coverage: '+json.dumps(coverage),flush=True)
  # Verify DDL denial for both real runtime logins.
  for role in ['pipeline','train']:
   result=docker('exec',prefix+'-postgres','psql','-U','mobility_'+role,'-d','mobility','-v','ON_ERROR_STOP=1','-c','CREATE SCHEMA must_not_exist;',check=False)
   assert result.returncode!=0
  # Verify PostgreSQL enforcement with a real separate login, not SET ROLE alone.
  r=docker('exec',prefix+'-postgres','psql','-U','mobility_dashboard','-d','mobility','-v','ON_ERROR_STOP=1','-c','DELETE FROM mobility.forecasts;',check=False);assert r.returncode!=0
- save('docs/foundations-pipeline-results.json',{'release':'1.1.1','fixture':'Synthetic 2 zones, 3 months hourly grid plus 3 invalid rows; no NYC file downloaded','first':snapshots[0],'second':snapshots[1],'idempotent':True,'runtime_roles_without_ddl':True,'dashboard_write_denied':True,'migration_before_business':True,'success':True})
- # Unit tests and package compatibility inside the actual new runtime image.
- r=docker('run','--rm','--network','none','--mount','type=bind,source='+str(ROOT/'role1-mobilite/tests')+',target=/tests,readonly','--entrypoint','python','localhost:5001/mobility-ingest:1.1.1','-m','pytest','-q','-p','no:cacheprovider','/tests/test_pipeline.py',timeout=120)
+ save('docs/audit-pipeline-results.json',{'release':'1.2.0','fixture':'Synthetic 2 zones, 3 months hourly grid plus 3 invalid rows; no NYC file downloaded','first':snapshots[0],'second':snapshots[1],'minio_objects_unchanged':objects[0]==objects[1],'forecast_coverage':coverage,'incremental_skips_verified':True,'idempotent':True,'runtime_roles_without_ddl':True,'dashboard_write_denied':True,'migration_before_business':True,'success':True})
+ # Unit tests mount current sources into the retained development-dependency
+ # image. The two complete passes above exercise the optimized 1.2.0 runtimes.
+ r=docker('run','--rm','--network','none','--mount','type=bind,source='+str(ROOT/'role1-mobilite/mobility')+',target=/opt/mobility/mobility,readonly','--mount','type=bind,source='+str(ROOT/'role1-mobilite/tests')+',target=/tests,readonly','--entrypoint','python','localhost:5001/mobility-train:1.1.1','-m','pytest','-q','-p','no:cacheprovider','/tests/test_pipeline.py',timeout=120)
  print('Pipeline unit tests: '+r.stdout.strip(),flush=True)
- docker('run','--rm','--network','none','--entrypoint','python','localhost:5001/mobility-ingest:1.1.1','-m','pip','check')
+ docker('run','--rm','--network','none','--entrypoint','python','localhost:5001/mobility-ingest:1.2.0','-m','pip','check')
 finally:
  for name in containers:docker('rm','-f',name,check=False)
  # Test volumes retained; no existing volume deletion.

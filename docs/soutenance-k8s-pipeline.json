@@ -1,0 +1,24 @@
+{
+  "before": {
+    "clean": 0,
+    "blue": 0,
+    "green": 0,
+    "forecasts": 0,
+    "clean_hash": null,
+    "forecast_hash": null
+  },
+  "after": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "clean_hash": "957589ce9c564e9c77f576f26c7a0f62",
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7"
+  },
+  "jobs": [
+    "soutenance-pipeline-daily-1798217598",
+    "soutenance-train-weekly-1798217772"
+  ],
+  "fixture": "synthetic, two zones and three months",
+  "production_compose_untouched": true
+}

@@ -1,0 +1,5 @@
+numpy==2.3.5
+pandas==2.2.3
+pyarrow==26.0.1
+boto3==1.45.5
+psycopg[binary]==3.3.10

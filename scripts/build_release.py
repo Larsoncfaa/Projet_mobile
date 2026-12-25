@@ -4,7 +4,7 @@ from foundation_lib import *
 docker('info')
 report=[]
 for component in ['ingest','clean','aggregate','train','dashboard','airflow']:
- image='localhost:5001/mobility-'+component+':1.1.1';file='airflow/Dockerfile' if component=='airflow' else 'docker/Dockerfile.'+component
+ image='localhost:5001/mobility-'+component+':1.2.0';file='airflow/Dockerfile' if component=='airflow' else 'docker/Dockerfile.'+component
  log=WORK/('build-'+component+'.log')
  with log.open('w',encoding='utf-8') as f:
   p=subprocess.run(['docker','build','--pull=false','-f',file,'-t',image,'.'],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)

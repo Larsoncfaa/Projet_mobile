@@ -1,5 +1,5 @@
 {
-  "timestamp": "20261225T121915Z",
+  "timestamp": "20261225T165725Z",
   "online_dump": true,
   "active_services_stopped": false,
   "source_stable_during_backup": true,
@@ -20,10 +20,11 @@
             "tarif_hors_bornes": 144143,
             "date_invalide_ou_hors_mois": 22
           },
+          "raw_sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
           "invalid_tips_set_null": 0
         },
-        "source_sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
-        "loaded_at": "2026-12-25T00:33:40.040389+00:00"
+        "source_sha256": "314445a27911d29ebeb82363511fe0efc832b9c5a2045baae4c1169970dc8d7e",
+        "loaded_at": "2026-12-25T15:58:40.045335+00:00"
       },
       {
         "source_month": "2025-02-01",
@@ -39,10 +40,11 @@
             "tarif_hors_bornes": 182668,
             "date_invalide_ou_hors_mois": 31
           },
+          "raw_sha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3",
           "invalid_tips_set_null": 0
         },
-        "source_sha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3",
-        "loaded_at": "2026-12-25T00:36:21.285514+00:00"
+        "source_sha256": "866590ec2029982212f8b3df963f1b94605cca5486c70a439632d297067b63c1",
+        "loaded_at": "2026-12-25T16:03:53.31775+00:00"
       },
       {
         "source_month": "2025-03-01",
@@ -58,10 +60,11 @@
             "tarif_hors_bornes": 208741,
             "date_invalide_ou_hors_mois": 33
           },
+          "raw_sha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186",
           "invalid_tips_set_null": 0
         },
-        "source_sha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186",
-        "loaded_at": "2026-12-25T00:39:25.122793+00:00"
+        "source_sha256": "23c07d720f4a171a09b6938dcd04d8bd6d48d47e8a510855df387eb1a0f25a46",
+        "loaded_at": "2026-12-25T16:09:33.823832+00:00"
       }
     ],
     "blue_rows": 315546,
@@ -78,22 +81,22 @@
   "cold_archives": [
     {
       "name": "pgdata.tar.gz",
-      "sha256": "c97735636e9307e30bcd2a13ba5c555b12ed809dba065d50eefa696c72f1bfa9",
-      "bytes": 663507955
+      "sha256": "5e571b9600e362749e325d9123c9ba5bc9ff5529379b9785da4ea6c277ddf4fa",
+      "bytes": 663824750
     },
     {
       "name": "miniodata.tar.gz",
-      "sha256": "850ec22f879f5820173ddd5378aef7453cb28828825a91e7c3a3e431f03895d8",
-      "bytes": 186408324
+      "sha256": "13643b732311db3e6d875fef2064b1f3d3b7240d58b49caae04c70cb7d6e0c86",
+      "bytes": 186408315
     }
   ],
   "cold_restore_to_second_empty_volumes": true,
   "existing_volumes_deleted": false,
   "test_volumes_retained": [
-    "mobility-restore-1798201284-pgdata",
-    "mobility-restore-1798201284-miniodata",
-    "mobility-restore-1798201284-cold-pgdata",
-    "mobility-restore-1798201284-cold-miniodata"
+    "mobility-restore-1798218100-pgdata",
+    "mobility-restore-1798218100-miniodata",
+    "mobility-restore-1798218100-cold-pgdata",
+    "mobility-restore-1798218100-cold-miniodata"
   ],
   "success": true
 }

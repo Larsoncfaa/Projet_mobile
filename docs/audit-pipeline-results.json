@@ -1,0 +1,36 @@
+{
+  "release": "1.2.0",
+  "fixture": "Synthetic 2 zones, 3 months hourly grid plus 3 invalid rows; no NYC file downloaded",
+  "first": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "rejected": 3,
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7",
+    "blue_hash": "6c1c867621213632ab3f84f3c0ce6df1"
+  },
+  "second": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "rejected": 3,
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7",
+    "blue_hash": "6c1c867621213632ab3f84f3c0ce6df1"
+  },
+  "minio_objects_unchanged": true,
+  "forecast_coverage": {
+    "hours": 168,
+    "zones": 2,
+    "rows": 336,
+    "min": "2025-04-01T00:00:00",
+    "max": "2025-04-07T23:00:00"
+  },
+  "incremental_skips_verified": true,
+  "idempotent": true,
+  "runtime_roles_without_ddl": true,
+  "dashboard_write_denied": true,
+  "migration_before_business": true,
+  "success": true
+}

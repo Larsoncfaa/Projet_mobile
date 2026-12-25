@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-25T17:51:07.316486+00:00",
+  "branch": "role5-monitoring-security",
+  "secret_value_matches": 0,
+  "generated_private_keys_ignored": 1,
+  "git_diff_check_full_exit": 2,
+  "git_diff_check_own_scope_exit": 0,
+  "full_check_note": "Trailing whitespace in user-pasted original exam README_ROLES_2_3.md, preserved unchanged",
+  "source_exam_sha256": "80e4d286e928db7e6e70a1832a8e2845e92d5177d3f03a8c4b691427c787bc1c",
+  "guide_exists": true,
+  "compliance_exists": true,
+  "guide_powershell_blocks_parsed": 16,
+  "guide_powershell_syntax_errors": 0,
+  "python_compilation_succeeded": true,
+  "compose_config_validated": true,
+  "final_airflow_import_errors": 0
+}

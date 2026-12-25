@@ -1,0 +1,9 @@
+{
+  "dag_id": "mobility_swarm_recovery_demo",
+  "state": "success",
+  "worker_failure_observed": true,
+  "checkpoint": 60,
+  "production_metadata_untouched": true,
+  "run_id": "1798219764",
+  "workload": "synthetic durable PostgreSQL checkpoint, not the full NYC dataset"
+}

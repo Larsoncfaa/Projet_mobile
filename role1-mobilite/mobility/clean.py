@@ -63,8 +63,32 @@ def process_month(month, zones, conn=None):
     start, _ = month_bounds(month)
     received, accepted, invalid_tips = 0, 0, 0
     reasons = Counter()
+    # Include transformation parameters and reference data in the checkpoint.
+    # A raw-file checksum alone would incorrectly skip changed cleaning rules.
+    def fingerprint(raw_digest):
+        return hashlib.sha256(json.dumps([raw_digest, sorted(zones), MIN_FARE,
+            MAX_FARE, MAX_DURATION, "clean-v2"], sort_keys=True).encode()).hexdigest()
+    if conn is not None:
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("clean:"+month,))
+        info = s3_client().head_object(Bucket=BUCKET, Key=filename(month))
+        remote_digest = info.get("Metadata", {}).get("sha256")
+        previous = conn.execute("SELECT source_sha256,rows_accepted FROM mobility.quality WHERE source_month=%s", (start.date(),)).fetchone()
+        if remote_digest and previous and previous[0] == fingerprint(remote_digest):
+            count = conn.execute("SELECT count(*) FROM mobility.clean_trips WHERE source_month=%s", (start.date(),)).fetchone()[0]
+            if count == previous[1]:
+                LOG.info("clean %s unchanged; skipped", month)
+                return dict(month=month, skipped=True, accepted=count)
     with raw_file(filename(month)) as raw:
-        digest = sha256(raw)
+        raw_digest = sha256(raw)
+        digest = fingerprint(raw_digest)
+        if conn is None:
+            checkpoint = ROOT / "quality" / f"{month}.json"
+            existing = ROOT / "clean" / filename(month)
+            if checkpoint.is_file() and existing.is_file():
+                previous = json.loads(checkpoint.read_text())
+                if previous.get("source_sha256") == digest and pq.ParquetFile(existing).metadata.num_rows == previous["accepted"]:
+                    LOG.info("clean %s unchanged; skipped", month)
+                    return {**previous, "skipped": True}
         parquet = pq.ParquetFile(raw)
         target = ROOT / "clean" / filename(month)
         tmp = target.with_suffix(".tmp.parquet")
@@ -95,7 +119,7 @@ def process_month(month, zones, conn=None):
             quality = dict(month=month, received=received, accepted=accepted, rejected=received-accepted,
                            rejection_rate_pct=100*(received-accepted)/received if received else 0,
                            rejection_reasons=dict(reasons), invalid_tips_set_null=invalid_tips,
-                           source_sha256=digest)
+                           source_sha256=digest, raw_sha256=raw_digest)
             if conn is None:
                 writer.close()
                 writer = None
@@ -110,7 +134,8 @@ def process_month(month, zones, conn=None):
                     rejection_rate=EXCLUDED.rejection_rate,reasons=EXCLUDED.reasons,
                     source_sha256=EXCLUDED.source_sha256, loaded_at=now()""",
                     (start.date(), received, accepted, received-accepted, quality["rejection_rate_pct"],
-                     Jsonb({"exclusions":dict(reasons), "invalid_tips_set_null":invalid_tips}), digest))
+                     Jsonb({"exclusions":dict(reasons), "invalid_tips_set_null":invalid_tips,
+                            "raw_sha256":raw_digest}), digest))
             LOG.info("clean %s", json.dumps(quality, ensure_ascii=False))
             if quality["rejection_rate_pct"] > 5:
                 LOG.warning("ALERTE qualité: rejet > 5%% pour %s", month)

@@ -1,0 +1,111 @@
+{
+  "executed_at": "2026-12-25T16:41:00.054229+00:00",
+  "scanner": "aquasec/trivy:0.68.2",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-25T19:11:03.116326419Z",
+    "UpdatedAt": "2026-12-24T19:11:03.116326841Z",
+    "DownloadedAt": "2026-12-25T01:14:21.503235116Z"
+  },
+  "images": [
+    {
+      "image": "localhost:5001/mobility-ingest:1.2.0",
+      "image_id": "sha256:5ce7732e919b68ee2b78ee22da46a1a984f0bd6890789177ba30614aab0b14a4",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 69,
+        "HIGH": 53,
+        "MEDIUM": 79,
+        "UNKNOWN": 19
+      },
+      "occurrences": 220,
+      "unique_advisories": 119,
+      "fixable_high_critical": 0,
+      "report": "security/reports/soutenance-ingest-1.2.0.json"
+    },
+    {
+      "image": "localhost:5001/mobility-clean:1.2.0",
+      "image_id": "sha256:037696fe8093620be6187e9e6834d1d5c936370a6da49289ddfaa8ed3d77f4d6",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 69,
+        "HIGH": 53,
+        "MEDIUM": 79,
+        "UNKNOWN": 19
+      },
+      "occurrences": 220,
+      "unique_advisories": 119,
+      "fixable_high_critical": 0,
+      "report": "security/reports/soutenance-clean-1.2.0.json"
+    },
+    {
+      "image": "localhost:5001/mobility-aggregate:1.2.0",
+      "image_id": "sha256:5364be90b37276b9526e45742f19ef395aaa2a65278b93ae473c2706512536dc",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 69,
+        "HIGH": 53,
+        "MEDIUM": 79,
+        "UNKNOWN": 19
+      },
+      "occurrences": 220,
+      "unique_advisories": 119,
+      "fixable_high_critical": 0,
+      "report": "security/reports/soutenance-aggregate-1.2.0.json"
+    },
+    {
+      "image": "localhost:5001/mobility-train:1.2.0",
+      "image_id": "sha256:8803e168ae9c57f5384cb8bf28200ba145a054a0143e0f8555cb1ab2a40a4aa0",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 69,
+        "HIGH": 53,
+        "MEDIUM": 79,
+        "UNKNOWN": 19
+      },
+      "occurrences": 220,
+      "unique_advisories": 119,
+      "fixable_high_critical": 0,
+      "report": "security/reports/soutenance-train-1.2.0.json"
+    },
+    {
+      "image": "localhost:5001/mobility-dashboard:1.2.0",
+      "image_id": "sha256:b5f98280aa6e82f19af9c33b71966e1d73290530fb15fde001411da410fe2f0f",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 70,
+        "HIGH": 55,
+        "MEDIUM": 82,
+        "UNKNOWN": 19
+      },
+      "occurrences": 226,
+      "unique_advisories": 124,
+      "fixable_high_critical": 2,
+      "report": "security/reports/soutenance-dashboard-1.2.0.json"
+    },
+    {
+      "image": "localhost:5001/mobility-airflow:1.2.0",
+      "image_id": "sha256:cefacaeb48a251b42867392a6fea0869c4166ab893e028398e1f9d6e26ab3ca7",
+      "exit_code": 0,
+      "status": "completed",
+      "counts": {
+        "LOW": 383,
+        "MEDIUM": 651,
+        "HIGH": 339,
+        "UNKNOWN": 42,
+        "CRITICAL": 19
+      },
+      "occurrences": 1434,
+      "unique_advisories": 673,
+      "fixable_high_critical": 121,
+      "report": "security/reports/soutenance-airflow-1.2.0.json"
+    }
+  ],
+  "all_scans_complete": true,
+  "policy_pass": false
+}

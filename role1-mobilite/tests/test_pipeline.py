@@ -68,3 +68,33 @@ def test_features_are_known_at_forecast_origin():
 def test_metrics_known_values():
     m=metrics([0,2],[1,2])
     assert m["mae"]==0.5 and np.isclose(m["rmse"],np.sqrt(.5))
+
+
+def test_clean_checkpoint_invalidated_by_rules(tmp_path, monkeypatch):
+    import json
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import mobility.clean as clean
+    from contextlib import contextmanager
+    start = pd.Timestamp("2025-01-01")
+    raw = tmp_path / "input.parquet"
+    frame = pd.DataFrame(dict(tpep_pickup_datetime=[start],
+        tpep_dropoff_datetime=[start+pd.Timedelta(minutes=10)],
+        PULocationID=[1], DOLocationID=[2], trip_distance=[1.],
+        fare_amount=[10.], tip_amount=[2.]))
+    pq.write_table(pa.Table.from_pandas(frame), raw)
+    @contextmanager
+    def source(name):
+        yield raw
+    monkeypatch.setattr(clean, "ROOT", tmp_path)
+    monkeypatch.setattr(clean, "raw_file", source)
+    first = clean.process_month("2025-01", {1, 2})
+    checkpoint = tmp_path / "quality" / "2025-01.json"
+    before = checkpoint.read_bytes()
+    assert clean.process_month("2025-01", {1, 2})["skipped"]
+    assert checkpoint.read_bytes() == before
+    monkeypatch.setattr(clean, "MAX_FARE", 5.)
+    changed = clean.process_month("2025-01", {1, 2})
+    assert changed["accepted"] == 0
+    assert first["source_sha256"] != changed["source_sha256"]
+    assert json.loads(checkpoint.read_text())["accepted"] == 0

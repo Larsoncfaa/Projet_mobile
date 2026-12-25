@@ -1,0 +1,26 @@
+[
+  {
+    "component": "ingest",
+    "old_bytes": 1564416412,
+    "new_bytes": 791051863,
+    "reduction_pct": 49.43
+  },
+  {
+    "component": "clean",
+    "old_bytes": 1564416406,
+    "new_bytes": 791051857,
+    "reduction_pct": 49.43
+  },
+  {
+    "component": "aggregate",
+    "old_bytes": 1564416430,
+    "new_bytes": 733779152,
+    "reduction_pct": 53.1
+  },
+  {
+    "component": "train",
+    "old_bytes": 1564416406,
+    "new_bytes": 762105850,
+    "reduction_pct": 51.28
+  }
+]

@@ -1,0 +1,253 @@
+{
+  "timestamp": "2026-12-25T17:44:04.595571+00:00",
+  "queries": [
+    {
+      "uid": "mobility-airflow",
+      "panel": "ÃƒÆ’Ã¢â‚¬Â°tat de la derniÃƒÆ’Ã‚Â¨re exÃƒÆ’Ã‚Â©cution",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "DerniÃƒÆ’Ã‚Â¨re exÃƒÆ’Ã‚Â©cution",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "ExÃƒÆ’Ã‚Â©cutions rÃƒÆ’Ã‚Â©ussies conservÃƒÆ’Ã‚Â©es",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "ExÃƒÆ’Ã‚Â©cutions ÃƒÆ’Ã‚Â©chouÃƒÆ’Ã‚Â©es conservÃƒÆ’Ã‚Â©es",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "DurÃƒÆ’Ã‚Â©e moyenne cumulÃƒÆ’Ã‚Â©e par tÃƒÆ’Ã‚Â¢che",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "DurÃƒÆ’Ã‚Â©e moyenne sur la fenÃƒÆ’Ã‚Âªtre",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "DurÃƒÆ’Ã‚Â©e p95 sur la fenÃƒÆ’Ã‚Âªtre",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Distribution cumulÃƒÆ’Ã‚Â©e des durÃƒÆ’Ã‚Â©es (bornes en secondes)",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "CPU par conteneur (100 % = un cÅ“ur)",
+      "status": "success",
+      "series": 17
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "RAM active par conteneur",
+      "status": "success",
+      "series": 17
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Trafic rÃ©seau entrant",
+      "status": "success",
+      "series": 17
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Trafic rÃ©seau sortant",
+      "status": "success",
+      "series": 17
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "CPU des traitements",
+      "status": "success",
+      "series": 2
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "RAM des traitements",
+      "status": "success",
+      "series": 2
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "DisponibilitÃ© des collecteurs",
+      "status": "success",
+      "series": 6
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Alertes techniques",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Jobs actifs",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Jobs rÃ©ussis",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Tentatives de Jobs Ã©chouÃ©es",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "DisponibilitÃ© des collecteurs",
+      "status": "success",
+      "series": 4
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "CPU par Job (cÅ“urs)",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "RAM par Job",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "DurÃ©e des Jobs terminÃ©s",
+      "status": "success",
+      "series": 9
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Ã‚ge des Jobs encore actifs",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Ã‰checs confirmÃ©s de Jobs",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Logs Kubernetes",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Volume de logs",
+      "status": "success",
+      "series": 7
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Erreurs",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Avertissements",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "RÃ©partition par service",
+      "status": "success",
+      "series": 10
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Journaux",
+      "status": "success",
+      "series": 0
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes reÃ§ues",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes acceptÃ©es",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes rejetÃ©es",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Taux de rejet",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "RÃ©partition acceptÃ©es / rejetÃ©es",
+      "status": "success",
+      "series": 2
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Dernier chargement rÃ©ussi",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Ã‚ge des donnÃ©es",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Historique des volumes",
+      "status": "success",
+      "series": 3
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Historique du taux de rejet",
+      "status": "success",
+      "series": 1
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Alertes actives",
+      "status": "success",
+      "series": 1
+    }
+  ],
+  "errors": 0,
+  "empty_series_not_replaced_with_zero": true
+}

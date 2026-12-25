@@ -1,0 +1,22 @@
+[
+  {
+    "image": "mobility-registry:5000/mobility-ingest:1.2.0",
+    "actual_node_pull_exit": 0
+  },
+  {
+    "image": "mobility-registry:5000/mobility-clean:1.2.0",
+    "actual_node_pull_exit": 0
+  },
+  {
+    "image": "mobility-registry:5000/mobility-aggregate:1.2.0",
+    "actual_node_pull_exit": 0
+  },
+  {
+    "image": "mobility-registry:5000/mobility-train:1.2.0",
+    "actual_node_pull_exit": 0
+  },
+  {
+    "image": "mobility-registry:5000/mobility-dashboard:1.2.0",
+    "actual_node_pull_exit": 0
+  }
+]

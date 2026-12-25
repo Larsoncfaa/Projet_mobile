@@ -1,0 +1,10 @@
+{
+  "alerts.test.yml": {
+    "exit_code": 0,
+    "output": "SUCCESS"
+  },
+  "kubernetes.test.yml": {
+    "exit_code": 0,
+    "output": "SUCCESS"
+  }
+}

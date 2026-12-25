@@ -1,0 +1,74 @@
+[
+  {
+    "component": "ingest",
+    "image": "localhost:5001/mobility-ingest:1.2.0",
+    "size_bytes": 791051863,
+    "id": "sha256:5ce7732e919b68ee2b78ee22da46a1a984f0bd6890789177ba30614aab0b14a4",
+    "digests": [
+      "localhost:5001/mobility-ingest@sha256:5ce7732e919b68ee2b78ee22da46a1a984f0bd6890789177ba30614aab0b14a4"
+    ],
+    "user": "appuser",
+    "non_root_verified": true,
+    "healthcheck_configured": true
+  },
+  {
+    "component": "clean",
+    "image": "localhost:5001/mobility-clean:1.2.0",
+    "size_bytes": 791051857,
+    "id": "sha256:037696fe8093620be6187e9e6834d1d5c936370a6da49289ddfaa8ed3d77f4d6",
+    "digests": [
+      "localhost:5001/mobility-clean@sha256:037696fe8093620be6187e9e6834d1d5c936370a6da49289ddfaa8ed3d77f4d6"
+    ],
+    "user": "appuser",
+    "non_root_verified": true,
+    "healthcheck_configured": true
+  },
+  {
+    "component": "aggregate",
+    "image": "localhost:5001/mobility-aggregate:1.2.0",
+    "size_bytes": 733779152,
+    "id": "sha256:5364be90b37276b9526e45742f19ef395aaa2a65278b93ae473c2706512536dc",
+    "digests": [
+      "localhost:5001/mobility-aggregate@sha256:5364be90b37276b9526e45742f19ef395aaa2a65278b93ae473c2706512536dc"
+    ],
+    "user": "appuser",
+    "non_root_verified": true,
+    "healthcheck_configured": true
+  },
+  {
+    "component": "train",
+    "image": "localhost:5001/mobility-train:1.2.0",
+    "size_bytes": 762105850,
+    "id": "sha256:8803e168ae9c57f5384cb8bf28200ba145a054a0143e0f8555cb1ab2a40a4aa0",
+    "digests": [
+      "localhost:5001/mobility-train@sha256:8803e168ae9c57f5384cb8bf28200ba145a054a0143e0f8555cb1ab2a40a4aa0"
+    ],
+    "user": "appuser",
+    "non_root_verified": true,
+    "healthcheck_configured": true
+  },
+  {
+    "component": "dashboard",
+    "image": "localhost:5001/mobility-dashboard:1.2.0",
+    "size_bytes": 1183735937,
+    "id": "sha256:b5f98280aa6e82f19af9c33b71966e1d73290530fb15fde001411da410fe2f0f",
+    "digests": [
+      "localhost:5001/mobility-dashboard@sha256:b5f98280aa6e82f19af9c33b71966e1d73290530fb15fde001411da410fe2f0f"
+    ],
+    "user": "appuser",
+    "non_root_verified": true,
+    "healthcheck_configured": true
+  },
+  {
+    "component": "airflow",
+    "image": "localhost:5001/mobility-airflow:1.2.0",
+    "size_bytes": 2625062174,
+    "id": "sha256:cefacaeb48a251b42867392a6fea0869c4166ab893e028398e1f9d6e26ab3ca7",
+    "digests": [
+      "localhost:5001/mobility-airflow@sha256:cefacaeb48a251b42867392a6fea0869c4166ab893e028398e1f9d6e26ab3ca7"
+    ],
+    "user": "airflow",
+    "non_root_verified": true,
+    "healthcheck_configured": false
+  }
+]

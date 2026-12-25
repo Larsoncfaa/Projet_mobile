@@ -1,0 +1,9 @@
+{
+  "dataset": "synthetic",
+  "separate_from_compose": true,
+  "no_external_download_fallback": true,
+  "daily_cron": "0 2 * * *",
+  "weekly_cron": "0 4 * * 0",
+  "suspended": false,
+  "missed_schedule_deadline_seconds": 300
+}

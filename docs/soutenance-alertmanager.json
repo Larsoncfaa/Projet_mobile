@@ -1,0 +1,11 @@
+{
+  "job": "phase-f-fail-1798218711",
+  "received": true,
+  "alerts": [
+    {
+      "name": "KubernetesJobFailed",
+      "job_name": "phase-f-fail-1798218711",
+      "state": "active"
+    }
+  ]
+}

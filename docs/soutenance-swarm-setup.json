@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-25T17:11:55.592318+00:00",
+  "nodes": [
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m1",
+      "ID": "62uj5qpdxv3r8hl9t6wrncdvt",
+      "ManagerStatus": "Leader",
+      "Self": true,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m2",
+      "ID": "e5bs2pa4epno4ckw70y9sg76o",
+      "ManagerStatus": "Reachable",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-m3",
+      "ID": "j5dcayusjjb3y43kufi43iqp4",
+      "ManagerStatus": "Reachable",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-w1",
+      "ID": "na5obgi5e9srlz6xozt1kqq3d",
+      "ManagerStatus": "",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    },
+    {
+      "Availability": "Active",
+      "EngineVersion": "29.10.1",
+      "Hostname": "mobility-defense-w2",
+      "ID": "b8rb8umdm6tzpvizpmvvjvkte",
+      "ManagerStatus": "",
+      "Self": false,
+      "Status": "Ready",
+      "TLSStatus": "Ready"
+    }
+  ],
+  "services": "mobility_aggregate 0/0\nmobility_aggregate-green 0/0\nmobility_clean 0/0\nmobility_dashboard 0/0\nmobility_ingest 0/0\nmobility_minio 1/1\nmobility_node-exporter 5/5\nmobility_postgres 1/1\nmobility_train 0/0\n",
+  "host_swarm_untouched": true
+}

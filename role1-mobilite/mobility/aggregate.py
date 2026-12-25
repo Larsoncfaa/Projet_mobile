@@ -23,6 +23,15 @@ def combine(parts, schema):
 
 def local_month(month):
     quality = json.loads((ROOT / "quality" / f"{month}.json").read_text())
+    checkpoint = ROOT / SCHEMA / f"{month}.json"
+    output = ROOT / SCHEMA / f"{month}.csv"
+    if checkpoint.is_file() and output.is_file():
+        previous = json.loads(checkpoint.read_text())
+        if previous.get("source_sha256") == quality["source_sha256"]:
+            frame = pd.read_csv(output)
+            if len(frame) == previous["row_count"] and frame.trip_count.sum() == quality["accepted"]:
+                LOG.info("aggregate %s %s unchanged; skipped", SCHEMA, month)
+                return {**previous, "skipped": True}
     p = pq.ParquetFile(ROOT / "clean" / filename(month))
     parts = [partial_aggregate(batch.to_pandas())
              for batch in p.iter_batches(batch_size=250000, columns=["pickup_ts","pickup_zone",
@@ -47,6 +56,12 @@ def pg_month(month, conn):
     if quality is None:
         raise RuntimeError("Nettoyage absent: "+month)
     target = sql.Identifier(SCHEMA, "hourly_indicators")
+    previous = conn.execute("SELECT source_sha256,row_count,trip_count FROM mobility.aggregate_runs WHERE target_schema=%s AND source_month=%s", (SCHEMA,start.date())).fetchone()
+    if previous and previous[0] == quality[1]:
+        actual = conn.execute(sql.SQL("SELECT count(*),COALESCE(sum(trip_count),0) FROM {} WHERE hour >= %s AND hour < %s").format(target), (start.to_pydatetime(),end.to_pydatetime())).fetchone()
+        if actual == previous[1:] and actual[1] == quality[0]:
+            LOG.info("aggregate %s %s unchanged; skipped", SCHEMA, month)
+            return dict(month=month, schema=SCHEMA, skipped=True, row_count=actual[0], trip_count=int(actual[1]))
     conn.execute(sql.SQL("DELETE FROM {} WHERE hour >= %s AND hour < %s").format(target),
                  (start.to_pydatetime(), end.to_pydatetime()))
     extra_col = sql.SQL(",avg_tip_amount") if SCHEMA == "green" else sql.SQL("")

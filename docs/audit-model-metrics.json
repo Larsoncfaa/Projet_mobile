@@ -1,0 +1,16 @@
+[
+  {
+    "forecast_origin": "2025-04-01T00:00:00",
+    "model_version": "hgb-weekly-v1",
+    "baseline": {
+      "mae": 4.374550819396973,
+      "rmse": 12.990236282348633
+    },
+    "selected_model": {
+      "mae": 3.7482340555373224,
+      "rmse": 11.082685469293516
+    },
+    "beats_baseline": true,
+    "horizon_hours": 168
+  }
+]

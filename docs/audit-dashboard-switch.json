@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "schema": "blue",
+      "columns": [
+        "hour",
+        "zone_id",
+        "trip_count",
+        "avg_duration_min",
+        "avg_fare_amount"
+      ],
+      "aggregate_display_rows": 10000,
+      "forecast_display_rows": 10000
+    },
+    {
+      "schema": "green",
+      "columns": [
+        "hour",
+        "zone_id",
+        "trip_count",
+        "avg_duration_min",
+        "avg_fare_amount",
+        "avg_tip_amount"
+      ],
+      "aggregate_display_rows": 10000,
+      "forecast_display_rows": 10000
+    },
+    {
+      "schema": "blue",
+      "columns": [
+        "hour",
+        "zone_id",
+        "trip_count",
+        "avg_duration_min",
+        "avg_fare_amount"
+      ],
+      "aggregate_display_rows": 10000,
+      "forecast_display_rows": 10000
+    }
+  ],
+  "returned_to_blue": true
+}
