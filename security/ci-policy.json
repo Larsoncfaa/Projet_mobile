@@ -1,0 +1,13 @@
+﻿{
+  "version": 1,
+  "scanner": "aquasec/trivy:0.68.2",
+  "required_scans": ["all_inventory_images", "dockerfile_kubernetes_misconfigurations", "compose_supplemental_checks", "git_tracked_secrets"],
+  "block_on_incomplete_scan": true,
+  "block_secrets": true,
+  "block_fixable_vulnerability_severities": ["CRITICAL", "HIGH"],
+  "block_misconfiguration_severities": ["CRITICAL", "HIGH"],
+  "unfixed_vulnerabilities": "Report and require owner review; never suppress silently",
+  "exceptions": "Explicit advisory/rule + artifact digest + owner + rationale + expiry; no global ignores",
+  "retention_days": 30,
+  "execution": "Isolated CI runner; Docker access equivalent to host privilege; no privileged scanner on shared runners"
+}

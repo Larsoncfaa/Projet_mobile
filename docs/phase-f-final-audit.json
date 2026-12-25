@@ -1,0 +1,876 @@
+{
+  "timestamp_utc": "2026-12-25T11:07:28.127268+00:00",
+  "queries": [
+    {
+      "expr": "mobility_quality_rows_received",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "mobility_quality_rows_received",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.151,
+            "4145257"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "mobility_quality_rows_accepted",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "mobility_quality_rows_accepted",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.155,
+            "3912629"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "mobility_quality_rows_rejected",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "mobility_quality_rows_rejected",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.16,
+            "232628"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "100 * mobility_quality_rejection_ratio",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.166,
+            "5.611907777973718"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "(time() - mobility_last_success_timestamp_seconds) / 3600 and mobility_last_success_timestamp_seconds > 0",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.171,
+            "10.467513390845722"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "sum by(dag_id,task_id) (airflow_task_duration_seconds_sum) / (sum by(dag_id,task_id) (airflow_task_duration_seconds_count) > 0)",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "dag_id": "mobility_q1_pipeline",
+            "task_id": "clean"
+          },
+          "value": [
+            1798196848.198,
+            "532.666566591"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_q1_pipeline",
+            "task_id": "aggregate_blue"
+          },
+          "value": [
+            1798196848.198,
+            "33.935963899"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_q1_pipeline",
+            "task_id": "aggregate_green"
+          },
+          "value": [
+            1798196848.198,
+            "40.776728029"
+          ]
+        },
+        {
+          "metric": {
+            "dag_id": "mobility_q1_pipeline",
+            "task_id": "train"
+          },
+          "value": [
+            1798196848.198,
+            "34.037115105999995"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "airflow_last_dag_run_state",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "airflow_last_dag_run_state",
+            "dag_id": "mobility_q1_pipeline",
+            "instance": "airflow-sql-exporter:9399",
+            "job": "airflow-sql-exporter",
+            "state": "success",
+            "target": "airflow_metadata"
+          },
+          "value": [
+            1798196848.205,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "ALERTS{alertname=~\"DataStale|HighRejectionRate|DAGFailure\"}",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "HighRejectionRate",
+            "alertstate": "firing",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "project": "mobility",
+            "severity": "warning",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.21,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "up",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "localhost:9090",
+            "job": "prometheus"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter",
+            "target": "mobility_postgres"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "sql-exporter:9399",
+            "job": "mobility-sql-exporter"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "airflow-sql-exporter:9399",
+            "job": "airflow-sql-exporter",
+            "target": "airflow_metadata"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "airflow-sql-exporter:9399",
+            "job": "airflow-sql-exporter"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "statsd-exporter:9102",
+            "job": "airflow-statsd-exporter"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-state"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-cadvisor"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-resource"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-alloy"
+          },
+          "value": [
+            1798196848.214,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "prometheus_tsdb_head_series",
+      "status": "success",
+      "result": [
+        {
+          "metric": {
+            "__name__": "prometheus_tsdb_head_series",
+            "instance": "localhost:9090",
+            "job": "prometheus"
+          },
+          "value": [
+            1798196848.219,
+            "24044"
+          ]
+        }
+      ]
+    }
+  ],
+  "airflow_readonly_task_instances": [
+    {
+      "task_id": "train",
+      "state": "success",
+      "duration": 34.207066,
+      "elapsed": 34.207066
+    },
+    {
+      "task_id": "aggregate_green",
+      "state": "success",
+      "duration": 41.097951,
+      "elapsed": 41.097951
+    },
+    {
+      "task_id": "aggregate_blue",
+      "state": "success",
+      "duration": 34.236914,
+      "elapsed": 34.236914
+    },
+    {
+      "task_id": "clean",
+      "state": "success",
+      "duration": 532.956532,
+      "elapsed": 532.956532
+    },
+    {
+      "task_id": "ingest",
+      "state": "success",
+      "duration": 10.577787,
+      "elapsed": 10.577787
+    },
+    {
+      "task_id": "train",
+      "state": "success",
+      "duration": 22.92922,
+      "elapsed": 22.92922
+    },
+    {
+      "task_id": "aggregate_blue",
+      "state": "success",
+      "duration": 36.541737,
+      "elapsed": 36.541737
+    },
+    {
+      "task_id": "aggregate_green",
+      "state": "success",
+      "duration": 30.525375,
+      "elapsed": 30.525375
+    },
+    {
+      "task_id": "clean",
+      "state": "success",
+      "duration": 534.842865,
+      "elapsed": 534.842865
+    },
+    {
+      "task_id": "ingest",
+      "state": "success",
+      "duration": 7.368444,
+      "elapsed": 7.368444
+    },
+    {
+      "task_id": "train",
+      "state": "success",
+      "duration": 17.986814,
+      "elapsed": 17.986814
+    },
+    {
+      "task_id": "aggregate_blue",
+      "state": "success",
+      "duration": 24.021296,
+      "elapsed": 24.021296
+    },
+    {
+      "task_id": "aggregate_green",
+      "state": "success",
+      "duration": 19.348275,
+      "elapsed": 19.348275
+    },
+    {
+      "task_id": "clean",
+      "state": "success",
+      "duration": 367.9792,
+      "elapsed": 367.9792
+    },
+    {
+      "task_id": "ingest",
+      "state": "success",
+      "duration": 26.175038,
+      "elapsed": 26.175038
+    }
+  ],
+  "airflow_sql_readonly_success": true,
+  "loki_log_counts": [
+    {
+      "project": "mobility",
+      "query": "sum(count_over_time({project=\"mobility\"}[1h]))",
+      "status": "success",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1798196851.853,
+            "1074"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobility-k8s",
+      "query": "sum(count_over_time({project=\"mobility-k8s\"}[1h]))",
+      "status": "success",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1798196851.885,
+            "368"
+          ]
+        }
+      ]
+    }
+  ],
+  "persistence_mounts": [
+    {
+      "container": "mobility-prometheus-1",
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/prometheus",
+          "name": "mobility_prometheus_data",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "destination": "/etc/prometheus/prometheus.yml",
+          "name": null,
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "destination": "/etc/prometheus/rules",
+          "name": null,
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "container": "mobility-grafana-1",
+      "mounts": [
+        {
+          "type": "bind",
+          "destination": "/etc/grafana/provisioning",
+          "name": null,
+          "read_only": true
+        },
+        {
+          "type": "volume",
+          "destination": "/var/lib/grafana",
+          "name": "mobility_grafana_data",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "destination": "/var/lib/grafana/dashboards",
+          "name": null,
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "container": "mobility-loki-1",
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/loki",
+          "name": "mobility_loki_data",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "destination": "/etc/loki/loki.yml",
+          "name": null,
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "container": "mobility-alloy-1",
+      "mounts": [
+        {
+          "type": "bind",
+          "destination": "/etc/alloy/config.alloy",
+          "name": null,
+          "read_only": true
+        },
+        {
+          "type": "volume",
+          "destination": "/var/log/airflow",
+          "name": "mobility_airflow_logs",
+          "read_only": true
+        },
+        {
+          "type": "volume",
+          "destination": "/var/lib/alloy/data",
+          "name": "mobility_alloy_data",
+          "read_only": false
+        }
+      ]
+    },
+    {
+      "container": "mobility-alertmanager-1",
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/alertmanager",
+          "name": "mobility_alertmanager_data",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "destination": "/etc/alertmanager/alertmanager.yml",
+          "name": null,
+          "read_only": true
+        }
+      ]
+    }
+  ],
+  "cronjobs_live": [],
+  "migration": {
+    "completionTime": "2026-12-25T11:01:39Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-25T11:01:39Z",
+        "lastTransitionTime": "2026-12-25T11:01:39Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-25T11:01:39Z",
+        "lastTransitionTime": "2026-12-25T11:01:39Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-25T11:01:29Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  },
+  "global_kubeconfig_exists": false,
+  "dashboard_queries": [
+    {
+      "uid": "mobility-airflow",
+      "panel": "État de la dernière exécution",
+      "status": "success",
+      "series": 0,
+      "expr": "airflow_last_dag_run_state{dag_id=~\"$dag\"}"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Dernière exécution",
+      "status": "success",
+      "series": 0,
+      "expr": "(airflow_last_dag_run_timestamp_seconds{dag_id=~\"$dag\"} > 0) * 1000"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Exécutions réussies conservées",
+      "status": "success",
+      "series": 0,
+      "expr": "airflow_dag_runs_successful{dag_id=~\"$dag\"}"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Exécutions échouées conservées",
+      "status": "success",
+      "series": 0,
+      "expr": "airflow_dag_runs_failed{dag_id=~\"$dag\"}"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Durée moyenne cumulée par tâche",
+      "status": "success",
+      "series": 0,
+      "expr": "sum by(dag_id,task_id) (airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}) / (sum by(dag_id,task_id) (airflow_task_duration_seconds_count{dag_id=~\"$dag\"}) > 0)"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Durée moyenne sur la fenêtre",
+      "status": "success",
+      "series": 0,
+      "expr": "sum by(task_id) (increase(airflow_task_duration_seconds_sum{dag_id=~\"$dag\"}[2m])) / (sum by(task_id) (increase(airflow_task_duration_seconds_count{dag_id=~\"$dag\"}[2m])) > 0)"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Durée p95 sur la fenêtre",
+      "status": "success",
+      "series": 0,
+      "expr": "histogram_quantile(0.95, sum by(le,task_id) (rate(airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"}[2m])))"
+    },
+    {
+      "uid": "mobility-airflow",
+      "panel": "Distribution cumulée des durées (bornes en secondes)",
+      "status": "success",
+      "series": 0,
+      "expr": "airflow_task_duration_seconds_bucket{dag_id=~\"$dag\"}"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "CPU par conteneur (100 % = un cœur)",
+      "status": "success",
+      "series": 17,
+      "expr": "sum by(name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".*\"}[2m])) * 100"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "RAM active par conteneur",
+      "status": "success",
+      "series": 17,
+      "expr": "max by(name) (container_memory_working_set_bytes{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".*\"})"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Trafic réseau entrant",
+      "status": "success",
+      "series": 17,
+      "expr": "sum by(name) (rate(container_network_receive_bytes_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".*\"}[2m]))"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Trafic réseau sortant",
+      "status": "success",
+      "series": 17,
+      "expr": "sum by(name) (rate(container_network_transmit_bytes_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".*\"}[2m]))"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "CPU des traitements",
+      "status": "success",
+      "series": 2,
+      "expr": "sum by(name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\"ingest|clean|aggregate-blue|aggregate-green|train|airflow-scheduler|airflow-webserver\"}[2m])) * 100"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "RAM des traitements",
+      "status": "success",
+      "series": 2,
+      "expr": "max by(name) (container_memory_working_set_bytes{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\"ingest|clean|aggregate-blue|aggregate-green|train|airflow-scheduler|airflow-webserver\"})"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Disponibilité des collecteurs",
+      "status": "success",
+      "series": 6,
+      "expr": "up{job=~\"mobility-sql-exporter|airflow-sql-exporter|airflow-statsd-exporter|cadvisor\"}"
+    },
+    {
+      "uid": "mobility-infrastructure",
+      "panel": "Alertes techniques",
+      "status": "success",
+      "series": 0,
+      "expr": "ALERTS{alertname=\"CollectorUnavailable\"}"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Jobs actifs",
+      "status": "success",
+      "series": 1,
+      "expr": "sum(kube_job_status_active{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Jobs réussis",
+      "status": "success",
+      "series": 1,
+      "expr": "sum(kube_job_status_succeeded{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Tentatives de Jobs échouées",
+      "status": "success",
+      "series": 1,
+      "expr": "sum(kube_job_status_failed{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"})"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Disponibilité des collecteurs",
+      "status": "success",
+      "series": 4,
+      "expr": "up{job=~\"kubernetes-.*\",cluster=\"mobility-lab\"}"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "CPU par Job (cœurs)",
+      "status": "success",
+      "series": 1,
+      "expr": "sum by(namespace,owner_name) (rate(container_cpu_usage_seconds_total{job=\"kubernetes-resource\",namespace=\"mobility\",container!=\"\",cluster=\"mobility-lab\"}[2m]) * on(namespace,pod) group_left(owner_name) max by(namespace,pod,owner_name) (kube_pod_owner{namespace=\"mobility\",owner_kind=\"Job\",owner_name=~\".*\",cluster=\"mobility-lab\"}))"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "RAM par Job",
+      "status": "success",
+      "series": 1,
+      "expr": "sum by(namespace,owner_name) (container_memory_working_set_bytes{job=\"kubernetes-resource\",namespace=\"mobility\",container!=\"\",cluster=\"mobility-lab\"} * on(namespace,pod) group_left(owner_name) max by(namespace,pod,owner_name) (kube_pod_owner{namespace=\"mobility\",owner_kind=\"Job\",owner_name=~\".*\",cluster=\"mobility-lab\"}))"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Durée des Jobs terminés",
+      "status": "success",
+      "series": 4,
+      "expr": "kube_job_status_completion_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"} - kube_job_status_start_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"}"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Âge des Jobs encore actifs",
+      "status": "success",
+      "series": 1,
+      "expr": "(time() - kube_job_status_start_time{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"}) and on(namespace,job_name) (kube_job_status_active{namespace=\"mobility\",job_name=~\".*\",cluster=\"mobility-lab\"} > 0)"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Échecs confirmés de Jobs",
+      "status": "success",
+      "series": 1,
+      "expr": "kube_job_failed{namespace=\"mobility\",job_name=~\".*\",condition=\"true\",cluster=\"mobility-lab\"}"
+    },
+    {
+      "uid": "mobility-kubernetes",
+      "panel": "Logs Kubernetes",
+      "status": "success",
+      "series": 5,
+      "expr": "{project=\"mobility-k8s\",namespace=\"mobility\",service=~\".*\"}"
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Volume de logs",
+      "status": "success",
+      "series": 7,
+      "expr": "sum by(service) (count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"}[1m]))"
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Erreurs",
+      "status": "success",
+      "series": 1,
+      "expr": "sum(count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"} |~ \"(?i)error|critical|fatal|traceback\" [1h]))"
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Avertissements",
+      "status": "success",
+      "series": 1,
+      "expr": "sum(count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"} |~ \"(?i)warn(ing)?\" [1h]))"
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Répartition par service",
+      "status": "success",
+      "series": 7,
+      "expr": "sum by(service) (count_over_time({project=~\"mobility\",environment=~\".*\",service=~\".*\"}[1h]))"
+    },
+    {
+      "uid": "mobility-logs",
+      "panel": "Journaux",
+      "status": "success",
+      "series": 0,
+      "expr": "{project=~\"mobility\",environment=~\".*\",service=~\".*\"} |~ \"$search\""
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes reçues",
+      "status": "success",
+      "series": 1,
+      "expr": "mobility_quality_rows_received and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes acceptées",
+      "status": "success",
+      "series": 1,
+      "expr": "mobility_quality_rows_accepted and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Lignes rejetées",
+      "status": "success",
+      "series": 1,
+      "expr": "mobility_quality_rows_rejected and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Taux de rejet",
+      "status": "success",
+      "series": 1,
+      "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Répartition acceptées / rejetées",
+      "status": "success",
+      "series": 2,
+      "expr": "{__name__=~\"mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Dernier chargement réussi",
+      "status": "success",
+      "series": 1,
+      "expr": "(mobility_last_success_timestamp_seconds > 0) * 1000"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Âge des données",
+      "status": "success",
+      "series": 1,
+      "expr": "(time() - (mobility_last_success_timestamp_seconds > 0)) / 3600"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Historique des volumes",
+      "status": "success",
+      "series": 3,
+      "expr": "{__name__=~\"mobility_quality_rows_received|mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Historique du taux de rejet",
+      "status": "success",
+      "series": 1,
+      "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100"
+    },
+    {
+      "uid": "mobility-quality",
+      "panel": "Alertes actives",
+      "status": "success",
+      "series": 2,
+      "expr": "ALERTS{alertstate=\"firing\",project=\"mobility\"}"
+    }
+  ]
+}

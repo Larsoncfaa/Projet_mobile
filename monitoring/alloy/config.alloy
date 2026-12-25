@@ -1,0 +1,117 @@
+logging {
+  level = "warn"
+}
+
+// Compose services only. DockerOperator stdout is already in Airflow task files.
+discovery.docker "mobility" {
+  host = "http://docker-log-proxy:2375"
+  refresh_interval = "5s"
+  filter {
+    name = "label"
+    values = ["com.docker.compose.project=" + sys.env("MOBILITY_PROJECT")]
+  }
+}
+
+discovery.relabel "docker" {
+  targets = discovery.docker.mobility.targets
+  // DockerOperator containers may carry project/service labels but no config hash.
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_config_hash"]
+    regex = ".+"
+    action = "keep"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label = "service"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "container"
+  }
+  rule {
+    target_label = "environment"
+    replacement = sys.env("MOBILITY_ENVIRONMENT")
+  }
+  rule {
+    target_label = "project"
+    replacement = sys.env("MOBILITY_PROJECT")
+  }
+  rule {
+    target_label = "source"
+    replacement = "docker"
+  }
+}
+
+loki.source.docker "services" {
+  host = "http://docker-log-proxy:2375"
+  targets = discovery.relabel.docker.output
+  forward_to = [loki.process.safe.receiver]
+  refresh_interval = "5s"
+}
+
+local.file_match "airflow" {
+  path_targets = [{
+    __path__ = "/var/log/airflow/dag_id=mobility_q1_pipeline/run_id=*/task_id=*/*.log",
+    service = "airflow-task",
+    container = "airflow-task-files",
+    environment = sys.env("MOBILITY_ENVIRONMENT"),
+    project = sys.env("MOBILITY_PROJECT"),
+    source = "airflow-file",
+  }]
+  sync_period = "5s"
+}
+
+loki.source.file "airflow" {
+  targets = local.file_match.airflow.targets
+  forward_to = [loki.process.airflow.receiver]
+}
+
+loki.process "airflow" {
+  stage.multiline {
+    firstline = "^\\[?[0-9]{4}-[0-9]{2}-[0-9]{2}"
+    max_wait_time = "2s"
+    max_lines = 256
+  }
+  forward_to = [loki.process.safe.receiver]
+}
+
+loki.process "safe" {
+  // Scheduler task subprocess output can repeat the canonical task log files.
+  stage.match {
+    selector = "{source=\"docker\",service=~\"airflow-scheduler|airflow-webserver\"}"
+    stage.drop {
+      expression = "\\{(docker|taskinstance|task_runner|local_task_job_runner|standard_task_runner)\\.py:[0-9]+\\}"
+      drop_counter_reason = "task_file_is_canonical"
+    }
+  }
+  // Conservative filtering BEFORE write. No log content in labels or metrics.
+  stage.drop {
+    expression = "(?i)(password|passwd|pwd|secret|token|authorization|api[_-]?key|access[_-]?key|fernet|database_url)[\\\"']?\\s*[:=]"
+    drop_counter_reason = "credential_key"
+  }
+  stage.drop {
+    expression = "://[^/\\s:@]+:[^/@\\s]+@|-----BEGIN .*PRIVATE KEY-----|[A-Za-z0-9+/]{64,}={0,2}"
+    drop_counter_reason = "credential_material"
+  }
+  stage.regex {
+    expression = "(?i)\\b(?P<level>trace|debug|info|warn|warning|error|critical|fatal)\\b"
+  }
+  stage.template {
+    source = "level"
+    template = "{{ ToLower .Value }}"
+  }
+  stage.labels {
+    values = {level = ""}
+  }
+  stage.label_keep {
+    values = ["project", "environment", "service", "container", "source", "level"]
+  }
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

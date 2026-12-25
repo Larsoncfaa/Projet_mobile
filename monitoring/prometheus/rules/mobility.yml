@@ -1,0 +1,51 @@
+groups:
+  - name: mobility
+    rules:
+      - alert: DataStale
+        expr: (time() - mobility_last_success_timestamp_seconds > 26 * 3600) and (mobility_last_success_timestamp_seconds > 0)
+        for: 5m
+        labels:
+          severity: warning
+          project: mobility
+        annotations:
+          summary: "Dernier chargement réussi datant de plus de 26 heures."
+      - alert: HighRejectionRate
+        expr: (mobility_quality_rejection_ratio > 0.05) and on(job, instance, target) (mobility_last_success_timestamp_seconds > 0)
+        for: 5m
+        labels:
+          severity: warning
+          project: mobility
+        annotations:
+          summary: "Taux de rejet supérieur à 5 %."
+      - alert: DAGFailure
+        expr: airflow_last_dag_run_state{dag_id=~"mobility_q1_pipeline|mobility_weekly_train",state="failed"} == 1
+        for: 5m
+        labels:
+          severity: critical
+          project: mobility
+        annotations:
+          summary: "La dernière exécution du DAG a échoué."
+      - alert: CollectorUnavailable
+        expr: (up{job=~"mobility-sql-exporter|airflow-sql-exporter|airflow-statsd-exporter|cadvisor"} == 0) or absent(up{job="mobility-sql-exporter"}) or absent(up{job="airflow-sql-exporter"}) or absent(up{job="airflow-statsd-exporter"}) or absent(up{job="cadvisor"})
+        for: 5m
+        labels:
+          severity: critical
+          project: mobility
+        annotations:
+          summary: "Un collecteur est indisponible ou absent."
+      - alert: QualityDataUnavailable
+        expr: (mobility_last_success_timestamp_seconds <= 0) or absent(mobility_last_success_timestamp_seconds) or absent(mobility_quality_rejection_ratio)
+        for: 5m
+        labels:
+          severity: warning
+          project: mobility
+        annotations:
+          summary: "Aucun chargement connu ou métriques qualité absentes."
+      - alert: DAGDataUnavailable
+        expr: absent(airflow_last_dag_run_state{dag_id="mobility_q1_pipeline"}) or airflow_last_dag_run_state{dag_id="mobility_q1_pipeline",state="none"} == 1
+        for: 5m
+        labels:
+          severity: warning
+          project: mobility
+        annotations:
+          summary: "Aucune exécution connue ou métrique DAG absente."

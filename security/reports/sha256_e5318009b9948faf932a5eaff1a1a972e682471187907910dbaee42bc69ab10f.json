@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "reason": "deployed image content unavailable in daemon; only the running container remains",
+  "target": "sha256:e5318009b9948faf932a5eaff1a1a972e682471187907910dbaee42bc69ab10f"
+}

@@ -1,0 +1,26 @@
+{
+  "services": {
+    "registry": {
+      "image": "registry:2.8.3",
+      "ports": [
+        "127.0.0.1:5001:5000"
+      ],
+      "volumes": [
+        "mobility_registry_data:/var/lib/registry"
+      ],
+      "networks": [
+        "kind"
+      ]
+    }
+  },
+  "volumes": {
+    "mobility_registry_data": {
+      "external": true
+    }
+  },
+  "networks": {
+    "kind": {
+      "external": true
+    }
+  }
+}

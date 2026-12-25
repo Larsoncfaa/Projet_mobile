@@ -1,0 +1,609 @@
+{
+  "uid": "mobility-quality",
+  "title": "Mobility • Qualité des données",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "mobility",
+    "provisioned"
+  ],
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "title": "Lignes reçues",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "mobility_quality_rows_received and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Lignes acceptées",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "mobility_quality_rows_accepted and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Lignes rejetées",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "mobility_quality_rows_rejected and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Taux de rejet",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Répartition acceptées / rejetées",
+      "type": "piechart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{__name__=~\"mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{__name__}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Dernier chargement réussi",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(mobility_last_success_timestamp_seconds > 0) * 1000",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 6,
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Âge des données",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(time() - (mobility_last_success_timestamp_seconds > 0)) / 3600",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 26
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Historique des volumes",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{__name__=~\"mobility_quality_rows_received|mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{__name__}}",
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 8,
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Historique du taux de rejet",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100",
+          "legendFormat": "{{job}}",
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 9,
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "title": "Alertes actives",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mobility-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ALERTS{alertstate=\"firing\",project=\"mobility\"}",
+          "legendFormat": "{{job}}",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Données absentes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Absence = aucune série disponible ; aucune valeur de remplacement. Historique limité à la rétention Prometheus.",
+      "id": 10,
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Alertes Prometheus",
+      "url": "http://localhost:9090/alerts",
+      "targetBlank": true
+    },
+    {
+      "title": "Alertes Grafana",
+      "url": "/alerting/list"
+    },
+    {
+      "title": "Alertmanager",
+      "url": "http://localhost:9093",
+      "targetBlank": true
+    }
+  ]
+}

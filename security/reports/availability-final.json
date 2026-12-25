@@ -1,0 +1,13 @@
+[
+  {
+    "image": "quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z",
+    "manifest_exit_code": 1,
+    "result": "no such manifest"
+  },
+  {
+    "image": "sha256:e5318009b9948faf932a5eaff1a1a972e682471187907910dbaee42bc69ab10f",
+    "inspect_exit_code": 1,
+    "result": "image content absent",
+    "associated_container": "mobility-dashboard-1"
+  }
+]

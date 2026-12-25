@@ -1,0 +1,86 @@
+[
+  {
+    "component": "ingest",
+    "host_image": "localhost:5001/mobility-ingest:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-ingest:1.1.0",
+    "id": "sha256:7c027dff1f04004b064661ea1170eb07cef960e4f24eb6e5e9032fde71e4aa21",
+    "repo_digests": [
+      "localhost:5001/mobility-ingest@sha256:7c027dff1f04004b064661ea1170eb07cef960e4f24eb6e5e9032fde71e4aa21"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "clean",
+    "host_image": "localhost:5001/mobility-clean:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-clean:1.1.0",
+    "id": "sha256:050b676455099db44c38eed590cf915cbbb327ff32ccb0f28a2a73cedc38776d",
+    "repo_digests": [
+      "localhost:5001/mobility-clean@sha256:050b676455099db44c38eed590cf915cbbb327ff32ccb0f28a2a73cedc38776d"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "aggregate",
+    "host_image": "localhost:5001/mobility-aggregate:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-aggregate:1.1.0",
+    "id": "sha256:a5eb590688ec5827d9ebbde13caf073c4e9d97e343309049646b14236ac412fc",
+    "repo_digests": [
+      "localhost:5001/mobility-aggregate@sha256:a5eb590688ec5827d9ebbde13caf073c4e9d97e343309049646b14236ac412fc"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "train",
+    "host_image": "localhost:5001/mobility-train:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-train:1.1.0",
+    "id": "sha256:6dc5644c04c668ee73eb3ea779e24070ef096a161057c40456f89e9387de3d7b",
+    "repo_digests": [
+      "localhost:5001/mobility-train@sha256:6dc5644c04c668ee73eb3ea779e24070ef096a161057c40456f89e9387de3d7b"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "dashboard",
+    "host_image": "localhost:5001/mobility-dashboard:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-dashboard:1.1.0",
+    "id": "sha256:e6eed43eb31cb13cf0bafa103c8ac784bcc9d468779f34b1a69057e19d3a32ac",
+    "repo_digests": [
+      "localhost:5001/mobility-dashboard@sha256:e6eed43eb31cb13cf0bafa103c8ac784bcc9d468779f34b1a69057e19d3a32ac"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "airflow",
+    "host_image": "localhost:5001/mobility-airflow:1.1.0",
+    "node_image": "mobility-registry:5000/mobility-airflow:1.1.0",
+    "id": "sha256:71d2ec367546db0da4c88dc812793b968b354362aa3d2343fc440dcafd894585",
+    "repo_digests": [
+      "localhost:5001/mobility-airflow@sha256:71d2ec367546db0da4c88dc812793b968b354362aa3d2343fc440dcafd894585"
+    ],
+    "user": "airflow",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  }
+]

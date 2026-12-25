@@ -1,0 +1,113 @@
+{
+  "image": "grafana/grafana:13.4.1",
+  "timestamp_utc": "2026-12-25T00:53:36.598344+00:00",
+  "success": true,
+  "scenarios": [
+    {
+      "name": "fresh",
+      "passes": [
+        {
+          "startup": 1,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "PBFA97CFB590B2093"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        },
+        {
+          "startup": 2,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "PBFA97CFB590B2093"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        }
+      ]
+    },
+    {
+      "name": "existing-snapshot",
+      "passes": [
+        {
+          "startup": 1,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "PBFA97CFB590B2093"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        },
+        {
+          "startup": 2,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "PBFA97CFB590B2093"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        }
+      ]
+    },
+    {
+      "name": "custom-uid",
+      "passes": [
+        {
+          "startup": 1,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "preexisting-custom-uid"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        },
+        {
+          "startup": 2,
+          "database": "ok",
+          "uids": {
+            "Alertmanager": "P7647F508D5F54FCB",
+            "Prometheus": "preexisting-custom-uid"
+          },
+          "dashboards": [
+            "mobility-airflow",
+            "mobility-infrastructure",
+            "mobility-quality"
+          ],
+          "proxy_checks": "Prometheus + Alertmanager OK",
+          "restart_count": 0
+        }
+      ]
+    }
+  ],
+  "notifications": true
+}

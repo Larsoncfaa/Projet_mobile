@@ -1,0 +1,336 @@
+{
+  "tool": "Mobility Compose supplemental checks (not Trivy native)",
+  "status": "completed",
+  "findings": [
+    {
+      "service": "aggregate-blue",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "aggregate-blue",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "aggregate-green",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "aggregate-green",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-init",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "airflow-init",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-postgres",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "airflow-postgres",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-scheduler",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "airflow-scheduler",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-scheduler",
+      "rule": "COMPOSE-DOCKER-SOCKET",
+      "severity": "HIGH",
+      "message": "Docker socket access; read-only mount does not enforce read-only API."
+    },
+    {
+      "service": "airflow-sql-exporter",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "airflow-sql-exporter",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-webserver",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "airflow-webserver",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "airflow-webserver",
+      "rule": "COMPOSE-DOCKER-SOCKET",
+      "severity": "HIGH",
+      "message": "Docker socket access; read-only mount does not enforce read-only API."
+    },
+    {
+      "service": "airflow-webserver",
+      "rule": "COMPOSE-PUBLIC-PORT",
+      "severity": "HIGH",
+      "message": "Port bound on all host interfaces; restrict exposure or require authentication/TLS."
+    },
+    {
+      "service": "alertmanager",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "alertmanager",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "alloy-storage-init",
+      "rule": "COMPOSE-ROOT",
+      "severity": "HIGH",
+      "message": "Explicit root user; review scope and isolate privileges."
+    },
+    {
+      "service": "cadvisor",
+      "rule": "COMPOSE-PRIVILEGED",
+      "severity": "CRITICAL",
+      "message": "Privileged container; isolate host and review necessity."
+    },
+    {
+      "service": "cadvisor",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "cadvisor",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "cadvisor",
+      "rule": "COMPOSE-HOST-ROOT",
+      "severity": "HIGH",
+      "message": "Host filesystem mounted; privileged host observation requires isolation."
+    },
+    {
+      "service": "clean",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "clean",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "dashboard",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "dashboard",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "dashboard",
+      "rule": "COMPOSE-PUBLIC-PORT",
+      "severity": "HIGH",
+      "message": "Port bound on all host interfaces; restrict exposure or require authentication/TLS."
+    },
+    {
+      "service": "docker-log-proxy",
+      "rule": "COMPOSE-DOCKER-SOCKET",
+      "severity": "HIGH",
+      "message": "Docker socket access; read-only mount does not enforce read-only API."
+    },
+    {
+      "service": "grafana",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "grafana",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "ingest",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "ingest",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "jupyter",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "jupyter",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "jupyter",
+      "rule": "COMPOSE-PUBLIC-PORT",
+      "severity": "HIGH",
+      "message": "Port bound on all host interfaces; restrict exposure or require authentication/TLS."
+    },
+    {
+      "service": "loki",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "minio",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "minio",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "minio",
+      "rule": "COMPOSE-PUBLIC-PORT",
+      "severity": "HIGH",
+      "message": "Port bound on all host interfaces; restrict exposure or require authentication/TLS."
+    },
+    {
+      "service": "minio",
+      "rule": "COMPOSE-PUBLIC-PORT",
+      "severity": "HIGH",
+      "message": "Port bound on all host interfaces; restrict exposure or require authentication/TLS."
+    },
+    {
+      "service": "minio-init",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "minio-init",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "minio-init",
+      "rule": "COMPOSE-IMAGE-TAG",
+      "severity": "MEDIUM",
+      "message": "Floating or missing image tag; pin a reviewed tag and digest."
+    },
+    {
+      "service": "postgres",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "postgres",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "prometheus",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "prometheus",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "sql-exporter",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "sql-exporter",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "statsd-exporter",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "statsd-exporter",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    },
+    {
+      "service": "train",
+      "rule": "COMPOSE-WRITABLE-ROOT",
+      "severity": "LOW",
+      "message": "Writable root filesystem; consider read_only and scoped tmpfs."
+    },
+    {
+      "service": "train",
+      "rule": "COMPOSE-CAPABILITIES",
+      "severity": "MEDIUM",
+      "message": "Default Linux capabilities retained; reduce where compatible."
+    }
+  ]
+}

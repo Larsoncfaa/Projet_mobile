@@ -11,7 +11,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001}
       containers:
         - name: dashboard
-          image: registry.local:5000/mobility-dashboard:1.0.0
+          image: mobility-registry:5000/mobility-dashboard:1.1.1
           ports: [{containerPort: 8501}]
           envFrom:
             - configMapRef: {name: app-config}

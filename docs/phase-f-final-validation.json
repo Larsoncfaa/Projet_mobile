@@ -1,0 +1,103 @@
+{
+  "core_checks": 50,
+  "core_passed": 50,
+  "core_failed": [],
+  "migration_additional_evidence": {
+    "migration-results": {
+      "migration_job_completed": true,
+      "repeat_job_completed": true,
+      "second_run_status": "already-applied",
+      "schema_sql_unchanged": true,
+      "administrator_credentials_in_job": false
+    },
+    "migration-security-results": {
+      "pending_schema_gate_denied": true,
+      "roles_without_superuser_createdb_createrole": true,
+      "roles": [
+        "mobility_pipeline",
+        "mobility_dashboard",
+        "mobility_train",
+        "mobility_migrator"
+      ]
+    },
+    "migration-compat-results": {
+      "legacy_readonly_init": true,
+      "strict_mode_blocks_unmigrated_schema": true,
+      "no_marker_created_by_runtime": true
+    },
+    "jobs": [
+      {
+        "name": "mobility-schema-migration-v1",
+        "succeeded": 1,
+        "service_account": "migration"
+      },
+      {
+        "name": "mobility-schema-migration-v1-repeat",
+        "succeeded": 1,
+        "service_account": "migration"
+      }
+    ]
+  },
+  "all_41_dashboard_queries_successful": true,
+  "swarm_static_config_valid": false,
+  "compose_databases_modified": false,
+  "compose_containers_restarted": false,
+  "business_cronjobs_activated": false,
+  "automatic_commits": false,
+  "swarm_validation_context": "Generated lab credentials in child process environment only; initial missing POSTGRES_USER in host shell",
+  "swarm_validation": {
+    "exit_code": 1,
+    "diagnostic_bytes": 200,
+    "required_or_unset_variable_names": [
+      "POSTGRES_USER"
+    ],
+    "interpolation_error": true,
+    "missing_value": true,
+    "missing_file": false,
+    "unsupported_option": false,
+    "stdout_not_published": true,
+    "raw_diagnostic_not_published": true,
+    "isolated_lab_environment_validation": {
+      "lab_environment_exit_code": 1,
+      "syntactic_render_only": true,
+      "deployed": false,
+      "used_production_credentials": false,
+      "manifest_variable_names": [
+        "AGG_SCHEMA",
+        "BATCH_SIZE",
+        "FORECAST_ORIGIN",
+        "IMAGE_TAG",
+        "MAX_DURATION_MIN",
+        "MAX_FARE",
+        "MINIO_BUCKET",
+        "MINIO_ENDPOINT",
+        "MIN_FARE",
+        "MODEL_THREADS",
+        "MODEL_VERSION",
+        "MONTHS",
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "REGISTRY"
+      ],
+      "resolved_config_not_published": true
+    },
+    "targeted_sanitized_diagnostic": {
+      "field_paths": [
+        "services.minio.command.[]"
+      ],
+      "dollar_command_substitution_in_diagnostic": true,
+      "escaped_dollars_in_diagnostic": false,
+      "suggests_escape": true,
+      "interpolation_error": true,
+      "skip_interpolation_schema_validation_exit_code": 0
+    }
+  },
+  "swarm_schema_without_interpolation_valid": true,
+  "supplemental_failed_checks": [
+    {
+      "test": "Swarm resolved configuration render",
+      "cause": "Pre-existing unescaped shell command substitution in services.minio.command.[]; original manifest preserved"
+    }
+  ],
+  "security_policy_pass": false
+}

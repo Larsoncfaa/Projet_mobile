@@ -1,0 +1,28 @@
+{
+  "both_dags_imported": true,
+  "daily_cron": "0 2 * * *",
+  "weekly_cron": "0 4 * * 0",
+  "default_schedules_disabled": true,
+  "paused_on_creation": true,
+  "retries": 2,
+  "dependencies_validated": true,
+  "tmpfs_validated": true,
+  "actual_ingest_container_on_synthetic_files": true,
+  "real_statsd_ingest_samples": [
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"0.1\"} 0",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"0.5\"} 0",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"1\"} 0",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"5\"} 0",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"10\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"30\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"60\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"300\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"900\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"3600\"} 1",
+    "airflow_task_verified_duration_seconds_bucket{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\",le=\"+Inf\"} 1",
+    "airflow_task_verified_duration_seconds_sum{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\"} 5.073039906",
+    "airflow_task_verified_duration_seconds_count{dag_id=\"mobility_q1_pipeline\",task_id=\"ingest\"} 1"
+  ],
+  "active_airflow_metadata_untouched": true,
+  "success": true
+}

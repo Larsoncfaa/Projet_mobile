@@ -1,0 +1,565 @@
+{
+  "compose_checks": {
+    "status": "completed",
+    "findings": 55
+  },
+  "images": [
+    {
+      "image": "apache/airflow:2.10.5-python3.11",
+      "status": "completed",
+      "counts": {
+        "HIGH": 624,
+        "LOW": 501,
+        "MEDIUM": 1093,
+        "UNKNOWN": 51,
+        "CRITICAL": 50
+      },
+      "fix_available": {
+        "HIGH": 392,
+        "MEDIUM": 591,
+        "LOW": 178,
+        "UNKNOWN": 9,
+        "CRITICAL": 45
+      },
+      "no_fix": {
+        "HIGH": 232,
+        "LOW": 323,
+        "MEDIUM": 502,
+        "UNKNOWN": 42,
+        "CRITICAL": 5
+      },
+      "report": "apache_airflow_2.10.5-python3.11.json"
+    },
+    {
+      "image": "aquasec/trivy:0.68.2",
+      "status": "completed",
+      "counts": {
+        "CRITICAL": 6,
+        "HIGH": 158,
+        "MEDIUM": 178,
+        "LOW": 106,
+        "UNKNOWN": 2
+      },
+      "fix_available": {
+        "CRITICAL": 6,
+        "HIGH": 155,
+        "MEDIUM": 175,
+        "LOW": 106,
+        "UNKNOWN": 2
+      },
+      "no_fix": {
+        "HIGH": 3,
+        "MEDIUM": 3
+      },
+      "report": "aquasec_trivy_0.68.2.json"
+    },
+    {
+      "image": "burningalchemist/sql_exporter:0.24.14",
+      "status": "completed",
+      "counts": {
+        "UNKNOWN": 1,
+        "HIGH": 5,
+        "MEDIUM": 2
+      },
+      "fix_available": {
+        "UNKNOWN": 1,
+        "HIGH": 5,
+        "MEDIUM": 2
+      },
+      "no_fix": {},
+      "report": "burningalchemist_sql_exporter_0.24.14.json"
+    },
+    {
+      "image": "ghcr.io/google/cadvisor:0.61.1",
+      "status": "completed",
+      "counts": {
+        "HIGH": 31,
+        "MEDIUM": 42,
+        "LOW": 14,
+        "UNKNOWN": 2
+      },
+      "fix_available": {
+        "HIGH": 31,
+        "MEDIUM": 42,
+        "LOW": 14,
+        "UNKNOWN": 2
+      },
+      "no_fix": {},
+      "report": "ghcr.io_google_cadvisor_0.61.1.json"
+    },
+    {
+      "image": "grafana/alloy:v1.12.2",
+      "status": "completed",
+      "counts": {
+        "HIGH": 86,
+        "MEDIUM": 311,
+        "LOW": 87,
+        "CRITICAL": 3,
+        "UNKNOWN": 1
+      },
+      "fix_available": {
+        "HIGH": 82,
+        "MEDIUM": 275,
+        "LOW": 81,
+        "CRITICAL": 3,
+        "UNKNOWN": 1
+      },
+      "no_fix": {
+        "HIGH": 4,
+        "MEDIUM": 36,
+        "LOW": 6
+      },
+      "report": "grafana_alloy_v1.12.2.json"
+    },
+    {
+      "image": "grafana/grafana:13.4.1",
+      "status": "completed",
+      "counts": {
+        "HIGH": 98,
+        "MEDIUM": 58,
+        "LOW": 13
+      },
+      "fix_available": {
+        "HIGH": 98,
+        "MEDIUM": 58,
+        "LOW": 13
+      },
+      "no_fix": {},
+      "report": "grafana_grafana_13.4.1.json"
+    },
+    {
+      "image": "grafana/loki:3.6.3",
+      "status": "completed",
+      "counts": {
+        "UNKNOWN": 4,
+        "LOW": 8,
+        "MEDIUM": 54,
+        "HIGH": 61,
+        "CRITICAL": 3
+      },
+      "fix_available": {
+        "UNKNOWN": 4,
+        "LOW": 8,
+        "MEDIUM": 54,
+        "HIGH": 61,
+        "CRITICAL": 3
+      },
+      "no_fix": {},
+      "report": "grafana_loki_3.6.3.json"
+    },
+    {
+      "image": "netvark/mc:latest",
+      "status": "completed",
+      "counts": {
+        "MEDIUM": 45,
+        "LOW": 6,
+        "HIGH": 56,
+        "UNKNOWN": 1,
+        "CRITICAL": 1
+      },
+      "fix_available": {
+        "MEDIUM": 45,
+        "LOW": 6,
+        "HIGH": 56,
+        "UNKNOWN": 1,
+        "CRITICAL": 1
+      },
+      "no_fix": {},
+      "report": "netvark_mc_latest.json"
+    },
+    {
+      "image": "netvark/minio:20260213",
+      "status": "completed",
+      "counts": {
+        "MEDIUM": 55,
+        "LOW": 8,
+        "HIGH": 75,
+        "CRITICAL": 6,
+        "UNKNOWN": 1
+      },
+      "fix_available": {
+        "MEDIUM": 55,
+        "LOW": 8,
+        "HIGH": 71,
+        "CRITICAL": 4,
+        "UNKNOWN": 1
+      },
+      "no_fix": {
+        "HIGH": 4,
+        "CRITICAL": 2
+      },
+      "report": "netvark_minio_20260213.json"
+    },
+    {
+      "image": "postgres:16-alpine",
+      "status": "completed",
+      "counts": {
+        "HIGH": 51,
+        "MEDIUM": 56,
+        "LOW": 20,
+        "UNKNOWN": 1,
+        "CRITICAL": 1
+      },
+      "fix_available": {
+        "HIGH": 51,
+        "MEDIUM": 56,
+        "LOW": 20,
+        "UNKNOWN": 1,
+        "CRITICAL": 1
+      },
+      "no_fix": {},
+      "report": "postgres_16-alpine.json"
+    },
+    {
+      "image": "prom/alertmanager:v0.28.1",
+      "status": "completed",
+      "counts": {
+        "HIGH": 106,
+        "MEDIUM": 120,
+        "UNKNOWN": 2,
+        "LOW": 8,
+        "CRITICAL": 2
+      },
+      "fix_available": {
+        "HIGH": 106,
+        "MEDIUM": 120,
+        "UNKNOWN": 2,
+        "LOW": 8,
+        "CRITICAL": 2
+      },
+      "no_fix": {},
+      "report": "prom_alertmanager_v0.28.1.json"
+    },
+    {
+      "image": "prom/node-exporter:v1.8.2",
+      "status": "completed",
+      "counts": {
+        "HIGH": 55,
+        "MEDIUM": 64,
+        "UNKNOWN": 1,
+        "LOW": 5,
+        "CRITICAL": 1
+      },
+      "fix_available": {
+        "HIGH": 55,
+        "MEDIUM": 64,
+        "UNKNOWN": 1,
+        "LOW": 5,
+        "CRITICAL": 1
+      },
+      "no_fix": {},
+      "report": "prom_node-exporter_v1.8.2.json"
+    },
+    {
+      "image": "prom/prometheus:v3.13.7",
+      "status": "completed",
+      "counts": {
+        "HIGH": 12,
+        "UNKNOWN": 2,
+        "MEDIUM": 4
+      },
+      "fix_available": {
+        "HIGH": 12,
+        "UNKNOWN": 2,
+        "MEDIUM": 4
+      },
+      "no_fix": {},
+      "report": "prom_prometheus_v3.13.7.json"
+    },
+    {
+      "image": "prom/statsd-exporter:v0.28.0",
+      "status": "completed",
+      "counts": {
+        "HIGH": 55,
+        "MEDIUM": 62,
+        "UNKNOWN": 1,
+        "LOW": 5,
+        "CRITICAL": 1
+      },
+      "fix_available": {
+        "HIGH": 55,
+        "MEDIUM": 62,
+        "UNKNOWN": 1,
+        "LOW": 5,
+        "CRITICAL": 1
+      },
+      "no_fix": {},
+      "report": "prom_statsd-exporter_v0.28.0.json"
+    },
+    {
+      "image": "python:3.11-slim",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 108,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 74,
+        "UNKNOWN": 19
+      },
+      "report": "python_3.11-slim.json"
+    },
+    {
+      "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 108,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 74,
+        "UNKNOWN": 19
+      },
+      "report": "python_3.11-slim_sha256_7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34.json"
+    },
+    {
+      "image": "quay.io/jupyter/scipy-notebook:2024-12-09",
+      "status": "completed",
+      "counts": {
+        "HIGH": 2622,
+        "MEDIUM": 6756,
+        "LOW": 5202,
+        "CRITICAL": 153
+      },
+      "fix_available": {
+        "HIGH": 2311,
+        "MEDIUM": 5274,
+        "LOW": 4634,
+        "CRITICAL": 138
+      },
+      "no_fix": {
+        "HIGH": 311,
+        "MEDIUM": 1482,
+        "LOW": 568,
+        "CRITICAL": 15
+      },
+      "report": "quay.io_jupyter_scipy-notebook_2024-12-09.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-aggregate:1.0.0",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 110,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 76,
+        "UNKNOWN": 19
+      },
+      "report": "registry.local_5000_mobility-aggregate_1.0.0.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-airflow:1.0.0",
+      "status": "completed",
+      "counts": {
+        "HIGH": 624,
+        "LOW": 501,
+        "MEDIUM": 1093,
+        "UNKNOWN": 51,
+        "CRITICAL": 50
+      },
+      "fix_available": {
+        "HIGH": 392,
+        "MEDIUM": 591,
+        "LOW": 178,
+        "UNKNOWN": 9,
+        "CRITICAL": 45
+      },
+      "no_fix": {
+        "HIGH": 232,
+        "LOW": 323,
+        "MEDIUM": 502,
+        "UNKNOWN": 42,
+        "CRITICAL": 5
+      },
+      "report": "registry.local_5000_mobility-airflow_1.0.0.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-clean:1.0.0",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 110,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 76,
+        "UNKNOWN": 19
+      },
+      "report": "registry.local_5000_mobility-clean_1.0.0.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-dashboard:1.0.0",
+      "status": "completed",
+      "counts": {
+        "LOW": 92,
+        "HIGH": 102,
+        "MEDIUM": 129,
+        "UNKNOWN": 19,
+        "CRITICAL": 5
+      },
+      "fix_available": {
+        "HIGH": 49,
+        "MEDIUM": 54,
+        "LOW": 24,
+        "CRITICAL": 5
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 75,
+        "UNKNOWN": 19
+      },
+      "report": "registry.local_5000_mobility-dashboard_1.0.0.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-ingest:1.0.0",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 110,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 76,
+        "UNKNOWN": 19
+      },
+      "report": "registry.local_5000_mobility-ingest_1.0.0.json"
+    },
+    {
+      "image": "registry.local:5000/mobility-train:1.0.0",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 110,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 76,
+        "UNKNOWN": 19
+      },
+      "report": "registry.local_5000_mobility-train_1.0.0.json"
+    },
+    {
+      "image": "sha256:e5318009b9948faf932a5eaff1a1a972e682471187907910dbaee42bc69ab10f",
+      "status": "blocked",
+      "counts": {},
+      "fix_available": {},
+      "no_fix": {},
+      "report": "sha256_e5318009b9948faf932a5eaff1a1a972e682471187907910dbaee42bc69ab10f.json"
+    },
+    {
+      "image": "quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z",
+      "status": "blocked",
+      "counts": {},
+      "fix_available": {},
+      "no_fix": {},
+      "report": "quay.io_minio_minio_RELEASE.2025-02-07T23-21-09Z.json"
+    },
+    {
+      "image": "mobility-phase-f-runtime:sql-v1",
+      "status": "completed",
+      "counts": {
+        "LOW": 91,
+        "HIGH": 66,
+        "MEDIUM": 110,
+        "UNKNOWN": 19
+      },
+      "fix_available": {
+        "HIGH": 13,
+        "MEDIUM": 34,
+        "LOW": 23
+      },
+      "no_fix": {
+        "LOW": 68,
+        "HIGH": 53,
+        "MEDIUM": 76,
+        "UNKNOWN": 19
+      },
+      "report": "mobility-phase-f-runtime_sql-v1.json"
+    },
+    {
+      "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+      "status": "completed",
+      "counts": {
+        "MEDIUM": 23,
+        "CRITICAL": 1,
+        "LOW": 4,
+        "HIGH": 16,
+        "UNKNOWN": 1
+      },
+      "fix_available": {
+        "MEDIUM": 23,
+        "CRITICAL": 1,
+        "LOW": 4,
+        "HIGH": 16,
+        "UNKNOWN": 1
+      },
+      "no_fix": {},
+      "report": "registry.k8s.io_kube-state-metrics_kube-state-metrics_v2.20.0.json"
+    }
+  ],
+  "secrets": {
+    "status": "completed",
+    "tracked_files": 52,
+    "findings": 0
+  },
+  "misconfigurations": {
+    "status": "completed",
+    "findings": 75
+  },
+  "timestamp_utc": "2026-12-25T11:09:12.660516+00:00",
+  "coverage_complete": false,
+  "policy_pass": false
+}

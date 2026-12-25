@@ -1,0 +1,46 @@
+rule_files:
+  - ../rules/kubernetes.yml
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'kube_job_failed{namespace="mobility",condition="true",cluster="mobility-lab",job_name="failed-proof"}'
+        values: '0 1 1 1 1 0'
+      - series: 'kube_job_failed{namespace="mobility",condition="false",cluster="mobility-lab",job_name="ok"}'
+        values: '1x5'
+      - series: 'kube_job_failed{namespace="other",condition="true",cluster="mobility-lab",job_name="unrelated"}'
+        values: '1x5'
+      - series: 'up{job="kubernetes-state"}'
+        values: '1x5'
+      - series: 'up{job="kubernetes-cadvisor"}'
+        values: '1x5'
+      - series: 'up{job="kubernetes-resource"}'
+        values: '1x5'
+      - series: 'up{job="kubernetes-alloy"}'
+        values: '1x5'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: KubernetesJobFailed
+        exp_alerts: []
+      - eval_time: 45s
+        alertname: KubernetesJobFailed
+        exp_alerts:
+          - exp_labels: {namespace: mobility, condition: "true", cluster: mobility-lab, job_name: failed-proof, severity: warning, project: mobility, environment: lab}
+            exp_annotations: {summary: "Job Kubernetes échoué : failed-proof"}
+      - eval_time: 75s
+        alertname: KubernetesJobFailed
+        exp_alerts: []
+  - interval: 15s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: KubernetesCollectorUnavailable
+        exp_alerts:
+          - exp_labels: {job: kubernetes-state, severity: warning, project: mobility, environment: lab}
+            exp_annotations: {summary: "Collecteur du laboratoire Kubernetes indisponible ou absent."}
+          - exp_labels: {job: kubernetes-cadvisor, severity: warning, project: mobility, environment: lab}
+            exp_annotations: {summary: "Collecteur du laboratoire Kubernetes indisponible ou absent."}
+          - exp_labels: {job: kubernetes-resource, severity: warning, project: mobility, environment: lab}
+            exp_annotations: {summary: "Collecteur du laboratoire Kubernetes indisponible ou absent."}
+          - exp_labels: {job: kubernetes-alloy, severity: warning, project: mobility, environment: lab}
+            exp_annotations: {summary: "Collecteur du laboratoire Kubernetes indisponible ou absent."}

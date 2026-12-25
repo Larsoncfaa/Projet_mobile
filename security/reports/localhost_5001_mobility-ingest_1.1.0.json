@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "reason": "Scan timeout (270s)",
+  "target": "localhost:5001/mobility-ingest:1.1.0"
+}

@@ -1,0 +1,356 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "data": {
+        "BATCH_SIZE": "50000",
+        "MAX_DURATION_MIN": "180",
+        "MAX_FARE": "500",
+        "MINIO_BUCKET": "raw",
+        "MINIO_ENDPOINT": "http://minio:9000",
+        "MIN_FARE": "0",
+        "MODEL_THREADS": "2",
+        "MODEL_VERSION": "hgb-weekly-v1",
+        "MONTHS": "2025-01,2025-02,2025-03",
+        "POSTGRES_DB": "mobility",
+        "POSTGRES_HOST": "postgres",
+        "POSTGRES_PORT": "5432",
+        "RESULTS_DIR": "/opt/mobility/results",
+        "STORAGE_MODE": "service",
+        "TMPDIR": "/tmp/mobility",
+        "HTTPS_PROXY": "http://egress-proxy.mobility-monitoring.svc:3128",
+        "NO_PROXY": "postgres,minio,localhost,127.0.0.1,.svc,.cluster.local",
+        "MOBILITY_REQUIRE_MIGRATION": "true"
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "app-config",
+        "namespace": "mobility"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "postgres",
+        "namespace": "mobility"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "ports": [
+          {
+            "port": 5432
+          }
+        ],
+        "selector": {
+          "app": "postgres"
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "postgres",
+        "namespace": "mobility"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "postgres"
+          }
+        },
+        "serviceName": "postgres",
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "postgres"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "POSTGRES_DB",
+                    "value": "mobility"
+                  },
+                  {
+                    "name": "PGDATA",
+                    "value": "/var/lib/postgresql/data/pgdata"
+                  },
+                  {
+                    "name": "PIPELINE_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "db-pipeline",
+                        "key": "POSTGRES_PASSWORD"
+                      }
+                    }
+                  },
+                  {
+                    "name": "DASHBOARD_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "db-dashboard",
+                        "key": "POSTGRES_PASSWORD"
+                      }
+                    }
+                  },
+                  {
+                    "name": "TRAIN_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "db-train",
+                        "key": "POSTGRES_PASSWORD"
+                      }
+                    }
+                  }
+                ],
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "db-secret"
+                    }
+                  }
+                ],
+                "image": "postgres:16-alpine",
+                "livenessProbe": {
+                  "exec": {
+                    "command": [
+                      "sh",
+                      "-c",
+                      "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""
+                    ]
+                  },
+                  "failureThreshold": 6,
+                  "initialDelaySeconds": 60
+                },
+                "name": "postgres",
+                "ports": [
+                  {
+                    "containerPort": 5432
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "sh",
+                      "-c",
+                      "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""
+                    ]
+                  },
+                  "periodSeconds": 5
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "mountPath": "/var/lib/postgresql/data",
+                    "name": "data"
+                  },
+                  {
+                    "mountPath": "/docker-entrypoint-initdb.d",
+                    "name": "init",
+                    "readOnly": true
+                  }
+                ],
+                "args": [
+                  "-c",
+                  "shared_buffers=32MB",
+                  "-c",
+                  "max_connections=30"
+                ]
+              }
+            ],
+            "securityContext": {
+              "fsGroup": 70,
+              "runAsGroup": 70,
+              "runAsNonRoot": true,
+              "runAsUser": 70
+            },
+            "volumes": [
+              {
+                "configMap": {
+                  "name": "db-init"
+                },
+                "name": "init"
+              }
+            ],
+            "serviceAccountName": "postgres",
+            "automountServiceAccountToken": false
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "data"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "2Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "minio-data",
+        "namespace": "mobility"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "minio",
+        "namespace": "mobility"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "api",
+            "port": 9000
+          },
+          {
+            "name": "console",
+            "port": 9001
+          }
+        ],
+        "selector": {
+          "app": "minio"
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "minio",
+        "namespace": "mobility"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "minio"
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "minio"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "args": [
+                  "server",
+                  "/data",
+                  "--console-address",
+                  ":9001"
+                ],
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "minio-root"
+                    }
+                  }
+                ],
+                "image": "netvark/minio:20260213",
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/minio/health/live",
+                    "port": 9000
+                  },
+                  "initialDelaySeconds": 20
+                },
+                "name": "minio",
+                "ports": [
+                  {
+                    "containerPort": 9000
+                  },
+                  {
+                    "containerPort": 9001
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/minio/health/ready",
+                    "port": 9000
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "384Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "mountPath": "/data",
+                    "name": "data"
+                  }
+                ]
+              }
+            ],
+            "securityContext": {
+              "fsGroup": 1000,
+              "runAsGroup": 1000,
+              "runAsNonRoot": true,
+              "runAsUser": 1000
+            },
+            "volumes": [
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "minio-data"
+                }
+              }
+            ],
+            "serviceAccountName": "minio",
+            "automountServiceAccountToken": false
+          }
+        }
+      }
+    }
+  ]
+}

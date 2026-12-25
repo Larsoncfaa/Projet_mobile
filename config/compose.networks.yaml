@@ -1,0 +1,29 @@
+networks:
+  logging_docker:
+    ipam:
+      config:
+      - subnet: 10.240.1.0/24
+  storage:
+    ipam:
+      config:
+      - subnet: 10.240.2.0/24
+  processing:
+    ipam:
+      config:
+      - subnet: 10.240.3.0/24
+  web:
+    ipam:
+      config:
+      - subnet: 10.240.4.0/24
+  monitoring:
+    ipam:
+      config:
+      - subnet: 10.240.5.0/24
+  monitoring_db:
+    ipam:
+      config:
+      - subnet: 10.240.6.0/24
+  monitoring_airflow_db:
+    ipam:
+      config:
+      - subnet: 10.240.7.0/24

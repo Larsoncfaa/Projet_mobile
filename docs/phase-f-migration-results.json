@@ -1,0 +1,36 @@
+{
+  "migration-results": {
+    "migration_job_completed": true,
+    "repeat_job_completed": true,
+    "second_run_status": "already-applied",
+    "schema_sql_unchanged": true,
+    "administrator_credentials_in_job": false
+  },
+  "migration-security-results": {
+    "pending_schema_gate_denied": true,
+    "roles_without_superuser_createdb_createrole": true,
+    "roles": [
+      "mobility_pipeline",
+      "mobility_dashboard",
+      "mobility_train",
+      "mobility_migrator"
+    ]
+  },
+  "migration-compat-results": {
+    "legacy_readonly_init": true,
+    "strict_mode_blocks_unmigrated_schema": true,
+    "no_marker_created_by_runtime": true
+  },
+  "jobs": [
+    {
+      "name": "mobility-schema-migration-v1",
+      "succeeded": 1,
+      "service_account": "migration"
+    },
+    {
+      "name": "mobility-schema-migration-v1-repeat",
+      "succeeded": 1,
+      "service_account": "migration"
+    }
+  ]
+}

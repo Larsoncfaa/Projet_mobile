@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-25T01:27:12.427203+00:00",
+  "success": true,
+  "observed_labels": [
+    "container",
+    "environment",
+    "level",
+    "project",
+    "service",
+    "service_name",
+    "source"
+  ],
+  "docker_logs": true,
+  "airflow_file_logs": true,
+  "canonical_task_occurrences": 1,
+  "redaction": true,
+  "unrelated_project_excluded": true,
+  "labels": [
+    "container",
+    "environment",
+    "level",
+    "project",
+    "service",
+    "service_name",
+    "source"
+  ],
+  "logql_panels": 5,
+  "positions_survive_restart": true,
+  "proxy_denies_write_secrets_and_unrelated_inspect": true
+}

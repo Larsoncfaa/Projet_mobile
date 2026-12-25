@@ -1,0 +1,2633 @@
+{
+  "timestamp_utc": "2026-12-25T00:43:31.276103+00:00",
+  "queries": [
+    {
+      "source": "mobility-airflow: État de la dernière exécution",
+      "expr": "airflow_last_dag_run_state{dag_id=~\"mobility_q1_pipeline\"}",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-airflow: Dernière exécution",
+      "expr": "(airflow_last_dag_run_timestamp_seconds{dag_id=~\"mobility_q1_pipeline\"} > 0) * 1000",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-airflow: Exécutions réussies conservées",
+      "expr": "airflow_dag_runs_successful{dag_id=~\"mobility_q1_pipeline\"}",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-airflow: Exécutions échouées conservées",
+      "expr": "airflow_dag_runs_failed{dag_id=~\"mobility_q1_pipeline\"}",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-airflow: Durée moyenne cumulée par tâche",
+      "expr": "sum by(dag_id,task_id) (airflow_task_duration_seconds_sum{dag_id=~\"mobility_q1_pipeline\"}) / (sum by(dag_id,task_id) (airflow_task_duration_seconds_count{dag_id=~\"mobility_q1_pipeline\"}) > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159423.65,
+              "532.666566591"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159423.65,
+              "33.935963899"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159423.65,
+              "40.776728029"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-airflow: Durée moyenne sur la fenêtre",
+      "expr": "sum by(task_id) (increase(airflow_task_duration_seconds_sum{dag_id=~\"mobility_q1_pipeline\"}[5m])) / (sum by(task_id) (increase(airflow_task_duration_seconds_count{dag_id=~\"mobility_q1_pipeline\"}[5m])) > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-airflow: Durée p95 sur la fenêtre",
+      "expr": "histogram_quantile(0.95, sum by(le,task_id) (rate(airflow_task_duration_seconds_bucket{dag_id=~\"mobility_q1_pipeline\"}[5m])))",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159427.8,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159427.8,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "task_id": "clean"
+            },
+            "value": [
+              1798159427.8,
+              "NaN"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-airflow: Distribution cumulée des durées (bornes en secondes)",
+      "expr": "airflow_task_duration_seconds_bucket{dag_id=~\"mobility_q1_pipeline\"}",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.1",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.5",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "1.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "5.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "10.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "30.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "60.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "300.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "900.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "3600.0",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "+Inf",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.1",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.5",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "1.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "5.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "10.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "30.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "60.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "300.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "900.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "3600.0",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "+Inf",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.1",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "0.5",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "1.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "5.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "10.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "30.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "60.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "300.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "900.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "3600.0",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_bucket",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "le": "+Inf",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159429.857,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: CPU par conteneur (100 % = un cœur)",
+      "expr": "sum by(name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".+\"}[5m])) * 100",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-dashboard-1"
+            },
+            "value": [
+              1798159431.91,
+              "3.8568435325141373"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-sql-exporter-1"
+            },
+            "value": [
+              1798159431.91,
+              "0.04842626540294059"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-postgres-1"
+            },
+            "value": [
+              1798159431.91,
+              "4.033638526213188"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159431.91,
+              "0.6826934819033124"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-prometheus-1"
+            },
+            "value": [
+              1798159431.91,
+              "2.952605653157758"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-minio-1"
+            },
+            "value": [
+              1798159431.91,
+              "1.0896867416344806"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-statsd-exporter-1"
+            },
+            "value": [
+              1798159431.91,
+              "0.8549450129100123"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-postgres-1"
+            },
+            "value": [
+              1798159431.91,
+              "81.91414282973753"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-cadvisor-1"
+            },
+            "value": [
+              1798159431.91,
+              "20.01574099344978"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-jupyter-1"
+            },
+            "value": [
+              1798159431.91,
+              "14.24191342468002"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-grafana-1"
+            },
+            "value": [
+              1798159431.91,
+              "7.688879097772763"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-sql-exporter-1"
+            },
+            "value": [
+              1798159431.91,
+              "0.06805759841578748"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159431.91,
+              "8.78064769354905"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159431.91,
+              "20.51356648268906"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159431.91,
+              "1.052548572222222"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159431.91,
+              "1.6470325023809522"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159431.91,
+              "32.7268711292358"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-alertmanager-1"
+            },
+            "value": [
+              1798159431.91,
+              "0.01513722977826043"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: RAM active par conteneur",
+      "expr": "max by(name) (container_memory_working_set_bytes{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".+\"})",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-dashboard-1"
+            },
+            "value": [
+              1798159433.982,
+              "42467328"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-sql-exporter-1"
+            },
+            "value": [
+              1798159433.982,
+              "20426752"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-postgres-1"
+            },
+            "value": [
+              1798159433.982,
+              "58916864"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159433.982,
+              "396767232"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-prometheus-1"
+            },
+            "value": [
+              1798159433.982,
+              "295444480"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-minio-1"
+            },
+            "value": [
+              1798159433.982,
+              "109981696"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-statsd-exporter-1"
+            },
+            "value": [
+              1798159433.982,
+              "13737984"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-postgres-1"
+            },
+            "value": [
+              1798159433.982,
+              "1508175872"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-cadvisor-1"
+            },
+            "value": [
+              1798159433.982,
+              "763392000"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-jupyter-1"
+            },
+            "value": [
+              1798159433.982,
+              "71593984"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-grafana-1"
+            },
+            "value": [
+              1798159433.982,
+              "400154624"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-sql-exporter-1"
+            },
+            "value": [
+              1798159433.982,
+              "18587648"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159433.982,
+              "509067264"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159433.982,
+              "439533568"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159433.982,
+              "75071488"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159433.982,
+              "129257472"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159433.982,
+              "278089728"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-alertmanager-1"
+            },
+            "value": [
+              1798159433.982,
+              "35409920"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: Trafic réseau entrant",
+      "expr": "sum by(name) (rate(container_network_receive_bytes_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".+\"}[5m]))",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-dashboard-1"
+            },
+            "value": [
+              1798159436.047,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-sql-exporter-1"
+            },
+            "value": [
+              1798159436.047,
+              "36.32565565671656"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-postgres-1"
+            },
+            "value": [
+              1798159436.047,
+              "21951.73156841619"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159436.047,
+              "75.91789120379845"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-prometheus-1"
+            },
+            "value": [
+              1798159436.047,
+              "63089.994575735014"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-minio-1"
+            },
+            "value": [
+              1798159436.047,
+              "213.7829851848812"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-statsd-exporter-1"
+            },
+            "value": [
+              1798159436.047,
+              "2111.2295154756785"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-postgres-1"
+            },
+            "value": [
+              1798159436.047,
+              "1429233.754160999"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-cadvisor-1"
+            },
+            "value": [
+              1798159436.047,
+              "887.6563590258513"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-jupyter-1"
+            },
+            "value": [
+              1798159436.047,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-grafana-1"
+            },
+            "value": [
+              1798159436.047,
+              "2644.2964951530703"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-sql-exporter-1"
+            },
+            "value": [
+              1798159436.047,
+              "37.53440597175393"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159436.047,
+              "25917.858730351156"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159436.047,
+              "242083.24833282916"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159436.047,
+              "12.895555555555557"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159436.047,
+              "15.238095238095237"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159436.047,
+              "49120.64366666666"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-alertmanager-1"
+            },
+            "value": [
+              1798159436.047,
+              "2.5483330617565585"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: Trafic réseau sortant",
+      "expr": "sum by(name) (rate(container_network_transmit_bytes_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\".+\"}[5m]))",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-dashboard-1"
+            },
+            "value": [
+              1798159438.086,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-sql-exporter-1"
+            },
+            "value": [
+              1798159438.086,
+              "39.925741471461265"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-postgres-1"
+            },
+            "value": [
+              1798159438.086,
+              "26077.964188599864"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159438.086,
+              "68.60136711554992"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-prometheus-1"
+            },
+            "value": [
+              1798159438.086,
+              "1605.9492835780275"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-minio-1"
+            },
+            "value": [
+              1798159438.086,
+              "239737.83190380433"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-statsd-exporter-1"
+            },
+            "value": [
+              1798159438.086,
+              "202.95988141347485"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-postgres-1"
+            },
+            "value": [
+              1798159438.086,
+              "46487.55972357979"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-cadvisor-1"
+            },
+            "value": [
+              1798159438.086,
+              "62530.400449292865"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-jupyter-1"
+            },
+            "value": [
+              1798159438.086,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-grafana-1"
+            },
+            "value": [
+              1798159438.086,
+              "129.70208936199813"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-sql-exporter-1"
+            },
+            "value": [
+              1798159438.086,
+              "42.06969994930541"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159438.086,
+              "23910.23646866157"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159438.086,
+              "1401406.3332571918"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159438.086,
+              "17.410555555555558"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159438.086,
+              "20.506666666666668"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159438.086,
+              "2548.9390000000003"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-alertmanager-1"
+            },
+            "value": [
+              1798159438.086,
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: CPU des traitements",
+      "expr": "sum by(name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\"ingest|clean|aggregate-blue|aggregate-green|train|airflow-scheduler|airflow-webserver\"}[5m])) * 100",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159440.131,
+              "0.672328591347222"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159440.131,
+              "8.725103912764592"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159440.131,
+              "19.048914710659012"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159440.131,
+              "1.052548572222222"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159440.131,
+              "1.6470325023809522"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159440.131,
+              "31.142333749999995"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: RAM des traitements",
+      "expr": "max by(name) (container_memory_working_set_bytes{job=\"cadvisor\",image!=\"\",container_label_com_docker_compose_project=~\"mobility\",container_label_com_docker_compose_service=~\"ingest|clean|aggregate-blue|aggregate-green|train|airflow-scheduler|airflow-webserver\"})",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "name": "mobility-airflow-webserver-1"
+            },
+            "value": [
+              1798159442.187,
+              "396759040"
+            ]
+          },
+          {
+            "metric": {
+              "name": "mobility-airflow-scheduler-1"
+            },
+            "value": [
+              1798159442.187,
+              "421371904"
+            ]
+          },
+          {
+            "metric": {
+              "name": "agitated_gauss"
+            },
+            "value": [
+              1798159442.187,
+              "439533568"
+            ]
+          },
+          {
+            "metric": {
+              "name": "naughty_mccarthy"
+            },
+            "value": [
+              1798159442.187,
+              "75071488"
+            ]
+          },
+          {
+            "metric": {
+              "name": "hopeful_ride"
+            },
+            "value": [
+              1798159442.187,
+              "129257472"
+            ]
+          },
+          {
+            "metric": {
+              "name": "frosty_carson"
+            },
+            "value": [
+              1798159442.187,
+              "278089728"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: Disponibilité des collecteurs",
+      "expr": "up{job=~\"mobility-sql-exporter|airflow-sql-exporter|airflow-statsd-exporter|cadvisor\"}",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "airflow-sql-exporter:9399",
+              "job": "airflow-sql-exporter",
+              "target": "airflow_metadata"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "airflow-sql-exporter:9399",
+              "job": "airflow-sql-exporter"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "cadvisor:8080",
+              "job": "cadvisor"
+            },
+            "value": [
+              1798159444.253,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-infrastructure: Alertes techniques",
+      "expr": "ALERTS{alertname=\"CollectorUnavailable\"}",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility-quality: Lignes reçues",
+      "expr": "mobility_quality_rows_received and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_received",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159448.355,
+              "4145257"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Lignes acceptées",
+      "expr": "mobility_quality_rows_accepted and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_accepted",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159450.401,
+              "3912629"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Lignes rejetées",
+      "expr": "mobility_quality_rows_rejected and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_rejected",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159452.443,
+              "232628"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Taux de rejet",
+      "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159454.488,
+              "5.611907777973718"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Répartition acceptées / rejetées",
+      "expr": "{__name__=~\"mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_accepted",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159456.555,
+              "3912629"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_rejected",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159456.555,
+              "232628"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Dernier chargement réussi",
+      "expr": "(mobility_last_success_timestamp_seconds > 0) * 1000",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159458.615,
+              "1798159165122.793"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Âge des données",
+      "expr": "(time() - (mobility_last_success_timestamp_seconds > 0)) / 3600",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159460.654,
+              "0.08209200196795993"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Historique des volumes",
+      "expr": "{__name__=~\"mobility_quality_rows_received|mobility_quality_rows_accepted|mobility_quality_rows_rejected\"} and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_accepted",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159462.695,
+              "3912629"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_received",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159462.695,
+              "4145257"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "mobility_quality_rows_rejected",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159462.695,
+              "232628"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Historique du taux de rejet",
+      "expr": "(mobility_quality_rejection_ratio and on(job,instance,target) (mobility_last_success_timestamp_seconds > 0)) * 100",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159464.751,
+              "5.611907777973718"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility-quality: Alertes actives",
+      "expr": "ALERTS{alertstate=\"firing\",project=\"mobility\"}",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "(time() - mobility_last_success_timestamp_seconds > 26 * 3600) and (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "(mobility_quality_rejection_ratio > 0.05) and on(job, instance, target) (mobility_last_success_timestamp_seconds > 0)",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "mobility_quality_rejection_ratio",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159470.942,
+              "0.05611907777973718"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"failed\"} == 1",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "(up{job=~\"mobility-sql-exporter|airflow-sql-exporter|airflow-statsd-exporter|cadvisor\"} == 0) or absent(up{job=\"mobility-sql-exporter\"}) or absent(up{job=\"airflow-sql-exporter\"}) or absent(up{job=\"airflow-statsd-exporter\"}) or absent(up{job=\"cadvisor\"})",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "(mobility_last_success_timestamp_seconds <= 0) or absent(mobility_last_success_timestamp_seconds) or absent(mobility_quality_rejection_ratio)",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "mobility.yml",
+      "expr": "absent(airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\"}) or airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"none\"} == 1",
+      "result": {
+        "resultType": "vector",
+        "result": []
+      }
+    },
+    {
+      "source": "duration history 7d",
+      "expr": "max_over_time(airflow_task_duration_seconds_count[7d])",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159481.215,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159481.215,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159481.215,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "ingest"
+            },
+            "value": [
+              1798159481.215,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "train"
+            },
+            "value": [
+              1798159481.215,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "duration active",
+      "expr": "airflow_task_duration_seconds_count",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_count",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "clean"
+            },
+            "value": [
+              1798159483.265,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_count",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "aggregate_blue"
+            },
+            "value": [
+              1798159483.265,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_count",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "aggregate_green"
+            },
+            "value": [
+              1798159483.265,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "airflow_task_duration_seconds_count",
+              "dag_id": "mobility_q1_pipeline",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter",
+              "task_id": "train"
+            },
+            "value": [
+              1798159483.265,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "targets",
+      "expr": "up",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "localhost:9090",
+              "job": "prometheus"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter",
+              "target": "mobility_postgres"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "sql-exporter:9399",
+              "job": "mobility-sql-exporter"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "airflow-sql-exporter:9399",
+              "job": "airflow-sql-exporter",
+              "target": "airflow_metadata"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "airflow-sql-exporter:9399",
+              "job": "airflow-sql-exporter"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "statsd-exporter:9102",
+              "job": "airflow-statsd-exporter"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "cadvisor:8080",
+              "job": "cadvisor"
+            },
+            "value": [
+              1798159485.331,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "cadvisor project/service labels",
+      "expr": "count by(container_label_com_docker_compose_project,container_label_com_docker_compose_service) (container_memory_working_set_bytes{job=\"cadvisor\",image!=\"\"})",
+      "result": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "dashboard"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "sql-exporter"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "airflow-postgres"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "airflow-webserver"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "prometheus"
+            },
+            "value": [
+              1798159487.382,
+              "2"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "minio"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "statsd-exporter"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "postgres"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "cadvisor"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "jupyter"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "grafana"
+            },
+            "value": [
+              1798159487.382,
+              "10"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "airflow-sql-exporter"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {},
+            "value": [
+              1798159487.382,
+              "9"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "airflow-scheduler"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "clean"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "aggregate-green"
+            },
+            "value": [
+              1798159487.382,
+              "2"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "train"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "container_label_com_docker_compose_project": "mobility",
+              "container_label_com_docker_compose_service": "alertmanager"
+            },
+            "value": [
+              1798159487.382,
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "airflow_dag_runs_failed",
+    "airflow_dag_runs_successful",
+    "airflow_last_dag_run_state",
+    "airflow_last_dag_run_timestamp_seconds",
+    "airflow_task_duration_seconds_bucket",
+    "airflow_task_duration_seconds_count",
+    "airflow_task_duration_seconds_sum",
+    "cadvisor_version_info",
+    "container_cpu_cfs_burst_periods_total",
+    "container_cpu_cfs_burst_seconds_total",
+    "container_cpu_cfs_periods_total",
+    "container_cpu_cfs_throttled_periods_total",
+    "container_cpu_cfs_throttled_seconds_total",
+    "container_cpu_load_average_10s",
+    "container_cpu_load_d_average_10s",
+    "container_cpu_system_seconds_total",
+    "container_cpu_usage_seconds_total",
+    "container_cpu_user_seconds_total",
+    "container_creation_time_seconds",
+    "container_fs_inodes_free",
+    "container_fs_inodes_total",
+    "container_fs_io_current",
+    "container_fs_io_time_seconds_total",
+    "container_fs_io_time_weighted_seconds_total",
+    "container_fs_limit_bytes",
+    "container_fs_read_seconds_total",
+    "container_fs_reads_merged_total",
+    "container_fs_reads_total",
+    "container_fs_sector_reads_total",
+    "container_fs_sector_writes_total",
+    "container_fs_usage_bytes",
+    "container_fs_write_seconds_total",
+    "container_fs_writes_merged_total",
+    "container_fs_writes_total",
+    "container_health_state",
+    "container_last_seen",
+    "container_memory_cache",
+    "container_memory_events_high_total",
+    "container_memory_events_max_total",
+    "container_memory_failcnt",
+    "container_memory_failures_total",
+    "container_memory_file_dirty_bytes",
+    "container_memory_file_writeback_bytes",
+    "container_memory_kernel_usage",
+    "container_memory_mapped_file",
+    "container_memory_max_usage_bytes",
+    "container_memory_pgscan_total",
+    "container_memory_pgsteal_total",
+    "container_memory_rss",
+    "container_memory_swap",
+    "container_memory_total_active_file_bytes",
+    "container_memory_total_inactive_file_bytes",
+    "container_memory_usage_bytes",
+    "container_memory_working_set_bytes",
+    "container_memory_workingset_refault_anon_total",
+    "container_memory_workingset_refault_file_total",
+    "container_network_receive_bytes_total",
+    "container_network_receive_errors_total",
+    "container_network_receive_packets_dropped_total",
+    "container_network_receive_packets_total",
+    "container_network_transmit_bytes_total",
+    "container_network_transmit_errors_total",
+    "container_network_transmit_packets_dropped_total",
+    "container_network_transmit_packets_total",
+    "container_oom_events_total",
+    "container_pressure_cpu_stalled_seconds_total",
+    "container_pressure_cpu_waiting_seconds_total",
+    "container_pressure_io_stalled_seconds_total",
+    "container_pressure_io_waiting_seconds_total",
+    "container_pressure_memory_stalled_seconds_total",
+    "container_pressure_memory_waiting_seconds_total",
+    "container_scrape_error",
+    "container_spec_cpu_period",
+    "container_spec_cpu_quota",
+    "container_spec_cpu_shares",
+    "container_spec_memory_limit_bytes",
+    "container_spec_memory_reservation_limit_bytes",
+    "container_spec_memory_swap_limit_bytes",
+    "container_start_time_seconds",
+    "container_tasks_state",
+    "go_gc_cleanups_executed_cleanups_total",
+    "go_gc_cleanups_queued_cleanups_total",
+    "go_gc_cycles_automatic_gc_cycles_total",
+    "go_gc_cycles_forced_gc_cycles_total",
+    "go_gc_cycles_total_gc_cycles_total",
+    "go_gc_duration_seconds",
+    "go_gc_duration_seconds_count",
+    "go_gc_duration_seconds_sum",
+    "go_gc_finalizers_executed_finalizers_total",
+    "go_gc_finalizers_queued_finalizers_total",
+    "go_gc_gogc_percent",
+    "go_gc_gomemlimit_bytes",
+    "go_gc_heap_allocs_by_size_bytes_bucket",
+    "go_gc_heap_allocs_by_size_bytes_count",
+    "go_gc_heap_allocs_by_size_bytes_sum",
+    "go_gc_heap_allocs_bytes_total",
+    "go_gc_heap_allocs_objects_total",
+    "go_gc_heap_frees_by_size_bytes_bucket",
+    "go_gc_heap_frees_by_size_bytes_count",
+    "go_gc_heap_frees_by_size_bytes_sum",
+    "go_gc_heap_frees_bytes_total",
+    "go_gc_heap_frees_objects_total",
+    "go_gc_heap_goal_bytes",
+    "go_gc_heap_live_bytes",
+    "go_gc_heap_objects_objects",
+    "go_gc_heap_tiny_allocs_objects_total",
+    "go_gc_limiter_last_enabled_gc_cycle",
+    "go_gc_pauses_seconds_bucket",
+    "go_gc_pauses_seconds_count",
+    "go_gc_pauses_seconds_sum",
+    "go_gc_scan_globals_bytes",
+    "go_gc_scan_heap_bytes",
+    "go_gc_scan_stack_bytes",
+    "go_gc_scan_total_bytes",
+    "go_gc_stack_starting_size_bytes",
+    "go_goroutines",
+    "go_info",
+    "go_memstats_alloc_bytes",
+    "go_memstats_alloc_bytes_total",
+    "go_memstats_buck_hash_sys_bytes",
+    "go_memstats_frees_total",
+    "go_memstats_gc_sys_bytes",
+    "go_memstats_heap_alloc_bytes",
+    "go_memstats_heap_idle_bytes",
+    "go_memstats_heap_inuse_bytes",
+    "go_memstats_heap_objects",
+    "go_memstats_heap_released_bytes",
+    "go_memstats_heap_sys_bytes",
+    "go_memstats_last_gc_time_seconds",
+    "go_memstats_lookups_total",
+    "go_memstats_mallocs_total",
+    "go_memstats_mcache_inuse_bytes",
+    "go_memstats_mcache_sys_bytes",
+    "go_memstats_mspan_inuse_bytes",
+    "go_memstats_mspan_sys_bytes",
+    "go_memstats_next_gc_bytes",
+    "go_memstats_other_sys_bytes",
+    "go_memstats_stack_inuse_bytes",
+    "go_memstats_stack_sys_bytes",
+    "go_memstats_sys_bytes",
+    "go_sched_gomaxprocs_threads",
+    "go_sched_goroutines_created_goroutines_total",
+    "go_sched_goroutines_goroutines",
+    "go_sched_goroutines_not_in_go_goroutines",
+    "go_sched_goroutines_runnable_goroutines",
+    "go_sched_goroutines_running_goroutines",
+    "go_sched_goroutines_waiting_goroutines",
+    "go_sched_latencies_seconds_bucket",
+    "go_sched_latencies_seconds_count",
+    "go_sched_latencies_seconds_sum",
+    "go_sched_pauses_stopping_gc_seconds_bucket",
+    "go_sched_pauses_stopping_gc_seconds_count",
+    "go_sched_pauses_stopping_gc_seconds_sum",
+    "go_sched_pauses_stopping_other_seconds_bucket",
+    "go_sched_pauses_stopping_other_seconds_count",
+    "go_sched_pauses_stopping_other_seconds_sum",
+    "go_sched_pauses_total_gc_seconds_bucket",
+    "go_sched_pauses_total_gc_seconds_count",
+    "go_sched_pauses_total_gc_seconds_sum",
+    "go_sched_pauses_total_other_seconds_bucket",
+    "go_sched_pauses_total_other_seconds_count",
+    "go_sched_pauses_total_other_seconds_sum",
+    "go_sched_threads_total_threads",
+    "go_sync_mutex_wait_total_seconds_total",
+    "go_threads",
+    "machine_cpu_books",
+    "machine_cpu_cores",
+    "machine_cpu_drawers",
+    "machine_cpu_physical_cores",
+    "machine_cpu_sockets",
+    "machine_memory_bytes",
+    "machine_nvm_avg_power_budget_watts",
+    "machine_nvm_capacity",
+    "machine_scrape_error",
+    "machine_swap_bytes",
+    "mobility_last_success_timestamp_seconds",
+    "mobility_quality_rejection_ratio",
+    "mobility_quality_rows_accepted",
+    "mobility_quality_rows_received",
+    "mobility_quality_rows_rejected",
+    "net_conntrack_dialer_conn_attempted_total",
+    "net_conntrack_dialer_conn_closed_total",
+    "net_conntrack_dialer_conn_established_total",
+    "net_conntrack_dialer_conn_failed_total",
+    "net_conntrack_listener_conn_accepted_total",
+    "net_conntrack_listener_conn_closed_total",
+    "process_cpu_seconds_total",
+    "process_max_fds",
+    "process_network_receive_bytes_total",
+    "process_network_transmit_bytes_total",
+    "process_open_fds",
+    "process_resident_memory_bytes",
+    "process_start_time_seconds",
+    "process_virtual_memory_bytes",
+    "process_virtual_memory_max_bytes",
+    "prometheus_api_notification_active_subscribers",
+    "prometheus_api_notification_updates_dropped_total",
+    "prometheus_api_notification_updates_sent_total",
+    "prometheus_build_info",
+    "prometheus_config_last_reload_success_timestamp_seconds",
+    "prometheus_config_last_reload_successful",
+    "prometheus_engine_queries",
+    "prometheus_engine_queries_concurrent_max",
+    "prometheus_engine_query_duration_histogram_seconds_bucket",
+    "prometheus_engine_query_duration_histogram_seconds_count",
+    "prometheus_engine_query_duration_histogram_seconds_sum",
+    "prometheus_engine_query_duration_seconds",
+    "prometheus_engine_query_duration_seconds_count",
+    "prometheus_engine_query_duration_seconds_sum",
+    "prometheus_engine_query_log_enabled",
+    "prometheus_engine_query_log_failures_total",
+    "prometheus_engine_query_samples_read_total",
+    "prometheus_engine_query_samples_total",
+    "prometheus_http_request_duration_seconds_bucket",
+    "prometheus_http_request_duration_seconds_count",
+    "prometheus_http_request_duration_seconds_sum",
+    "prometheus_http_requests_total",
+    "prometheus_http_response_size_bytes_bucket",
+    "prometheus_http_response_size_bytes_count",
+    "prometheus_http_response_size_bytes_sum",
+    "prometheus_notifications_alertmanagers_discovered",
+    "prometheus_notifications_dropped_total",
+    "prometheus_notifications_errors_total",
+    "prometheus_notifications_queue_capacity",
+    "prometheus_notifications_queue_length",
+    "prometheus_notifications_sent_total",
+    "prometheus_ready",
+    "prometheus_remote_read_handler_queries",
+    "prometheus_remote_storage_exemplars_in_total",
+    "prometheus_remote_storage_highest_timestamp_in_seconds",
+    "prometheus_remote_storage_histograms_in_total",
+    "prometheus_remote_storage_samples_in_total",
+    "prometheus_remote_storage_string_interner_zero_reference_releases_total",
+    "prometheus_rule_evaluation_duration_histogram_seconds_bucket",
+    "prometheus_rule_evaluation_duration_histogram_seconds_count",
+    "prometheus_rule_evaluation_duration_histogram_seconds_sum",
+    "prometheus_rule_evaluation_duration_seconds",
+    "prometheus_rule_evaluation_duration_seconds_count",
+    "prometheus_rule_evaluation_duration_seconds_sum",
+    "prometheus_rule_evaluation_failures_total",
+    "prometheus_rule_evaluations_total",
+    "prometheus_rule_group_duration_histogram_seconds_bucket",
+    "prometheus_rule_group_duration_histogram_seconds_count",
+    "prometheus_rule_group_duration_histogram_seconds_sum",
+    "prometheus_rule_group_duration_seconds",
+    "prometheus_rule_group_duration_seconds_count",
+    "prometheus_rule_group_duration_seconds_sum",
+    "prometheus_rule_group_interval_seconds",
+    "prometheus_rule_group_iterations_missed_total",
+    "prometheus_rule_group_iterations_total",
+    "prometheus_rule_group_last_duration_seconds",
+    "prometheus_rule_group_last_evaluation_samples",
+    "prometheus_rule_group_last_evaluation_timestamp_seconds",
+    "prometheus_rule_group_last_rule_duration_sum_seconds",
+    "prometheus_rule_group_rules",
+    "prometheus_sd_azure_cache_hit_total",
+    "prometheus_sd_azure_failures_total",
+    "prometheus_sd_consul_rpc_duration_seconds",
+    "prometheus_sd_consul_rpc_duration_seconds_count",
+    "prometheus_sd_consul_rpc_duration_seconds_sum",
+    "prometheus_sd_consul_rpc_failures_total",
+    "prometheus_sd_discovered_targets",
+    "prometheus_sd_dns_lookup_failures_total",
+    "prometheus_sd_dns_lookups_total",
+    "prometheus_sd_failed_configs",
+    "prometheus_sd_file_read_errors_total",
+    "prometheus_sd_file_scan_duration_seconds",
+    "prometheus_sd_file_scan_duration_seconds_count",
+    "prometheus_sd_file_scan_duration_seconds_sum",
+    "prometheus_sd_file_watcher_errors_total",
+    "prometheus_sd_http_failures_total",
+    "prometheus_sd_kubernetes_events_total",
+    "prometheus_sd_kubernetes_failures_total",
+    "prometheus_sd_kuma_fetch_duration_seconds",
+    "prometheus_sd_kuma_fetch_duration_seconds_count",
+    "prometheus_sd_kuma_fetch_duration_seconds_sum",
+    "prometheus_sd_kuma_fetch_failures_total",
+    "prometheus_sd_kuma_fetch_skipped_updates_total",
+    "prometheus_sd_last_update_timestamp_seconds",
+    "prometheus_sd_linode_failures_total",
+    "prometheus_sd_nomad_failures_total",
+    "prometheus_sd_received_updates_total",
+    "prometheus_sd_updates_delayed_total",
+    "prometheus_sd_updates_total",
+    "prometheus_target_interval_length_histogram_seconds_bucket",
+    "prometheus_target_interval_length_histogram_seconds_count",
+    "prometheus_target_interval_length_histogram_seconds_sum",
+    "prometheus_target_interval_length_seconds",
+    "prometheus_target_interval_length_seconds_count",
+    "prometheus_target_interval_length_seconds_sum",
+    "prometheus_target_metadata_cache_bytes",
+    "prometheus_target_metadata_cache_entries",
+    "prometheus_target_scrape_duration_seconds_bucket",
+    "prometheus_target_scrape_duration_seconds_count",
+    "prometheus_target_scrape_duration_seconds_sum",
+    "prometheus_target_scrape_pool_exceeded_label_limits_total",
+    "prometheus_target_scrape_pool_exceeded_target_limit_total",
+    "prometheus_target_scrape_pool_reloads_failed_total",
+    "prometheus_target_scrape_pool_reloads_total",
+    "prometheus_target_scrape_pool_symboltable_items",
+    "prometheus_target_scrape_pool_sync_total",
+    "prometheus_target_scrape_pool_target_limit",
+    "prometheus_target_scrape_pool_targets",
+    "prometheus_target_scrape_pools_failed_total",
+    "prometheus_target_scrape_pools_total",
+    "prometheus_target_scrapes_cache_flush_forced_total",
+    "prometheus_target_scrapes_exceeded_body_size_limit_total",
+    "prometheus_target_scrapes_exceeded_native_histogram_bucket_limit_total",
+    "prometheus_target_scrapes_exceeded_sample_limit_total",
+    "prometheus_target_scrapes_exemplar_out_of_order_total",
+    "prometheus_target_scrapes_sample_duplicate_timestamp_total",
+    "prometheus_target_scrapes_sample_out_of_bounds_total",
+    "prometheus_target_scrapes_sample_out_of_order_total",
+    "prometheus_target_sync_failed_total",
+    "prometheus_target_sync_length_histogram_seconds_bucket",
+    "prometheus_target_sync_length_histogram_seconds_count",
+    "prometheus_target_sync_length_histogram_seconds_sum",
+    "prometheus_target_sync_length_seconds",
+    "prometheus_target_sync_length_seconds_count",
+    "prometheus_target_sync_length_seconds_sum",
+    "prometheus_template_text_expansion_failures_total",
+    "prometheus_template_text_expansions_total",
+    "prometheus_treecache_watcher_goroutines",
+    "prometheus_treecache_zookeeper_failures_total",
+    "prometheus_tsdb_blocks_loaded",
+    "prometheus_tsdb_checkpoint_creations_failed_total",
+    "prometheus_tsdb_checkpoint_creations_total",
+    "prometheus_tsdb_checkpoint_deletions_failed_total",
+    "prometheus_tsdb_checkpoint_deletions_total",
+    "prometheus_tsdb_clean_start",
+    "prometheus_tsdb_compaction_chunk_range_seconds_bucket",
+    "prometheus_tsdb_compaction_chunk_range_seconds_count",
+    "prometheus_tsdb_compaction_chunk_range_seconds_sum",
+    "prometheus_tsdb_compaction_chunk_samples_bucket",
+    "prometheus_tsdb_compaction_chunk_samples_count",
+    "prometheus_tsdb_compaction_chunk_samples_sum",
+    "prometheus_tsdb_compaction_chunk_size_bytes_bucket",
+    "prometheus_tsdb_compaction_chunk_size_bytes_count",
+    "prometheus_tsdb_compaction_chunk_size_bytes_sum",
+    "prometheus_tsdb_compaction_duration_seconds_bucket",
+    "prometheus_tsdb_compaction_duration_seconds_count",
+    "prometheus_tsdb_compaction_duration_seconds_sum",
+    "prometheus_tsdb_compaction_populating_block",
+    "prometheus_tsdb_compactions_failed_total",
+    "prometheus_tsdb_compactions_skipped_total",
+    "prometheus_tsdb_compactions_total",
+    "prometheus_tsdb_compactions_triggered_total",
+    "prometheus_tsdb_data_replay_duration_seconds",
+    "prometheus_tsdb_exemplar_exemplars_appended_total",
+    "prometheus_tsdb_exemplar_exemplars_in_storage",
+    "prometheus_tsdb_exemplar_last_exemplars_timestamp_seconds",
+    "prometheus_tsdb_exemplar_max_exemplars",
+    "prometheus_tsdb_exemplar_out_of_order_exemplars_total",
+    "prometheus_tsdb_exemplar_series_with_exemplars_in_storage",
+    "prometheus_tsdb_head_active_appenders",
+    "prometheus_tsdb_head_chunks",
+    "prometheus_tsdb_head_chunks_created_total",
+    "prometheus_tsdb_head_chunks_removed_total",
+    "prometheus_tsdb_head_chunks_storage_size_bytes",
+    "prometheus_tsdb_head_gc_duration_seconds_count",
+    "prometheus_tsdb_head_gc_duration_seconds_sum",
+    "prometheus_tsdb_head_max_time",
+    "prometheus_tsdb_head_max_time_seconds",
+    "prometheus_tsdb_head_min_time",
+    "prometheus_tsdb_head_min_time_seconds",
+    "prometheus_tsdb_head_out_of_order_samples_appended_total",
+    "prometheus_tsdb_head_samples_appended_total",
+    "prometheus_tsdb_head_series",
+    "prometheus_tsdb_head_series_created_total",
+    "prometheus_tsdb_head_series_not_found_total",
+    "prometheus_tsdb_head_series_removed_total",
+    "prometheus_tsdb_head_stale_series",
+    "prometheus_tsdb_head_truncations_failed_total",
+    "prometheus_tsdb_head_truncations_total",
+    "prometheus_tsdb_isolation_high_watermark",
+    "prometheus_tsdb_isolation_low_watermark",
+    "prometheus_tsdb_lowest_timestamp",
+    "prometheus_tsdb_lowest_timestamp_seconds",
+    "prometheus_tsdb_mmap_chunk_corruptions_total",
+    "prometheus_tsdb_mmap_chunks_total",
+    "prometheus_tsdb_out_of_bound_samples_total",
+    "prometheus_tsdb_out_of_order_samples_total",
+    "prometheus_tsdb_reloads_failures_total",
+    "prometheus_tsdb_reloads_total",
+    "prometheus_tsdb_retention_limit_bytes",
+    "prometheus_tsdb_retention_limit_percentage",
+    "prometheus_tsdb_retention_limit_seconds",
+    "prometheus_tsdb_sample_ooo_delta_bucket",
+    "prometheus_tsdb_sample_ooo_delta_count",
+    "prometheus_tsdb_sample_ooo_delta_sum",
+    "prometheus_tsdb_size_retentions_total",
+    "prometheus_tsdb_snapshot_replay_error_total",
+    "prometheus_tsdb_stale_series_compaction_duration_seconds_bucket",
+    "prometheus_tsdb_stale_series_compaction_duration_seconds_count",
+    "prometheus_tsdb_stale_series_compaction_duration_seconds_sum",
+    "prometheus_tsdb_stale_series_compactions_failed_total",
+    "prometheus_tsdb_stale_series_compactions_triggered_total",
+    "prometheus_tsdb_storage_blocks_bytes",
+    "prometheus_tsdb_symbol_table_size_bytes",
+    "prometheus_tsdb_time_retentions_total",
+    "prometheus_tsdb_tombstone_cleanup_seconds_bucket",
+    "prometheus_tsdb_tombstone_cleanup_seconds_count",
+    "prometheus_tsdb_tombstone_cleanup_seconds_sum",
+    "prometheus_tsdb_too_old_samples_total",
+    "prometheus_tsdb_vertical_compactions_total",
+    "prometheus_tsdb_wal_completed_pages_total",
+    "prometheus_tsdb_wal_corruptions_total",
+    "prometheus_tsdb_wal_fsync_duration_seconds",
+    "prometheus_tsdb_wal_fsync_duration_seconds_count",
+    "prometheus_tsdb_wal_fsync_duration_seconds_sum",
+    "prometheus_tsdb_wal_page_flushes_total",
+    "prometheus_tsdb_wal_record_bytes_saved_total",
+    "prometheus_tsdb_wal_record_part_writes_total",
+    "prometheus_tsdb_wal_record_parts_bytes_written_total",
+    "prometheus_tsdb_wal_segment_current",
+    "prometheus_tsdb_wal_storage_size_bytes",
+    "prometheus_tsdb_wal_truncate_duration_seconds_count",
+    "prometheus_tsdb_wal_truncate_duration_seconds_sum",
+    "prometheus_tsdb_wal_truncations_failed_total",
+    "prometheus_tsdb_wal_truncations_total",
+    "prometheus_tsdb_wal_writes_failed_total",
+    "prometheus_web_federation_errors_total",
+    "prometheus_web_federation_warnings_total",
+    "promhttp_metric_handler_requests_in_flight",
+    "promhttp_metric_handler_requests_total",
+    "scrape_duration_seconds",
+    "scrape_errors_total",
+    "scrape_samples_post_metric_relabeling",
+    "scrape_samples_scraped",
+    "scrape_series_added",
+    "statsd_exporter_build_info",
+    "statsd_exporter_event_queue_flushed_total",
+    "statsd_exporter_events_actions_total",
+    "statsd_exporter_events_total",
+    "statsd_exporter_events_unmapped_total",
+    "statsd_exporter_lines_total",
+    "statsd_exporter_loaded_mappings",
+    "statsd_exporter_metrics_total",
+    "statsd_exporter_samples_total",
+    "statsd_exporter_tag_errors_total",
+    "statsd_exporter_tags_total",
+    "statsd_exporter_tcp_connection_errors_total",
+    "statsd_exporter_tcp_connections_total",
+    "statsd_exporter_tcp_too_long_lines_total",
+    "statsd_exporter_udp_packet_drops_total",
+    "statsd_exporter_udp_packets_total",
+    "statsd_exporter_unixgram_packets_total",
+    "statsd_metric_mapper_cache_gets_total",
+    "statsd_metric_mapper_cache_hits_total",
+    "statsd_metric_mapper_cache_length",
+    "up"
+  ]
+}

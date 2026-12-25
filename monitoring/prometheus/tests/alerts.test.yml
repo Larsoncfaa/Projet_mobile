@@ -1,0 +1,468 @@
+{
+  "rule_files": [
+    "../rules/mobility.yml"
+  ],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "name": "26 heures puis délai de 5 minutes",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "1+0x1570"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "26h",
+          "alertname": "DataStale",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "26h6m",
+          "alertname": "DataStale",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "warning",
+                "job": "mobility-sql-exporter",
+                "instance": "sql:9399",
+                "target": "mobility_postgres"
+              },
+              "exp_annotations": {
+                "summary": "Dernier chargement réussi datant de plus de 26 heures."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timestamp zéro ou futur 0",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "DataStale",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "timestamp zéro ou futur 1000000",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "1000000+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "DataStale",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "absence ne signifie pas stale",
+      "interval": "1m",
+      "input_series": [],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "DataStale",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "seuil rejet 0.05",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "mobility_quality_rejection_ratio{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0.05+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "seuil rejet 0.051",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "mobility_quality_rejection_ratio{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0.051+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "warning",
+                "job": "mobility-sql-exporter",
+                "instance": "sql:9399",
+                "target": "mobility_postgres"
+              },
+              "exp_annotations": {
+                "summary": "Taux de rejet supérieur à 5 %."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rejet sans chargement valide",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0+0x10"
+        },
+        {
+          "series": "mobility_quality_rejection_ratio{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0.9+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "rejet absent",
+      "interval": "1m",
+      "input_series": [],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "HighRejectionRate",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "état DAG failed",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"failed\",job=\"airflow-sql-exporter\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "DAGFailure",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "critical",
+                "dag_id": "mobility_q1_pipeline",
+                "state": "failed",
+                "job": "airflow-sql-exporter"
+              },
+              "exp_annotations": {
+                "summary": "La dernière exécution du DAG a échoué."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "état DAG success",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"success\",job=\"airflow-sql-exporter\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "état DAG running",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"running\",job=\"airflow-sql-exporter\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "état DAG none",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "airflow_last_dag_run_state{dag_id=\"mobility_q1_pipeline\",state=\"none\",job=\"airflow-sql-exporter\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "4m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "6m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "autre DAG exclu",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "airflow_last_dag_run_state{dag_id=\"other\",state=\"failed\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "10m",
+          "alertname": "DAGFailure",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "collecteurs healthy",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"mobility-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-statsd-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"cadvisor\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "6m",
+          "alertname": "CollectorUnavailable",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "collecteurs down",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"mobility-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-statsd-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"cadvisor\",instance=\"collector:1\"}",
+          "values": "0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "6m",
+          "alertname": "CollectorUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "critical",
+                "job": "cadvisor",
+                "instance": "collector:1"
+              },
+              "exp_annotations": {
+                "summary": "Un collecteur est indisponible ou absent."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "collecteurs absent",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"mobility-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-sql-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "up{job=\"airflow-statsd-exporter\",instance=\"collector:1\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "6m",
+          "alertname": "CollectorUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "critical",
+                "job": "cadvisor"
+              },
+              "exp_annotations": {
+                "summary": "Un collecteur est indisponible ou absent."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chargement nul explicite",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "mobility_last_success_timestamp_seconds{job=\"mobility-sql-exporter\",instance=\"sql:9399\",target=\"mobility_postgres\"}",
+          "values": "0+0x10"
+        },
+        {
+          "series": "mobility_quality_rejection_ratio",
+          "values": "0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "6m",
+          "alertname": "QualityDataUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "warning",
+                "job": "mobility-sql-exporter",
+                "instance": "sql:9399",
+                "target": "mobility_postgres"
+              },
+              "exp_annotations": {
+                "summary": "Aucun chargement connu ou métriques qualité absentes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "état DAG absent",
+      "interval": "1m",
+      "input_series": [],
+      "alert_rule_test": [
+        {
+          "eval_time": "6m",
+          "alertname": "DAGDataUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "project": "mobility",
+                "severity": "warning",
+                "dag_id": "mobility_q1_pipeline"
+              },
+              "exp_annotations": {
+                "summary": "Aucune exécution connue ou métrique DAG absente."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

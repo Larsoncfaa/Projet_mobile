@@ -1,0 +1,1073 @@
+{
+  "timestamp_utc": "2026-12-25T10:54:56.585359+00:00",
+  "cluster": "mobility-lab",
+  "business_workloads_started": false,
+  "checks": [
+    {
+      "test": "JSON manifests and dashboard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Full overlay server dry-run",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Alloy native validate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Prometheus config and rules",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "promtool alerts.test.yml",
+      "passed": true,
+      "detail": "SUCCESS"
+    },
+    {
+      "test": "promtool kubernetes.test.yml",
+      "passed": true,
+      "detail": "SUCCESS"
+    },
+    {
+      "test": "docker compose config -q",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "git diff --check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Member 4 and SQL sources unchanged",
+      "passed": true,
+      "detail": {
+        "k8s\\00-namespace.yaml": true,
+        "k8s\\01-config.yaml": true,
+        "k8s\\02-postgres.yaml": true,
+        "k8s\\03-minio.yaml": true,
+        "k8s\\04-pipeline.yaml": true,
+        "k8s\\05-dashboard.yaml": true,
+        "role1-mobilite\\sql\\init.sql": true
+      }
+    },
+    {
+      "test": "Existing Compose containers preserved",
+      "passed": true,
+      "detail": [
+        {
+          "name": "mobility-grafana-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-alloy-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-docker-log-proxy-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-loki-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-prometheus-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-alertmanager-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-airflow-scheduler-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-cadvisor-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-statsd-exporter-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-airflow-sql-exporter-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-airflow-webserver-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-airflow-postgres-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-sql-exporter-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-postgres-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-minio-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-dashboard-1",
+          "same_container_and_started_at": true,
+          "running": true
+        },
+        {
+          "name": "mobility-jupyter-1",
+          "same_container_and_started_at": true,
+          "running": true
+        }
+      ]
+    },
+    {
+      "test": "DNS pipeline",
+      "passed": true,
+      "detail": {
+        "dns": true
+      }
+    },
+    {
+      "test": "DNS dashboard",
+      "passed": true,
+      "detail": {
+        "dns": true
+      }
+    },
+    {
+      "test": "DNS jupyter",
+      "passed": true,
+      "detail": {
+        "dns": true
+      }
+    },
+    {
+      "test": "DNS untrusted",
+      "passed": true,
+      "detail": {
+        "dns": true
+      }
+    },
+    {
+      "test": "PostgreSQL pipeline SELECT",
+      "passed": true,
+      "detail": {
+        "select": true
+      }
+    },
+    {
+      "test": "PostgreSQL dashboard SELECT",
+      "passed": true,
+      "detail": {
+        "select": true
+      }
+    },
+    {
+      "test": "PostgreSQL pipeline WRITE",
+      "passed": true,
+      "detail": {
+        "write": true
+      }
+    },
+    {
+      "test": "PostgreSQL dashboard WRITE denied",
+      "passed": true,
+      "detail": {
+        "denied": true,
+        "sqlstate": "25006"
+      }
+    },
+    {
+      "test": "Existing schema compatibility pipeline",
+      "passed": false,
+      "detail": {
+        "schema_initialization": false,
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "test": "Existing schema compatibility train",
+      "passed": false,
+      "detail": {
+        "schema_initialization": false,
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "test": "PostgreSQL jupyter network denied",
+      "passed": true,
+      "detail": {
+        "blocked": true,
+        "reason": "network timeout"
+      }
+    },
+    {
+      "test": "PostgreSQL untrusted network denied",
+      "passed": true,
+      "detail": {
+        "blocked": true,
+        "reason": "network timeout"
+      }
+    },
+    {
+      "test": "MinIO pipeline PUT GET",
+      "passed": true,
+      "detail": {
+        "write": true,
+        "read": true
+      }
+    },
+    {
+      "test": "MinIO Jupyter GET",
+      "passed": true,
+      "detail": {
+        "read": true
+      }
+    },
+    {
+      "test": "MinIO Jupyter PUT denied",
+      "passed": true,
+      "detail": {
+        "denied": true,
+        "code": "AccessDenied"
+      }
+    },
+    {
+      "test": "MinIO pipeline DELETE denied",
+      "passed": true,
+      "detail": {
+        "denied": true,
+        "code": "AccessDenied"
+      }
+    },
+    {
+      "test": "Pipeline TLC allowlisted HTTPS HEAD",
+      "passed": true,
+      "detail": {
+        "allowed": true,
+        "status": 200
+      }
+    },
+    {
+      "test": "Pipeline other HTTPS domain denied",
+      "passed": true,
+      "detail": {
+        "denied": true
+      }
+    },
+    {
+      "test": "Pipeline direct public HTTPS denied",
+      "passed": true,
+      "detail": {
+        "blocked": true
+      }
+    },
+    {
+      "test": "Monitoring internal NetworkPolicy",
+      "passed": true,
+      "detail": {
+        "state": 200,
+        "cadvisor": 200,
+        "resource": 200,
+        "alloy": 200
+      }
+    },
+    {
+      "test": "RBAC pipeline get secrets",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC pipeline create pods",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC dashboard get pods",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC jupyter get secrets",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC alloy-k8s get pods/log",
+      "passed": true,
+      "detail": {
+        "answer": true,
+        "expected": true
+      }
+    },
+    {
+      "test": "RBAC alloy-k8s get secrets",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC kube-state-metrics list jobs.batch",
+      "passed": true,
+      "detail": {
+        "answer": true,
+        "expected": true
+      }
+    },
+    {
+      "test": "RBAC kubelet-metrics get nodes/proxy",
+      "passed": true,
+      "detail": {
+        "answer": false,
+        "expected": false
+      }
+    },
+    {
+      "test": "RBAC scoped node metrics",
+      "passed": true,
+      "detail": {
+        "answer": "yes"
+      }
+    },
+    {
+      "test": "Job CPU collected",
+      "passed": true,
+      "detail": [
+        {
+          "metric": {
+            "namespace": "mobility",
+            "owner_name": "phase-f-cpu-1798195270"
+          },
+          "value": [
+            1798195291.975,
+            "0.038591151464998155"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Job RAM collected",
+      "passed": true,
+      "detail": [
+        {
+          "metric": {
+            "namespace": "mobility",
+            "owner_name": "phase-f-cpu-1798195270"
+          },
+          "value": [
+            1798195291.979,
+            "21221376"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Collector targets UP",
+      "passed": true,
+      "detail": [
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-state"
+          },
+          "value": [
+            1798195292.012,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-cadvisor"
+          },
+          "value": [
+            1798195292.012,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-resource"
+          },
+          "value": [
+            1798195292.012,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-alloy"
+          },
+          "value": [
+            1798195292.012,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Synthetic failure alert firing",
+      "passed": true,
+      "detail": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "KubernetesJobFailed",
+            "alertstate": "firing",
+            "cluster": "mobility-lab",
+            "condition": "true",
+            "environment": "lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-state",
+            "job_name": "phase-f-fail-1798195270",
+            "namespace": "mobility",
+            "project": "mobility",
+            "severity": "warning"
+          },
+          "value": [
+            1798195332.038,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Kubernetes logs in existing Loki",
+      "passed": true,
+      "detail": {
+        "streams": 2,
+        "lines": 2,
+        "labels": [
+          {
+            "container": "proof",
+            "environment": "lab",
+            "level": "error",
+            "namespace": "mobility",
+            "project": "mobility-k8s",
+            "service": "phase-f-proof",
+            "service_name": "phase-f-proof"
+          },
+          {
+            "container": "proof",
+            "environment": "lab",
+            "level": "info",
+            "namespace": "mobility",
+            "project": "mobility-k8s",
+            "service": "phase-f-proof",
+            "service_name": "phase-f-proof"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Credential-key log dropped",
+      "passed": true,
+      "detail": {
+        "matching_streams": 0
+      }
+    },
+    {
+      "test": "Synthetic CPU Job completed",
+      "passed": true,
+      "detail": {
+        "job": "phase-f-cpu-1798195270"
+      }
+    },
+    {
+      "test": "Completed Job duration measured",
+      "passed": true,
+      "detail": [
+        {
+          "metric": {
+            "cluster": "mobility-lab",
+            "instance": "host.docker.internal:19341",
+            "job": "kubernetes-state",
+            "job_name": "phase-f-cpu-1798195270",
+            "namespace": "mobility"
+          },
+          "value": [
+            1798195485.098,
+            "205"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Alertmanager received synthetic failure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Grafana fresh and copied DB repeated startups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "All dashboard queries executed",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "evidence": {
+    "access-results": [
+      {
+        "test": "DNS pipeline",
+        "passed": true,
+        "detail": {
+          "dns": true
+        }
+      },
+      {
+        "test": "DNS dashboard",
+        "passed": true,
+        "detail": {
+          "dns": true
+        }
+      },
+      {
+        "test": "DNS jupyter",
+        "passed": true,
+        "detail": {
+          "dns": true
+        }
+      },
+      {
+        "test": "DNS untrusted",
+        "passed": true,
+        "detail": {
+          "dns": true
+        }
+      },
+      {
+        "test": "PostgreSQL pipeline SELECT",
+        "passed": true,
+        "detail": {
+          "select": true
+        }
+      },
+      {
+        "test": "PostgreSQL dashboard SELECT",
+        "passed": true,
+        "detail": {
+          "select": true
+        }
+      },
+      {
+        "test": "PostgreSQL pipeline WRITE",
+        "passed": true,
+        "detail": {
+          "write": true
+        }
+      },
+      {
+        "test": "PostgreSQL dashboard WRITE denied",
+        "passed": true,
+        "detail": {
+          "denied": true,
+          "sqlstate": "25006"
+        }
+      },
+      {
+        "test": "Existing schema compatibility pipeline",
+        "passed": false,
+        "detail": {
+          "schema_initialization": false,
+          "sqlstate": "42501"
+        }
+      },
+      {
+        "test": "Existing schema compatibility train",
+        "passed": false,
+        "detail": {
+          "schema_initialization": false,
+          "sqlstate": "42501"
+        }
+      },
+      {
+        "test": "PostgreSQL jupyter network denied",
+        "passed": true,
+        "detail": {
+          "blocked": true,
+          "reason": "network timeout"
+        }
+      },
+      {
+        "test": "PostgreSQL untrusted network denied",
+        "passed": true,
+        "detail": {
+          "blocked": true,
+          "reason": "network timeout"
+        }
+      },
+      {
+        "test": "MinIO pipeline PUT GET",
+        "passed": true,
+        "detail": {
+          "write": true,
+          "read": true
+        }
+      },
+      {
+        "test": "MinIO Jupyter GET",
+        "passed": true,
+        "detail": {
+          "read": true
+        }
+      },
+      {
+        "test": "MinIO Jupyter PUT denied",
+        "passed": true,
+        "detail": {
+          "denied": true,
+          "code": "AccessDenied"
+        }
+      },
+      {
+        "test": "MinIO pipeline DELETE denied",
+        "passed": true,
+        "detail": {
+          "denied": true,
+          "code": "AccessDenied"
+        }
+      },
+      {
+        "test": "Pipeline TLC allowlisted HTTPS HEAD",
+        "passed": true,
+        "detail": {
+          "allowed": true,
+          "status": 200
+        }
+      },
+      {
+        "test": "Pipeline other HTTPS domain denied",
+        "passed": true,
+        "detail": {
+          "denied": true
+        }
+      },
+      {
+        "test": "Pipeline direct public HTTPS denied",
+        "passed": true,
+        "detail": {
+          "blocked": true
+        }
+      },
+      {
+        "test": "Monitoring internal NetworkPolicy",
+        "passed": true,
+        "detail": {
+          "state": 200,
+          "cadvisor": 200,
+          "resource": 200,
+          "alloy": 200
+        }
+      },
+      {
+        "test": "RBAC pipeline get secrets",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC pipeline create pods",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC dashboard get pods",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC jupyter get secrets",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC alloy-k8s get pods/log",
+        "passed": true,
+        "detail": {
+          "answer": true,
+          "expected": true
+        }
+      },
+      {
+        "test": "RBAC alloy-k8s get secrets",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC kube-state-metrics list jobs.batch",
+        "passed": true,
+        "detail": {
+          "answer": true,
+          "expected": true
+        }
+      },
+      {
+        "test": "RBAC kubelet-metrics get nodes/proxy",
+        "passed": true,
+        "detail": {
+          "answer": false,
+          "expected": false
+        }
+      },
+      {
+        "test": "RBAC scoped node metrics",
+        "passed": true,
+        "detail": {
+          "answer": "yes"
+        }
+      }
+    ],
+    "observability-results": {
+      "executed_at": "2026-12-25T10:41:10.650557+00:00",
+      "tests": [
+        {
+          "test": "Job CPU collected",
+          "passed": true,
+          "detail": [
+            {
+              "metric": {
+                "namespace": "mobility",
+                "owner_name": "phase-f-cpu-1798195270"
+              },
+              "value": [
+                1798195291.975,
+                "0.038591151464998155"
+              ]
+            }
+          ]
+        },
+        {
+          "test": "Job RAM collected",
+          "passed": true,
+          "detail": [
+            {
+              "metric": {
+                "namespace": "mobility",
+                "owner_name": "phase-f-cpu-1798195270"
+              },
+              "value": [
+                1798195291.979,
+                "21221376"
+              ]
+            }
+          ]
+        },
+        {
+          "test": "Collector targets UP",
+          "passed": true,
+          "detail": [
+            {
+              "metric": {
+                "__name__": "up",
+                "cluster": "mobility-lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-state"
+              },
+              "value": [
+                1798195292.012,
+                "1"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "up",
+                "cluster": "mobility-lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-cadvisor"
+              },
+              "value": [
+                1798195292.012,
+                "1"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "up",
+                "cluster": "mobility-lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-resource"
+              },
+              "value": [
+                1798195292.012,
+                "1"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "up",
+                "cluster": "mobility-lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-alloy"
+              },
+              "value": [
+                1798195292.012,
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "test": "Synthetic failure alert firing",
+          "passed": true,
+          "detail": [
+            {
+              "metric": {
+                "__name__": "ALERTS",
+                "alertname": "KubernetesJobFailed",
+                "alertstate": "firing",
+                "cluster": "mobility-lab",
+                "condition": "true",
+                "environment": "lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-state",
+                "job_name": "phase-f-fail-1798195270",
+                "namespace": "mobility",
+                "project": "mobility",
+                "severity": "warning"
+              },
+              "value": [
+                1798195332.038,
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "test": "Kubernetes logs in existing Loki",
+          "passed": true,
+          "detail": {
+            "streams": 2,
+            "lines": 2,
+            "labels": [
+              {
+                "container": "proof",
+                "environment": "lab",
+                "level": "error",
+                "namespace": "mobility",
+                "project": "mobility-k8s",
+                "service": "phase-f-proof",
+                "service_name": "phase-f-proof"
+              },
+              {
+                "container": "proof",
+                "environment": "lab",
+                "level": "info",
+                "namespace": "mobility",
+                "project": "mobility-k8s",
+                "service": "phase-f-proof",
+                "service_name": "phase-f-proof"
+              }
+            ]
+          }
+        },
+        {
+          "test": "Credential-key log dropped",
+          "passed": true,
+          "detail": {
+            "matching_streams": 0
+          }
+        },
+        {
+          "test": "Synthetic CPU Job completed",
+          "passed": true,
+          "detail": {
+            "job": "phase-f-cpu-1798195270"
+          }
+        },
+        {
+          "test": "Completed Job duration measured",
+          "passed": true,
+          "detail": [
+            {
+              "metric": {
+                "cluster": "mobility-lab",
+                "instance": "host.docker.internal:19341",
+                "job": "kubernetes-state",
+                "job_name": "phase-f-cpu-1798195270",
+                "namespace": "mobility"
+              },
+              "value": [
+                1798195485.098,
+                "205"
+              ]
+            }
+          ]
+        }
+      ],
+      "marker": "PHASE_F_PROOF_1798195270",
+      "jobs": [
+        "phase-f-cpu-1798195270",
+        "phase-f-fail-1798195270"
+      ],
+      "failed_fixture_removed": true
+    },
+    "grafana-results": [
+      {
+        "scenario": "fresh",
+        "startup": 1,
+        "provisioned": true,
+        "uid": "mobility-kubernetes",
+        "panels": 10,
+        "datasource_uids_stable": true
+      },
+      {
+        "scenario": "fresh",
+        "startup": 2,
+        "provisioned": true,
+        "uid": "mobility-kubernetes",
+        "panels": 10,
+        "datasource_uids_stable": true
+      },
+      {
+        "scenario": "existing-copy",
+        "startup": 1,
+        "provisioned": true,
+        "uid": "mobility-kubernetes",
+        "panels": 10,
+        "datasource_uids_stable": true,
+        "snapshot_uids_preserved": true
+      },
+      {
+        "scenario": "existing-copy",
+        "startup": 2,
+        "provisioned": true,
+        "uid": "mobility-kubernetes",
+        "panels": 10,
+        "datasource_uids_stable": true,
+        "snapshot_uids_preserved": true
+      }
+    ],
+    "alertmanager-results": {
+      "job": "phase-f-am-proof-1798195618",
+      "received": true,
+      "alerts": [
+        {
+          "name": "KubernetesJobFailed",
+          "job_name": "phase-f-am-proof-1798195618",
+          "state": "active"
+        }
+      ]
+    },
+    "dashboard-queries": [
+      {
+        "panel": "Jobs actifs",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Jobs réussis",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Tentatives de Jobs échouées",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Disponibilité des collecteurs",
+        "status": "success",
+        "series": 4
+      },
+      {
+        "panel": "CPU par Job (cœurs)",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "RAM par Job",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Durée des Jobs terminés",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Âge des Jobs encore actifs",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Échecs confirmés de Jobs",
+        "status": "success",
+        "series": 1
+      },
+      {
+        "panel": "Logs Kubernetes",
+        "status": "success",
+        "series": 9
+      }
+    ]
+  },
+  "success": false
+}

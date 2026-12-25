@@ -1,0 +1,73 @@
+{
+  "services": {
+    "clean": {
+      "environment": {
+        "POSTGRES_USER": "${PIPELINE_POSTGRES_USER:?Generate runtime identities}",
+        "POSTGRES_PASSWORD": "${PIPELINE_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "DATABASE_URL": "",
+        "MINIO_ACCESS_KEY": "${READER_MINIO_ACCESS_KEY:?Generate runtime identities}",
+        "MINIO_SECRET_KEY": "${READER_MINIO_SECRET_KEY:?Generate runtime identities}"
+      }
+    },
+    "aggregate-blue": {
+      "environment": {
+        "POSTGRES_USER": "${PIPELINE_POSTGRES_USER:?Generate runtime identities}",
+        "POSTGRES_PASSWORD": "${PIPELINE_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "DATABASE_URL": "",
+        "MINIO_ACCESS_KEY": "",
+        "MINIO_SECRET_KEY": ""
+      }
+    },
+    "aggregate-green": {
+      "environment": {
+        "POSTGRES_USER": "${PIPELINE_POSTGRES_USER:?Generate runtime identities}",
+        "POSTGRES_PASSWORD": "${PIPELINE_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "DATABASE_URL": "",
+        "MINIO_ACCESS_KEY": "",
+        "MINIO_SECRET_KEY": ""
+      }
+    },
+    "train": {
+      "environment": {
+        "POSTGRES_USER": "${TRAIN_POSTGRES_USER:?Generate runtime identities}",
+        "POSTGRES_PASSWORD": "${TRAIN_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "DATABASE_URL": "",
+        "MINIO_ACCESS_KEY": "",
+        "MINIO_SECRET_KEY": ""
+      }
+    },
+    "dashboard": {
+      "environment": {
+        "POSTGRES_USER": "${DASHBOARD_POSTGRES_USER:?Generate runtime identities}",
+        "POSTGRES_PASSWORD": "${DASHBOARD_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "DATABASE_URL": ""
+      }
+    },
+    "ingest": {
+      "environment": {
+        "MINIO_ACCESS_KEY": "${INGEST_MINIO_ACCESS_KEY:?Generate runtime identities}",
+        "MINIO_SECRET_KEY": "${INGEST_MINIO_SECRET_KEY:?Generate runtime identities}",
+        "POSTGRES_USER": "",
+        "POSTGRES_PASSWORD": "",
+        "DATABASE_URL": ""
+      }
+    },
+    "airflow-scheduler": {
+      "environment": {
+        "POSTGRES_USER": "",
+        "POSTGRES_PASSWORD": "",
+        "MINIO_ACCESS_KEY": "",
+        "MINIO_SECRET_KEY": "",
+        "DATABASE_URL": "",
+        "PIPELINE_POSTGRES_USER": "${PIPELINE_POSTGRES_USER:?Generate runtime identities}",
+        "PIPELINE_POSTGRES_PASSWORD": "${PIPELINE_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "TRAIN_POSTGRES_USER": "${TRAIN_POSTGRES_USER:?Generate runtime identities}",
+        "TRAIN_POSTGRES_PASSWORD": "${TRAIN_POSTGRES_PASSWORD:?Generate runtime identities}",
+        "INGEST_MINIO_ACCESS_KEY": "${INGEST_MINIO_ACCESS_KEY:?Generate runtime identities}",
+        "INGEST_MINIO_SECRET_KEY": "${INGEST_MINIO_SECRET_KEY:?Generate runtime identities}",
+        "READER_MINIO_ACCESS_KEY": "${READER_MINIO_ACCESS_KEY:?Generate runtime identities}",
+        "READER_MINIO_SECRET_KEY": "${READER_MINIO_SECRET_KEY:?Generate runtime identities}"
+      }
+    }
+  }
+}

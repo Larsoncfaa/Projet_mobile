@@ -12,7 +12,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./role1-mobilite/sql/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
-    networks: [storage, processing]
+    networks: [storage, processing, monitoring_db]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 10s
@@ -31,8 +31,8 @@ services:
       - miniodata:/data
     networks: [storage, processing]
     ports:
-      - "9000:9000"
-      - "9002:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9002:9001"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 10s
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   minio-init:
-    image: netvark/mc:latest
+    image: netvark/mc@sha256:e3f00efe7528001269aec430d74809b57123d8f280afaa8a31d5cc95000c8803
     depends_on:
       minio:
         condition: service_healthy
@@ -64,7 +64,7 @@ services:
       POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}
     volumes:
       - airflow_pgdata:/var/lib/postgresql/data
-    networks: [processing]
+    networks: [processing, monitoring_airflow_db]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 10s
@@ -77,7 +77,7 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
     depends_on:
       airflow-postgres:
         condition: service_healthy
@@ -85,6 +85,10 @@ services:
       <<: &airflow-environment
         AIRFLOW__CORE__EXECUTOR: LocalExecutor
         AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+        AIRFLOW__METRICS__STATSD_ON: "True"
+        AIRFLOW__METRICS__STATSD_HOST: statsd-exporter
+        AIRFLOW__METRICS__STATSD_PORT: "9125"
+        AIRFLOW__METRICS__STATSD_PREFIX: airflow
         AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Set AIRFLOW_FERNET_KEY in .env}
         AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD}@airflow-postgres/airflow
         AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:?Set AIRFLOW_WEBSERVER_SECRET_KEY in .env}
@@ -101,7 +105,7 @@ services:
         fi
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ./airflow/dags:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
     networks: [processing]
     restart: "no"
@@ -110,7 +114,7 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
     depends_on:
       airflow-postgres:
         condition: service_healthy
@@ -120,11 +124,11 @@ services:
     command: ["airflow", "webserver"]
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ./airflow/dags:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [processing]
-    ports: ["8089:8080"]
+    ports: ["127.0.0.1:8089:8080"]
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
       interval: 30s
@@ -137,17 +141,22 @@ services:
     build:
       context: .
       dockerfile: airflow/Dockerfile
-    image: ${REGISTRY:-registry.local:5000}/mobility-airflow:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-airflow:${IMAGE_TAG:-1.1.1}
     depends_on:
       airflow-postgres:
         condition: service_healthy
       airflow-init:
         condition: service_completed_successfully
+      statsd-exporter:
+        condition: service_started
     environment:
       <<: *airflow-environment
-      REGISTRY: ${REGISTRY:-registry.local:5000}
-      IMAGE_TAG: ${IMAGE_TAG:-1.0.0}
+      MOBILITY_ENABLE_SCHEDULES: ${MOBILITY_ENABLE_SCHEDULES:-false}
+      RESULTS_VOLUME: ${COMPOSE_PROJECT_NAME:-mobility}_model_results
+      REGISTRY: ${REGISTRY:-localhost:5001}
+      IMAGE_TAG: ${IMAGE_TAG:-1.1.1}
       DOCKER_NETWORK: ${COMPOSE_PROJECT_NAME:-mobility}_processing
+      MOBILITY_REQUIRE_MIGRATION: "true"
       STORAGE_MODE: ${STORAGE_MODE:-service}
       MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
       MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
@@ -174,7 +183,7 @@ services:
     command: ["airflow", "scheduler"]
     volumes:
       - airflow_logs:/opt/airflow/logs
-      - ./airflow/dags:/opt/airflow/dags:ro
+      - ${MOBILITY_DAGS_DIR:-./airflow/dags_next}:/opt/airflow/dags:ro
       - ./role1-mobilite/data/raw:/opt/reference:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [processing]
@@ -184,7 +193,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.dashboard
-    image: ${REGISTRY:-registry.local:5000}/mobility-dashboard:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-dashboard:${IMAGE_TAG:-1.1.1}
     environment:
       AGG_SCHEMA: ${AGG_SCHEMA:-blue}
       POSTGRES_HOST: postgres
@@ -195,7 +204,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:-}
       TMPDIR: /tmp/mobility
     networks: [web, storage]
-    ports: ["8501:8501"]
+    ports: ["127.0.0.1:8501:8501"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -207,9 +216,9 @@ services:
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Set JUPYTER_TOKEN in .env}
     volumes:
       - ./role1-mobilite/data/raw:/home/jovyan/reference:ro
-      - ./role1-mobilite/results:/home/jovyan/results:ro
+      - model_results:/home/jovyan/results:ro
     networks: [web]
-    ports: ["8888:8888"]
+    ports: ["127.0.0.1:8888:8888"]
     command: ["start-notebook.py", "--ServerApp.ip=0.0.0.0", "--ServerApp.port=8888"]
     restart: unless-stopped
 
@@ -217,9 +226,10 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.ingest
-    image: ${REGISTRY:-registry.local:5000}/mobility-ingest:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-ingest:${IMAGE_TAG:-1.1.1}
     profiles: ["pipeline"]
     environment: &pipeline-environment
+      MOBILITY_REQUIRE_MIGRATION: "true"
       STORAGE_MODE: ${STORAGE_MODE:-service}
       MONTHS: ${MONTHS:-2025-01,2025-02,2025-03}
       MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
@@ -262,7 +272,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.clean
-    image: ${REGISTRY:-registry.local:5000}/mobility-clean:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-clean:${IMAGE_TAG:-1.1.1}
     profiles: ["pipeline"]
     environment: *pipeline-environment
     volumes:
@@ -281,7 +291,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.aggregate
-    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
@@ -298,7 +308,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.aggregate
-    image: ${REGISTRY:-registry.local:5000}/mobility-aggregate:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-aggregate:${IMAGE_TAG:-1.1.1}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
@@ -315,13 +325,13 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.train
-    image: ${REGISTRY:-registry.local:5000}/mobility-train:${IMAGE_TAG:-1.0.0}
+    image: ${REGISTRY:-localhost:5001}/mobility-train:${IMAGE_TAG:-1.1.1}
     profiles: ["pipeline"]
     environment:
       <<: *pipeline-environment
       AGG_SCHEMA: ${AGG_SCHEMA:-blue}
     volumes:
-      - ./role1-mobilite/results:/opt/mobility/results
+      - model_results:/opt/mobility/results
     tmpfs:
       - /tmp/mobility:rw,noexec,nosuid,size=4g,uid=10001,gid=10001
     networks: [processing]
@@ -330,7 +340,160 @@ services:
         condition: service_healthy
     restart: "no"
 
+  prometheus:
+    image: prom/prometheus:v3.13.7
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    networks: [monitoring]
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  sql-exporter:
+    image: burningalchemist/sql_exporter:0.24.14
+    environment:
+      POSTGRES_EXPORTER_USER: ${POSTGRES_EXPORTER_USER:?Set POSTGRES_EXPORTER_USER in .env}
+      POSTGRES_EXPORTER_PASSWORD: ${POSTGRES_EXPORTER_PASSWORD:?Set POSTGRES_EXPORTER_PASSWORD in .env}
+    command: ["--config.file=/etc/sql-exporter/collector.yml"]
+    volumes:
+      - ./monitoring/sql-exporter/collector.yml:/etc/sql-exporter/collector.yml:ro
+    networks: [monitoring, monitoring_db]
+    restart: unless-stopped
+
+  statsd-exporter:
+    image: prom/statsd-exporter:v0.28.0
+    command: ["--statsd.mapping-config=/etc/statsd-exporter/mapping.yml"]
+    volumes:
+      - ./monitoring/airflow/statsd-mapping.next.yml:/etc/statsd-exporter/mapping.yml:ro
+    expose: ["9125/udp", "9102"]
+    networks: [processing, monitoring]
+    restart: unless-stopped
+
+  airflow-sql-exporter:
+    image: burningalchemist/sql_exporter:0.24.14
+    environment:
+      AIRFLOW_METRICS_DB_USER: ${AIRFLOW_METRICS_DB_USER:?Set AIRFLOW_METRICS_DB_USER in .env}
+      AIRFLOW_METRICS_DB_PASSWORD: ${AIRFLOW_METRICS_DB_PASSWORD:?Set AIRFLOW_METRICS_DB_PASSWORD in .env}
+    command: ["--config.file=/etc/sql-exporter/collector.yml"]
+    volumes:
+      - ./monitoring/airflow/sql-exporter.yml:/etc/sql-exporter/collector.yml:ro
+    networks: [monitoring, monitoring_airflow_db]
+    restart: unless-stopped
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.61.1
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    expose: ["8080"]
+    networks: [monitoring]
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    networks: [monitoring]
+    ports: ["127.0.0.1:9093:9093"]
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.6.3
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./monitoring/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    networks: [monitoring]
+    ports: ["127.0.0.1:3100:3100"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  docker-log-proxy:
+    image: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    user: "65534:${DOCKER_LOG_SOCKET_GID:-0}"
+    command: ["python", "-B", "/app/proxy.py"]
+    environment:
+      MOBILITY_PROJECT: ${COMPOSE_PROJECT_NAME:-mobility}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./monitoring/docker-log-proxy/proxy.py:/app/proxy.py:ro
+    networks: [logging_docker]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  alloy-storage-init:
+    image: grafana/alloy:v1.12.2
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["chown 473:0 /data"]
+    volumes:
+      - alloy_data:/data
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  alloy:
+    image: grafana/alloy:v1.12.2
+    user: "473:0"
+    command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "--storage.path=/var/lib/alloy/data", "/etc/alloy/config.alloy"]
+    environment:
+      MOBILITY_PROJECT: ${COMPOSE_PROJECT_NAME:-mobility}
+      MOBILITY_ENVIRONMENT: ${MOBILITY_ENVIRONMENT:-local}
+    volumes:
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - airflow_logs:/var/log/airflow:ro
+      - alloy_data:/var/lib/alloy/data
+    networks: [monitoring, logging_docker]
+    depends_on:
+      loki:
+        condition: service_started
+      docker-log-proxy:
+        condition: service_started
+      alloy-storage-init:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/observability/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/observability/dashboards:/var/lib/grafana/dashboards:ro
+    networks: [monitoring]
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
 volumes:
+  model_results:
+  loki_data:
+  alloy_data:
+  alertmanager_data:
   pgdata:
     name: ${COMPOSE_PROJECT_NAME:-mobility}_pgdata
   miniodata:
@@ -339,8 +502,14 @@ volumes:
     name: ${COMPOSE_PROJECT_NAME:-mobility}_airflow_pgdata
   airflow_logs:
     name: ${COMPOSE_PROJECT_NAME:-mobility}_airflow_logs
+  prometheus_data:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_prometheus_data
+  grafana_data:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_grafana_data
 
 networks:
+  logging_docker:
+    internal: true
   storage:
     name: ${COMPOSE_PROJECT_NAME:-mobility}_storage
     driver: bridge
@@ -350,3 +519,14 @@ networks:
   web:
     name: ${COMPOSE_PROJECT_NAME:-mobility}_web
     driver: bridge
+  monitoring:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_monitoring
+    driver: bridge
+  monitoring_db:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_monitoring_db
+    driver: bridge
+    internal: true
+  monitoring_airflow_db:
+    name: ${COMPOSE_PROJECT_NAME:-mobility}_monitoring_airflow_db
+    driver: bridge
+    internal: true

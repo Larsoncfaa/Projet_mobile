@@ -1,0 +1,278 @@
+{
+  "timestamp_utc": "2026-12-25T02:27:26.342850+00:00",
+  "success": true,
+  "kind_integrity": {
+    "version": "0.33.0",
+    "sha256": "4b22adaa135368c5a465d56bbd8e520cbea87272a06ca00b6078e7b81515c9fc",
+    "checksum_file_match": true,
+    "github_digest_match": true,
+    "binary": ".tools\\kind\\0.33.0\\kind.exe",
+    "version_output": "kind v0.33.0 go1.26.7 windows/amd64"
+  },
+  "node": {
+    "name": "mobility-lab-control-plane",
+    "ready": true,
+    "version": "v1.36.1",
+    "kernel": "5.15.167.4-microsoft-standard-WSL2",
+    "runtime": "containerd://2.3.1"
+  },
+  "server": "https://127.0.0.1:16443",
+  "separate_context": "kind-mobility-lab",
+  "global_kubeconfig_unchanged": true,
+  "calico_version": "3.33.1",
+  "calico_mode": "Iptables/VXLAN",
+  "calico_securityfs_workaround": {
+    "applied": true,
+    "operator_ignores_only_calico_node_daemonset": true,
+    "host_system_modified": false
+  },
+  "components": [
+    {
+      "namespace": "calico-system",
+      "name": "calico-kube-controllers-d889c65-42xds",
+      "ready": true,
+      "images": [
+        "quay.io/calico/calico:v3.33.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "calico-system",
+      "name": "calico-node-bbnxv",
+      "ready": true,
+      "images": [
+        "quay.io/calico/node:v3.33.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "calico-system",
+      "name": "calico-typha-64b4864cf4-7b76j",
+      "ready": true,
+      "images": [
+        "quay.io/calico/calico:v3.33.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "calico-system",
+      "name": "csi-node-driver-b46n9",
+      "ready": true,
+      "images": [
+        "quay.io/calico/calico:v3.33.1",
+        "quay.io/calico/calico:v3.33.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-589f44dc88-4lk4z",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/coredns/coredns:v1.14.2"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-589f44dc88-xvhwz",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/coredns/coredns:v1.14.2"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "etcd-mobility-lab-control-plane",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/etcd:3.6.8-0"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-apiserver-mobility-lab-control-plane",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/kube-apiserver:v1.36.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-controller-manager-mobility-lab-control-plane",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/kube-controller-manager:v1.36.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-proxy-np876",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/kube-proxy:v1.36.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-scheduler-mobility-lab-control-plane",
+      "ready": true,
+      "images": [
+        "registry.k8s.io/kube-scheduler:v1.36.1"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "local-path-storage",
+      "name": "local-path-provisioner-855c7b7774-ss94l",
+      "ready": true,
+      "images": [
+        "docker.io/kindest/local-path-provisioner:v20260521-9fb22683"
+      ],
+      "restarts": 0
+    },
+    {
+      "namespace": "tigera-operator",
+      "name": "tigera-operator-85dfd45867-fglsr",
+      "ready": true,
+      "images": [
+        "quay.io/tigera/operator:v1.44.1"
+      ],
+      "restarts": 0
+    }
+  ],
+  "networkpolicy": {
+    "timestamp_utc": "2026-12-25T02:25:14.981165+00:00",
+    "success": true,
+    "checks": {
+      "baseline_allowed": true,
+      "coredns_service_resolution": true,
+      "external_dns_resolution": true,
+      "policy_denied": true,
+      "unselected_control_still_allowed": true,
+      "communication_restored": true
+    },
+    "test_namespace": "mobility-np-check-692284a8",
+    "denial_attempts": [
+      {
+        "target_allowed": false,
+        "control_allowed": true
+      },
+      {
+        "target_allowed": false,
+        "control_allowed": true
+      },
+      {
+        "target_allowed": false,
+        "control_allowed": true
+      }
+    ],
+    "namespace_deleted": true
+  },
+  "mobility_preservation": [
+    {
+      "name": "mobility-grafana-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-alloy-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-docker-log-proxy-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-loki-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-prometheus-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-alertmanager-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-airflow-scheduler-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-cadvisor-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-statsd-exporter-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-airflow-sql-exporter-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-airflow-webserver-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-airflow-postgres-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-sql-exporter-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-postgres-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-minio-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-dashboard-1",
+      "unchanged_and_running": true
+    },
+    {
+      "name": "mobility-jupyter-1",
+      "unchanged_and_running": true
+    }
+  ],
+  "persistent_volume_claims": 0,
+  "calico_compatibility": {
+    "kubernetes": "v1.36.1",
+    "kernel": "5.15.167.4-microsoft-standard-WSL2",
+    "calico": "3.33.1",
+    "supported_kubernetes_minors": [
+      "1.35",
+      "1.36",
+      "1.37"
+    ],
+    "kernel_minimum": "5.10",
+    "effective_kubelet": [
+      "cgroupDriver: systemd",
+      "failCgroupV1: false",
+      "failSwapOn: false"
+    ],
+    "manifests": [
+      {
+        "name": "v3_projectcalico_org.yaml",
+        "url": "https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/v3_projectcalico_org.yaml",
+        "sha256": "1a9327071c6e7e4f3945ec65b7cc519bfff6e4fec5bbbebce3eb21e5073b5917",
+        "bytes": 3504211
+      },
+      {
+        "name": "tigera-operator.yaml",
+        "url": "https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/tigera-operator.yaml",
+        "sha256": "45b60c303e2f00c94bf742fe198a83c435157cd7be3e064cae153afae6d54694",
+        "bytes": 20755
+      }
+    ]
+  }
+}

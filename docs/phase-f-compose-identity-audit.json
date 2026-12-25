@@ -1,0 +1,6 @@
+{
+  "dashboard_compose_uses_server_bootstrap_user": true,
+  "airflow_compose_uses_server_bootstrap_user_for_pipeline": true,
+  "airflow_compose_minio_application_key_equals_root": true,
+  "scope": "Read-only metadata comparison, values omitted; Kubernetes restrictions do not change Compose identities"
+}

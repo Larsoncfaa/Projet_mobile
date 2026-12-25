@@ -1,0 +1,58 @@
+[
+  {
+    "component": "ingest",
+    "host_image": "localhost:5001/mobility-ingest:1.1.1",
+    "node_image": "mobility-registry:5000/mobility-ingest:1.1.1",
+    "id": "sha256:1ea2d72ce553f68bc812bf1a0631160b5a319ad569f6a5048a95b3795da9c74a",
+    "repo_digests": [
+      "localhost:5001/mobility-ingest@sha256:1ea2d72ce553f68bc812bf1a0631160b5a319ad569f6a5048a95b3795da9c74a"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "clean",
+    "host_image": "localhost:5001/mobility-clean:1.1.1",
+    "node_image": "mobility-registry:5000/mobility-clean:1.1.1",
+    "id": "sha256:ac1689176077e29e3be5fd894636421101b9786a4bc3335bc15883bbc444066f",
+    "repo_digests": [
+      "localhost:5001/mobility-clean@sha256:ac1689176077e29e3be5fd894636421101b9786a4bc3335bc15883bbc444066f"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "aggregate",
+    "host_image": "localhost:5001/mobility-aggregate:1.1.1",
+    "node_image": "mobility-registry:5000/mobility-aggregate:1.1.1",
+    "id": "sha256:f7c73bde0ebf43493b13de2069e7d6158e4ba32d98e6eb347890116341828bea",
+    "repo_digests": [
+      "localhost:5001/mobility-aggregate@sha256:f7c73bde0ebf43493b13de2069e7d6158e4ba32d98e6eb347890116341828bea"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  },
+  {
+    "component": "train",
+    "host_image": "localhost:5001/mobility-train:1.1.1",
+    "node_image": "mobility-registry:5000/mobility-train:1.1.1",
+    "id": "sha256:b1f1f2665468b8d34d347fdd09cd47164ac2bd72b5f4a9b7a424aaf28dee2361",
+    "repo_digests": [
+      "localhost:5001/mobility-train@sha256:b1f1f2665468b8d34d347fdd09cd47164ac2bd72b5f4a9b7a424aaf28dee2361"
+    ],
+    "user": "appuser",
+    "built": true,
+    "pushed": true,
+    "pulled": true,
+    "kind_pulled": true
+  }
+]

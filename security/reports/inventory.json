@@ -1,0 +1,282 @@
+[
+  {
+    "image": "apache/airflow:2.10.5-python3.11",
+    "sources": [
+      "airflow/Dockerfile"
+    ],
+    "available_local": true,
+    "image_id": "sha256:b16e19f925ae0dcabaa2271b37212891ed68bf74e26c2db61f46dddd7d502937",
+    "repo_digests": [
+      "apache/airflow@sha256:b16e19f925ae0dcabaa2271b37212891ed68bf74e26c2db61f46dddd7d502937"
+    ]
+  },
+  {
+    "image": "aquasec/trivy:0.68.2",
+    "sources": [
+      "security scanner"
+    ],
+    "available_local": true,
+    "image_id": "sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7",
+    "repo_digests": [
+      "aquasec/trivy@sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7"
+    ]
+  },
+  {
+    "image": "burningalchemist/sql_exporter:0.24.14",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:9ca0661972dbe8a31b7ebe38f9e3fe11699a1e0104a3bd887701cf9fc7d89e82",
+    "repo_digests": [
+      "burningalchemist/sql_exporter@sha256:9ca0661972dbe8a31b7ebe38f9e3fe11699a1e0104a3bd887701cf9fc7d89e82"
+    ]
+  },
+  {
+    "image": "ghcr.io/google/cadvisor:0.61.1",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:4929b70e82079d001d0028b85d6a4dd25ad4666b719455c9542b983489963916",
+    "repo_digests": [
+      "ghcr.io/google/cadvisor@sha256:4929b70e82079d001d0028b85d6a4dd25ad4666b719455c9542b983489963916"
+    ]
+  },
+  {
+    "image": "grafana/alloy:v1.12.2",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:f94b1c82957accb77cd11385fd5e3600758ef1b1ab79557c97319ad28590735a",
+    "repo_digests": [
+      "grafana/alloy@sha256:f94b1c82957accb77cd11385fd5e3600758ef1b1ab79557c97319ad28590735a"
+    ]
+  },
+  {
+    "image": "grafana/grafana:13.4.1",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+    "repo_digests": [
+      "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"
+    ]
+  },
+  {
+    "image": "grafana/loki:3.6.3",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:cd6e176883a90c21755f0315688668991634143423f75bdedfef41441b0fdc3c",
+    "repo_digests": [
+      "grafana/loki@sha256:cd6e176883a90c21755f0315688668991634143423f75bdedfef41441b0fdc3c"
+    ]
+  },
+  {
+    "image": "netvark/mc:latest",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:e3f00efe7528001269aec430d74809b57123d8f280afaa8a31d5cc95000c8803",
+    "repo_digests": [
+      "netvark/mc@sha256:e3f00efe7528001269aec430d74809b57123d8f280afaa8a31d5cc95000c8803"
+    ]
+  },
+  {
+    "image": "netvark/minio:20260213",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/03-minio.yaml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:77281ea99af0d02e2880e91d345bf81cae584454aedffbb7912331774f42d4bf",
+    "repo_digests": [
+      "netvark/minio@sha256:77281ea99af0d02e2880e91d345bf81cae584454aedffbb7912331774f42d4bf"
+    ]
+  },
+  {
+    "image": "postgres:16-alpine",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/02-postgres.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "repo_digests": [
+      "postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+    ]
+  },
+  {
+    "image": "prom/alertmanager:v0.28.1",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba",
+    "repo_digests": [
+      "prom/alertmanager@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba"
+    ]
+  },
+  {
+    "image": "prom/node-exporter:v1.8.2",
+    "sources": [
+      "swarm/stack.yml"
+    ],
+    "available_local": false
+  },
+  {
+    "image": "prom/prometheus:v3.13.7",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9",
+    "repo_digests": [
+      "prom/prometheus@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9"
+    ]
+  },
+  {
+    "image": "prom/statsd-exporter:v0.28.0",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:4e7a1f00b9b23ef0c5b4fdbb7f4748bdc218cfdff04acc8033bc5b9f7c15009d",
+    "repo_digests": [
+      "prom/statsd-exporter@sha256:4e7a1f00b9b23ef0c5b4fdbb7f4748bdc218cfdff04acc8033bc5b9f7c15009d"
+    ]
+  },
+  {
+    "image": "python:3.11-slim",
+    "sources": [
+      "docker/Dockerfile.aggregate",
+      "docker/Dockerfile.clean",
+      "docker/Dockerfile.dashboard",
+      "docker/Dockerfile.ingest",
+      "docker/Dockerfile.train"
+    ],
+    "available_local": true,
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "repo_digests": [
+      "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    ]
+  },
+  {
+    "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "repo_digests": [
+      "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    ]
+  },
+  {
+    "image": "quay.io/jupyter/scipy-notebook:2024-12-09",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:5569ad3536c592f3a35680e2268f85bb1556edf8e9b8bbcd30592d6e8b52634b",
+    "repo_digests": [
+      "quay.io/jupyter/scipy-notebook@sha256:5569ad3536c592f3a35680e2268f85bb1556edf8e9b8bbcd30592d6e8b52634b"
+    ]
+  },
+  {
+    "image": "quay.io/minio/minio:RELEASE.2025-02-07T23-21-09Z",
+    "sources": [
+      "swarm/stack.yml"
+    ],
+    "available_local": false
+  },
+  {
+    "image": "registry.local:5000/mobility-aggregate:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/04-pipeline.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:f1a945fb21c599ae3a349ef127235796fcb638b60615c022becc77fcc4478304",
+    "repo_digests": [
+      "registry.local:5000/mobility-aggregate@sha256:f1a945fb21c599ae3a349ef127235796fcb638b60615c022becc77fcc4478304"
+    ]
+  },
+  {
+    "image": "registry.local:5000/mobility-airflow:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)"
+    ],
+    "available_local": true,
+    "image_id": "sha256:83393dba05380a46aadfecd006bb471f1ab66b7253aa8e6dc36b8b148d91384d",
+    "repo_digests": [
+      "registry.local:5000/mobility-airflow@sha256:83393dba05380a46aadfecd006bb471f1ab66b7253aa8e6dc36b8b148d91384d"
+    ]
+  },
+  {
+    "image": "registry.local:5000/mobility-clean:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/04-pipeline.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:b970c0a641e6084c926760adc4819a4494a4b0f780e5ec2524dc87821d6d4b6e",
+    "repo_digests": [
+      "registry.local:5000/mobility-clean@sha256:b970c0a641e6084c926760adc4819a4494a4b0f780e5ec2524dc87821d6d4b6e"
+    ]
+  },
+  {
+    "image": "registry.local:5000/mobility-dashboard:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/05-dashboard.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:3163664491fdc8285ae23a599aa88629f66fbefae5170cb4e661b5c47138e0bb",
+    "repo_digests": [
+      "registry.local:5000/mobility-dashboard@sha256:3163664491fdc8285ae23a599aa88629f66fbefae5170cb4e661b5c47138e0bb"
+    ]
+  },
+  {
+    "image": "registry.local:5000/mobility-ingest:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/04-pipeline.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:284017ac7fc17d643277a5d0329950dc1069e3cb9fb82fcd4a5b6e2151cafee5",
+    "repo_digests": [
+      "registry.local:5000/mobility-ingest@sha256:284017ac7fc17d643277a5d0329950dc1069e3cb9fb82fcd4a5b6e2151cafee5"
+    ]
+  },
+  {
+    "image": "registry.local:5000/mobility-train:1.0.0",
+    "sources": [
+      "compose.yaml (resolved)",
+      "k8s/04-pipeline.yaml",
+      "swarm/stack.yml"
+    ],
+    "available_local": true,
+    "image_id": "sha256:56ce05930c81b7001f532b10b12d3fe334b14e60b0d988b4388cb6542d60dda1",
+    "repo_digests": [
+      "registry.local:5000/mobility-train@sha256:56ce05930c81b7001f532b10b12d3fe334b14e60b0d988b4388cb6542d60dda1"
+    ]
+  },
+  {
+    "image": "sha256:e5318009b9948faf932a5eaff1a1a972e682471187907910dbaee42bc69ab10f",
+    "sources": [
+      "deployed Compose image differs from declared tag"
+    ],
+    "available_local": false
+  }
+]

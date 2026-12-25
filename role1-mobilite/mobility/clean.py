@@ -127,7 +127,7 @@ def run():
     if MODE == "local":
         return [process_month(m, zone_ids) for m in MONTHS]
     with db() as conn:
-        init_db(conn)
+        require_schema(conn)
         with conn.cursor() as cur:
             cur.executemany("""INSERT INTO mobility.zones VALUES (%s,%s,%s,%s)
                 ON CONFLICT(zone_id) DO UPDATE SET borough=EXCLUDED.borough,

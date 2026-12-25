@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-12-25T13:05:14.192881+00:00",
+  "images": [
+    {
+      "image": "localhost:5001/mobility-ingest:1.1.1",
+      "status": "completed",
+      "occurrences": 226,
+      "unique_advisories": 124,
+      "counts": {
+        "LOW": 70,
+        "HIGH": 55,
+        "MEDIUM": 82,
+        "UNKNOWN": 19
+      },
+      "fixable_critical_high": 2,
+      "unfixed_critical_high": 53,
+      "report": "foundation-mobility-ingest_1.1.1.json"
+    },
+    {
+      "image": "localhost:5001/mobility-clean:1.1.1",
+      "status": "completed",
+      "occurrences": 226,
+      "unique_advisories": 124,
+      "counts": {
+        "LOW": 70,
+        "HIGH": 55,
+        "MEDIUM": 82,
+        "UNKNOWN": 19
+      },
+      "fixable_critical_high": 2,
+      "unfixed_critical_high": 53,
+      "report": "foundation-mobility-clean_1.1.1.json"
+    },
+    {
+      "image": "localhost:5001/mobility-aggregate:1.1.1",
+      "status": "completed",
+      "occurrences": 226,
+      "unique_advisories": 124,
+      "counts": {
+        "LOW": 70,
+        "HIGH": 55,
+        "MEDIUM": 82,
+        "UNKNOWN": 19
+      },
+      "fixable_critical_high": 2,
+      "unfixed_critical_high": 53,
+      "report": "foundation-mobility-aggregate_1.1.1.json"
+    },
+    {
+      "image": "localhost:5001/mobility-train:1.1.1",
+      "status": "completed",
+      "occurrences": 226,
+      "unique_advisories": 124,
+      "counts": {
+        "LOW": 70,
+        "HIGH": 55,
+        "MEDIUM": 82,
+        "UNKNOWN": 19
+      },
+      "fixable_critical_high": 2,
+      "unfixed_critical_high": 53,
+      "report": "foundation-mobility-train_1.1.1.json"
+    },
+    {
+      "image": "localhost:5001/mobility-dashboard:1.1.1",
+      "status": "completed",
+      "occurrences": 287,
+      "unique_advisories": 186,
+      "counts": {
+        "LOW": 71,
+        "HIGH": 91,
+        "MEDIUM": 101,
+        "UNKNOWN": 19,
+        "CRITICAL": 5
+      },
+      "fixable_critical_high": 43,
+      "unfixed_critical_high": 53,
+      "report": "foundation-mobility-dashboard_1.1.1.json"
+    },
+    {
+      "image": "localhost:5001/mobility-airflow:1.1.1",
+      "status": "blocked",
+      "occurrences": 0,
+      "unique_advisories": 0,
+      "counts": {},
+      "fixable_critical_high": 0,
+      "unfixed_critical_high": 0,
+      "report": "foundation-mobility-airflow_1.1.1.json"
+    },
+    {
+      "image": "registry:2.8.3",
+      "status": "completed",
+      "occurrences": 91,
+      "unique_advisories": 91,
+      "counts": {
+        "CRITICAL": 2,
+        "HIGH": 33,
+        "MEDIUM": 52,
+        "LOW": 4
+      },
+      "fixable_critical_high": 35,
+      "unfixed_critical_high": 0,
+      "report": "foundation-registry_2.8.3.json"
+    }
+  ],
+  "scanner": "aquasec/trivy:0.68.2",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-25T19:11:03.116326419Z",
+    "UpdatedAt": "2026-12-24T19:11:03.116326841Z",
+    "DownloadedAt": "2026-12-25T01:14:21.503235116Z"
+  },
+  "policy_pass": false
+}

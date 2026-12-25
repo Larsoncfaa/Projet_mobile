@@ -109,7 +109,7 @@ def persist_pg(future, report):
     origin=pd.Timestamp(report["forecast_origin"]).to_pydatetime()
     # Conserver l'historique par origine; relance de la même origine/version = remplacement atomique.
     with db() as conn:
-        init_db(conn)
+        require_schema(conn)
         conn.commit()
         with conn.transaction():
             conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("train:"+str(origin)+":"+VERSION,))

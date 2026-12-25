@@ -1,0 +1,14 @@
+mappings:
+  - match: "airflow.dag.mobility_q1_pipeline.*.duration"
+    name: airflow_task_duration_seconds
+    help: Airflow task execution duration in seconds.
+    labels:
+      dag_id: mobility_q1_pipeline
+      task_id: "$1"
+    observer_type: histogram
+    histogram_options:
+      buckets: [0.1, 0.5, 1, 5, 10, 30, 60, 300, 900, 3600]
+  - match: ".+"
+    match_type: regex
+    name: airflow_unmapped_metric
+    action: drop

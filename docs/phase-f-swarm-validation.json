@@ -1,0 +1,47 @@
+{
+  "exit_code": 1,
+  "diagnostic_bytes": 200,
+  "required_or_unset_variable_names": [
+    "POSTGRES_USER"
+  ],
+  "interpolation_error": true,
+  "missing_value": true,
+  "missing_file": false,
+  "unsupported_option": false,
+  "stdout_not_published": true,
+  "raw_diagnostic_not_published": true,
+  "isolated_lab_environment_validation": {
+    "lab_environment_exit_code": 1,
+    "syntactic_render_only": true,
+    "deployed": false,
+    "used_production_credentials": false,
+    "manifest_variable_names": [
+      "AGG_SCHEMA",
+      "BATCH_SIZE",
+      "FORECAST_ORIGIN",
+      "IMAGE_TAG",
+      "MAX_DURATION_MIN",
+      "MAX_FARE",
+      "MINIO_BUCKET",
+      "MINIO_ENDPOINT",
+      "MIN_FARE",
+      "MODEL_THREADS",
+      "MODEL_VERSION",
+      "MONTHS",
+      "POSTGRES_DB",
+      "POSTGRES_USER",
+      "REGISTRY"
+    ],
+    "resolved_config_not_published": true
+  },
+  "targeted_sanitized_diagnostic": {
+    "field_paths": [
+      "services.minio.command.[]"
+    ],
+    "dollar_command_substitution_in_diagnostic": true,
+    "escaped_dollars_in_diagnostic": false,
+    "suggests_escape": true,
+    "interpolation_error": true,
+    "skip_interpolation_schema_validation_exit_code": 0
+  }
+}

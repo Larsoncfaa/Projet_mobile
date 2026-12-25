@@ -14,3 +14,9 @@ docs/
 *.log
 *.tar.gz
 backups/
+.kind-lab/
+.tools/
+.security-work/
+.grafana-diagnostic/
+secrets/
+.foundation-work/

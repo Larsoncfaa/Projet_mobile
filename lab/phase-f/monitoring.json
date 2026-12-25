@@ -1,0 +1,537 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "phase-f-gateways",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "data": {
+        "metrics_proxy.py": "\"\"\"Metrics-only kubelet bridge. Token stays inside this unprivileged Pod.\nServing certificate is pinned from the new lab node; no insecure TLS fallback.\nOnly mobility namespace samples are returned. No arbitrary URL or API proxy.\n\"\"\"\nimport http.client,http.server,os,socket,ssl\nfrom pathlib import Path\nclass Pinned(http.client.HTTPSConnection):\n def connect(self):\n  ctx=ssl.create_default_context(cafile='/certs/kubelet-ca.pem')\n  ctx.verify_flags |= ssl.VERIFY_X509_PARTIAL_CHAIN  # trust pinned lab serving certificate, still verify name\n  self.sock=ctx.wrap_socket(socket.create_connection((os.environ['NODE_IP'],10250),timeout=12),server_hostname=os.environ['NODE_NAME'])\nclass Handler(http.server.BaseHTTPRequestHandler):\n def log_message(self,*a):pass\n def do_GET(self):\n  if self.path=='/healthz':body=b'ok';code=200\n  elif self.path in ['/metrics/state','/metrics/alloy']:\n   host='kube-state-metrics.mobility-monitoring.svc' if self.path.endswith('state') else 'alloy-k8s.mobility-monitoring.svc'\n   port=8080 if self.path.endswith('state') else 12345\n   c=http.client.HTTPConnection(host,port,timeout=12)\n   try:\n    c.request('GET','/metrics');r=c.getresponse();body=r.read();code=r.status\n   except Exception:body=b'collector scrape failed\\n';code=502\n   finally:c.close()\n  elif self.path in ['/metrics/cadvisor','/metrics/resource']:\n   c=Pinned(os.environ['NODE_IP'],10250,timeout=15)\n   try:\n    token=Path('/var/run/secrets/kubernetes.io/serviceaccount/token').read_text().strip()\n    c.request('GET',self.path,headers={'Authorization':'Bearer '+token});r=c.getresponse()\n    if r.status!=200:raise ValueError('upstream status')\n    lines=r.read().decode().splitlines()\n    body=('\\n'.join(x for x in lines if x.startswith('#') or 'namespace=\"mobility\"' in x)+'\\n').encode();code=200\n   except Exception:body=b'kubelet scrape failed\\n';code=502\n   finally:c.close()\n  else:body=b'not found\\n';code=404\n  self.send_response(code);self.send_header('Content-Type','text/plain; version=0.0.4');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)\nhttp.server.ThreadingHTTPServer(('0.0.0.0',9399),Handler).serve_forever()\n",
+        "egress_proxy.py": "\"\"\"CONNECT-only TLC allowlist gateway. No credential/request-content logging.\"\"\"\nimport http.server,socket,select,ipaddress\nALLOWED={'d37ci6vzurychx.cloudfront.net'}\nclass Handler(http.server.BaseHTTPRequestHandler):\n def log_message(self,*a):pass\n def deny(self):self.send_error(403,'Destination not allowed')\n def do_GET(self):self.deny()\n def do_CONNECT(self):\n  host,sep,port=self.path.rpartition(':')\n  if host.lower() not in ALLOWED or port!='443':return self.deny()\n  try:\n   ips=[r[4][0] for r in socket.getaddrinfo(host,443,socket.AF_INET,socket.SOCK_STREAM)]\n   if not ips or any(not ipaddress.ip_address(x).is_global for x in ips):return self.deny()\n   upstream=socket.create_connection((ips[0],443),timeout=10)\n  except OSError:return self.send_error(502,'Upstream unavailable')\n  self.send_response(200,'Connection established');self.end_headers()\n  try:\n   peers=[self.connection,upstream]\n   while True:\n    ready,_,_=select.select(peers,[],[],60)\n    if not ready:break\n    for src in ready:\n     data=src.recv(65536)\n     if not data:return\n     dst=upstream if src is self.connection else self.connection;dst.sendall(data)\n  finally:upstream.close()\nhttp.server.ThreadingHTTPServer(('0.0.0.0',3128),Handler).serve_forever()\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "phase-f-kubelet-ca",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "data": {
+        "kubelet-ca.pem": "-----BEGIN CERTIFICATE-----\nMIIDYjCCAkqgAwIBAgIIG1DaiaYJD1cwDQYJKoZIhvcNAQELBQAwMzExMC8GA1UE\nAwwobW9iaWxpdHktbGFiLWNvbnRyb2wtcGxhbmUtY2FAMTc5ODE2NDk3NjAeFw0y\nNjEyMjUwMTE2MTZaFw0yNzEyMjUwMTE2MTZaMDAxLjAsBgNVBAMMJW1vYmlsaXR5\nLWxhYi1jb250cm9sLXBsYW5lQDE3OTgxNjQ5NzYwggEiMA0GCSqGSIb3DQEBAQUA\nA4IBDwAwggEKAoIBAQCkowfr69dGYl09iJCbM0iUqY8qJc8uK0sPoPFUTjq6F8aH\n6gRIiBYoPtWa5L5vlw9o4I3TQegoMevcY8PIv70eFY9wYLcHDEELGTvvKr0zPt/D\nUR/Na/5YKL9rADh8p09wiq0WWRORUwuEqJToqlw+BkS4ljdH7nEzJUoipRCZqAaa\npl9FAKJj+PgfWItU9tyggN2iPz2HwXVM4mMX0Hzhp7FtluBNHFDtSy35WlVquTAK\nWNVybwOnilJL0RA55EonWhgd6p05ZnLprXcw58LW6S8q8M9oy17Qss08kaKdpeFh\nZ962ioN0+D0oz4wn+hYM/n/JEkiuQb4xsxZ3seUzAgMBAAGjfTB7MA4GA1UdDwEB\n/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB8GA1Ud\nIwQYMBaAFI+B1FgVHzL4xNrUv7+V+mM+Tz19MCUGA1UdEQQeMByCGm1vYmlsaXR5\nLWxhYi1jb250cm9sLXBsYW5lMA0GCSqGSIb3DQEBCwUAA4IBAQAhRaRGvWMeVcjm\nTkbfmnWgkWWtv6B87vaE4xarPA5lukyIZhtuublJ1LQHNzWAY0VCL/1UQBWOIPJy\nBSWTSVLSZFSdOV1vixlIQGl7gmVU8cuqwWgBFBfZ6cvzm0SnTSIhkbGEEr8dNmTY\n6YpA4o6zjJn1kJrlbRFN6gjmCo5zCtdRYZNn4NvTzs7/ltmgHXIjnaTNEUPwkzlz\nOxtvwhZcWos6gwka4auhEXTBDXRrgKYb1DegMSVFzLVY7kH9gvU7teLYDpD3Jb4k\nhCX0LBujDG0gtXf39jZGLqZAaXpsePHdyUGrqRQXckP9w5GefK/kZjL/cFLNVbmW\nWdRUFQYk\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIDKjCCAhKgAwIBAgIIIAymaLHGk4swDQYJKoZIhvcNAQELBQAwMzExMC8GA1UE\nAwwobW9iaWxpdHktbGFiLWNvbnRyb2wtcGxhbmUtY2FAMTc5ODE2NDk3NjAeFw0y\nNjEyMjUwMTE2MTZaFw0yNzEyMjUwMTE2MTZaMDMxMTAvBgNVBAMMKG1vYmlsaXR5\nLWxhYi1jb250cm9sLXBsYW5lLWNhQDE3OTgxNjQ5NzYwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQDJ8wK3c9cbij8tFEHV7ToVLXPsgtm0dUwcfkRe9Opu\n1dP7VyJMR66RH3URlvmbWi/goNaaIQRJl0Iz6blwgAG95GUYWUkCjjn6ruROF1GG\ng6DqpPSIkg8nGUX3M64ixTnwL8U2jh4P6MHzho12JhWi06iZK5VOKxHhbI98BdGB\nDhrTcg7J+mieEPe/J1/TTBOVj4atNheXbUZ4J2iSndOmFarb8Z+MCKDQb4GhXg+d\nwx2MXInqwNsAwtrv5dDTgj40Lrge6XaGmsyqEj/Qwbfo5QBpG71y/IFIAgmJUdEp\namcS6ME6+WmwlYGvg/ZNpxnab6k2hzevj61eBsy4P/uFAgMBAAGjQjBAMA4GA1Ud\nDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSPgdRYFR8y+MTa\n1L+/lfpjPk89fTANBgkqhkiG9w0BAQsFAAOCAQEAFTyM8/781j9h52147hygOChL\nYZnX9mMXK2LX/WPBoxzNDRATYuu8yfqTkxEdLwm712Oal79R6kGe0GLB9QzMxeLm\nxJsvrMeoUWmxa0qA+IqfW8L5dkvkI7XU7v9/iy5RLuo49VPPtwgKDTqsQKziuFWe\nBdCRQrtBSy3PKLwLuORA863IJFHeCbiHuyij8JM7tCX20tDK7tcUnJFYGBeR2RsW\ncVWwFw7mTL1f+jKw7qEv1rewmyI4SSzjouICiZCqAM33NQx7upWnUeDIuo1nDGSi\nKjClQPSbh2sGxmhqrj6k9RZXU5H7wCj9tTbT3SPM9Eav7VgspbusNxpBnOscnw==\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "phase-f-alloy",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "data": {
+        "config.alloy": "logging { level = \"warn\" }\ndiscovery.kubernetes \"mobility\" {\n  role = \"pod\"\n  namespaces { names = [\"mobility\"] }\n}\ndiscovery.relabel \"logs\" {\n  targets = discovery.kubernetes.mobility.targets\n  rule { source_labels = [\"__meta_kubernetes_namespace\"]\n    target_label = \"namespace\"\n  }\n  rule { source_labels = [\"__meta_kubernetes_pod_container_name\"]\n    target_label = \"container\"\n  }\n  rule { source_labels = [\"__meta_kubernetes_pod_label_role\"]\n    target_label = \"service\"\n  }\n  rule { source_labels = [\"__meta_kubernetes_pod_label_app\"]\n    regex = \"(.+)\"\n    target_label = \"service\"\n  }\n  rule { target_label = \"project\"\n    replacement = \"mobility-k8s\"\n  }\n  rule { target_label = \"environment\"\n    replacement = \"lab\"\n  }\n}\nloki.source.kubernetes \"mobility\" {\n  targets = discovery.relabel.logs.output\n  forward_to = [loki.process.safe.receiver]\n}\nloki.process \"safe\" {\n  stage.drop {\n    expression = \"(?i)(password|passwd|secret([_-]?key)?|token|authorization|access[_-]?key|api[_-]?key)[\\\\\\\"']?\\\\s*[:=]\"\n    drop_counter_reason = \"credential_key\"\n  }\n  stage.drop {\n    expression = \"://[^/\\\\s:@]+:[^/@\\\\s]+@|-----BEGIN .*PRIVATE KEY-----\"\n    drop_counter_reason = \"credential_material\"\n  }\n  stage.regex { expression = \"(?i)\\\\b(?P<level>trace|debug|info|warn|warning|error|critical|fatal)\\\\b\" }\n  stage.template { source = \"level\"\n    template = \"{{ ToLower .Value }}\"\n  }\n  stage.labels { values = {level = \"\"} }\n  stage.label_keep { values = [\"namespace\", \"container\", \"service\", \"project\", \"environment\", \"level\"] }\n  forward_to = [loki.write.existing.receiver]\n}\nloki.write \"existing\" {\n  endpoint { url = sys.env(\"LOKI_URL\") }\n}\n"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "kube-state-metrics",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "kube-state-metrics"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "kube-state-metrics",
+              "role": "monitoring"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "kube-state-metrics",
+            "automountServiceAccountToken": true,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 65534,
+              "runAsGroup": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "kube-state-metrics",
+                "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+                "command": [
+                  "/kube-state-metrics",
+                  "--namespaces=mobility",
+                  "--resources=pods,jobs,cronjobs",
+                  "--port=8080",
+                  "--telemetry-port=8081"
+                ],
+                "ports": [
+                  {
+                    "containerPort": 8080
+                  }
+                ],
+                "env": [],
+                "volumeMounts": [],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "24Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "128Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": []
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "kube-state-metrics",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "kube-state-metrics"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 8080,
+            "targetPort": 8080
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "kubelet-metrics",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "kubelet-metrics"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "kubelet-metrics",
+              "role": "monitoring"
+            },
+            "annotations": {
+              "phase-f/config-sha256": "e6aa531b147617eafc45b9163236e4569e7949652eb2a14d5b70981756ae3c88"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "kubelet-metrics",
+            "automountServiceAccountToken": true,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "kubelet-metrics",
+                "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+                "command": [
+                  "python",
+                  "-B",
+                  "/app/metrics_proxy.py"
+                ],
+                "ports": [
+                  {
+                    "containerPort": 9399
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "NODE_IP",
+                    "value": "172.25.0.2"
+                  },
+                  {
+                    "name": "NODE_NAME",
+                    "value": "mobility-lab-control-plane"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "scripts",
+                    "mountPath": "/app",
+                    "readOnly": true
+                  },
+                  {
+                    "name": "cert",
+                    "mountPath": "/certs",
+                    "readOnly": true
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "24Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "96Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "scripts",
+                "configMap": {
+                  "name": "phase-f-gateways"
+                }
+              },
+              {
+                "name": "cert",
+                "configMap": {
+                  "name": "phase-f-kubelet-ca"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "kubelet-metrics",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "kubelet-metrics"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 9399,
+            "targetPort": 9399
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "egress-proxy",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "egress-proxy"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "egress-proxy",
+              "role": "monitoring"
+            },
+            "annotations": {
+              "phase-f/config-sha256": "d5caff823a66e472d232c31c2b6de00e40f39374a3e5c47082eb2985772e941e"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "egress-proxy",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "egress-proxy",
+                "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+                "command": [
+                  "python",
+                  "-B",
+                  "/app/egress_proxy.py"
+                ],
+                "ports": [
+                  {
+                    "containerPort": 3128
+                  }
+                ],
+                "env": [],
+                "volumeMounts": [
+                  {
+                    "name": "scripts",
+                    "mountPath": "/app",
+                    "readOnly": true
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "24Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "96Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "scripts",
+                "configMap": {
+                  "name": "phase-f-gateways"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "egress-proxy",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "egress-proxy"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 3128,
+            "targetPort": 3128
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "alloy-k8s",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "alloy-k8s"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "alloy-k8s",
+              "role": "monitoring"
+            },
+            "annotations": {
+              "phase-f/config-sha256": "a623f6b3c902a0cfcd3203eb177b6d8ba3f18c0acde83224be90013e3fbbd070"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "alloy-k8s",
+            "automountServiceAccountToken": true,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 473,
+              "runAsGroup": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              },
+              "fsGroup": 0
+            },
+            "containers": [
+              {
+                "name": "alloy-k8s",
+                "image": "grafana/alloy:v1.12.2",
+                "command": [
+                  "alloy",
+                  "run",
+                  "--server.http.listen-addr=0.0.0.0:12345",
+                  "--storage.path=/var/lib/alloy",
+                  "/etc/alloy/config.alloy"
+                ],
+                "ports": [
+                  {
+                    "containerPort": 12345
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "LOKI_URL",
+                    "value": "http://host.docker.internal:3100/loki/api/v1/push"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "config",
+                    "mountPath": "/etc/alloy",
+                    "readOnly": true
+                  },
+                  {
+                    "name": "state",
+                    "mountPath": "/var/lib/alloy"
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "24Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "160Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "config",
+                "configMap": {
+                  "name": "phase-f-alloy"
+                }
+              },
+              {
+                "name": "state",
+                "emptyDir": {
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "alloy-k8s",
+        "namespace": "mobility-monitoring",
+        "labels": {
+          "phase-f": "lab"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "alloy-k8s"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 12345,
+            "targetPort": 12345
+          }
+        ]
+      }
+    }
+  ]
+}

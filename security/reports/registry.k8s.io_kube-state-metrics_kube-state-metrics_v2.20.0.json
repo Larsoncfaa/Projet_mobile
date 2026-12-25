@@ -1,0 +1,471 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0 (debian 13.6)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": []
+    },
+    {
+      "Target": "kube-state-metrics",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "GHSA-gcjh-h69q-9w9g",
+          "PkgName": "github.com/google/cel-go",
+          "InstalledVersion": "v0.26.0",
+          "FixedVersion": "0.29.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "cel-go: JSON Private Fields Exposed via NativeTypes and ParseStructTag",
+          "PrimaryURL": "https://github.com/advisories/GHSA-gcjh-h69q-9w9g"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-37236",
+          "PkgName": "github.com/grpc-ecosystem/grpc-gateway/v2",
+          "InstalledVersion": "v2.27.7",
+          "FixedVersion": "2.29.0",
+          "Status": "fixed",
+          "Severity": "CRITICAL",
+          "Title": "github.com/grpc-ecosystem/grpc-gateway: github.com/grpc-ecosystem/grpc-gateway/v2: grpc-gateway: Access control bypass via X-HTTP-Method-Override header",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-37236"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-81870",
+          "PkgName": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+          "InstalledVersion": "v1.40.0",
+          "FixedVersion": "1.45.0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "github.com/open-telemetry/opentelemetry-go: OpenTelemetry-Go: Information disclosure via exporter configuration logging",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-81870"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-81870",
+          "PkgName": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "InstalledVersion": "v1.40.0",
+          "FixedVersion": "1.45.0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "github.com/open-telemetry/opentelemetry-go: OpenTelemetry-Go: Information disclosure via exporter configuration logging",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-81870"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-128085",
+          "PkgName": "go.opentelemetry.io/otel/sdk",
+          "InstalledVersion": "v1.43.0",
+          "FixedVersion": "1.47.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "go.opentelemetry.io/otel/sdk: go.opentelemetry.io/otel/sdk/log: go.opentelemetry.io/otel/trace: OpenTelemetry-Go: Denial of Service via attribute truncation bypass using Unicode replacement characters",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-128085"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-81870",
+          "PkgName": "go.opentelemetry.io/otel/sdk",
+          "InstalledVersion": "v1.43.0",
+          "FixedVersion": "1.45.0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "github.com/open-telemetry/opentelemetry-go: OpenTelemetry-Go: Information disclosure via exporter configuration logging",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-81870"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-128085",
+          "PkgName": "go.opentelemetry.io/otel/trace",
+          "InstalledVersion": "v1.43.0",
+          "FixedVersion": "1.47.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "go.opentelemetry.io/otel/sdk: go.opentelemetry.io/otel/sdk/log: go.opentelemetry.io/otel/trace: OpenTelemetry-Go: Denial of Service via attribute truncation bypass using Unicode replacement characters",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-128085"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56854",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.55.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Authentication bypass due to unenforced source-address restrictions",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56854"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56855",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.56.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Denial of Service via crafted messages",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56855"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78662",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.56.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Denial of Service via channel request flooding",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78662"
+        },
+        {
+          "VulnerabilityID": "GO-2026-5932",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.58.1-0.20261009181718-2f1f834330b2",
+          "Status": "fixed",
+          "Severity": "UNKNOWN",
+          "Title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78661",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.62.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/net/html: golang.org/x/net/html: Denial of Service via crafted HTML input",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78661"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78669",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78659",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78660",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78663",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: golang: flow control limit bypass via double refund in HTTP/2 server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97032",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: net/http: Denial of Service via concurrent HPACK encoder modification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97045",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.62.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/net/html: golang.org/x/net/html: Cross-Site Scripting via improper namespace handling during HTML rendering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97045"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56851",
+          "PkgName": "golang.org/x/text",
+          "InstalledVersion": "v0.40.0",
+          "FixedVersion": "0.41.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/text: golang.org/x/text: Denial of Service via out-of-bounds slice error in Nickname profile",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56851"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84304",
+          "PkgName": "google.golang.org/grpc",
+          "InstalledVersion": "v1.79.3",
+          "FixedVersion": "1.83.1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "google.golang.org/grpc: gRPC-Go: Denial of Service via HTTP/2 DATA Frame Fragmentation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84304"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84445",
+          "PkgName": "google.golang.org/grpc",
+          "InstalledVersion": "v1.79.3",
+          "FixedVersion": "1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "google.golang.org/grpc: gRPC-Go: Denial of Service via malformed RPC requests",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84445"
+        },
+        {
+          "VulnerabilityID": "GHSA-hrxh-6v49-42gf",
+          "PkgName": "google.golang.org/grpc",
+          "InstalledVersion": "v1.79.3",
+          "FixedVersion": "1.82.1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "gRPC-Go: xDS RBAC and HTTP/2 Vulnerabilities",
+          "PrimaryURL": "https://github.com/advisories/GHSA-hrxh-6v49-42gf"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84303",
+          "PkgName": "google.golang.org/grpc",
+          "InstalledVersion": "v1.79.3",
+          "FixedVersion": "1.83.1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "github.com/grpc/grpc-go: gRPC-Go: RBAC policy bypass and validation evasion via mixed-case header matching",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84303"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-111943",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.10, 1.27.3",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-111943"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78667",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78667"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78669",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97031",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "crypto/tls: golang: crypto/tls: Denial of Service via multiple ECH outer extension references",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97031"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97048",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97049",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "A Content-Disposition header containing a small field and/or file name ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97053",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56866",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang: Cross-user response poisoning via desynchronized HTTP CONNECT connections",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56866"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78659",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78660",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78663",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: golang: flow control limit bypass via double refund in HTTP/2 server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94439",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: net/http: HTTP request smuggling via improper handling of HTTP/1 CONNECT responses",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94439"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94440",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/textproto: mime/multipart: golang: golang: Denial of Service via memory limit bypass in multipart form parsing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94440"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94448",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "html/template: golang: golang: cross-site scripting via consecutive expressions in JavaScript template literals",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94448"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97030",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "html/template: golang: html/template: Cross-site scripting via improper escaping of yield keyword",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97030"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97032",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: net/http: Denial of Service via concurrent HPACK encoder modification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97054",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.11, 1.27.4",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: net/http: Denial of Service via race condition when handling oversized HTTP/1 requests",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97054"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56857",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.26.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "os: golang: golang: Directory traversal via Windows junction handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56857"
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "target": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+}

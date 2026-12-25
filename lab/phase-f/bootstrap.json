@@ -1,0 +1,161 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "phase-f-minio-bootstrap",
+    "namespace": "mobility",
+    "labels": {
+      "phase-f": "lab"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "ttlSecondsAfterFinished": 86400,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "minio-bootstrap",
+          "role": "bootstrap",
+          "access-minio": "true"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "bootstrap",
+        "automountServiceAccountToken": false,
+        "restartPolicy": "Never",
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "bootstrap",
+            "image": "netvark/mc@sha256:e3f00efe7528001269aec430d74809b57123d8f280afaa8a31d5cc95000c8803",
+            "command": [
+              "/bin/sh",
+              "-ec",
+              "set -eu\nmc alias set lab http://minio:9000 \"$MINIO_ROOT_USER\" \"$MINIO_ROOT_PASSWORD\" >/dev/null\nmc mb --ignore-existing lab/raw >/dev/null\nfor identity in ingest reader jupyter; do\n mc admin policy create lab \"phase-f-$identity\" \"/policies/$identity.json\" >/dev/null\ndone\nmc admin user add lab \"$INGEST_USER\" \"$INGEST_PASSWORD\" >/dev/null\nmc admin policy attach lab phase-f-ingest --user \"$INGEST_USER\" >/dev/null\nmc admin user add lab \"$READER_USER\" \"$READER_PASSWORD\" >/dev/null\nmc admin policy attach lab phase-f-reader --user \"$READER_USER\" >/dev/null\nmc admin user add lab \"$JUPYTER_USER\" \"$JUPYTER_PASSWORD\" >/dev/null\nmc admin policy attach lab phase-f-jupyter --user \"$JUPYTER_USER\" >/dev/null\nprintf 'INFO phase-f MinIO least-privilege identities ready\\n'\n"
+            ],
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "minio-root"
+                }
+              }
+            ],
+            "env": [
+              {
+                "name": "INGEST_USER",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-ingest",
+                    "key": "MINIO_ACCESS_KEY"
+                  }
+                }
+              },
+              {
+                "name": "INGEST_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-ingest",
+                    "key": "MINIO_SECRET_KEY"
+                  }
+                }
+              },
+              {
+                "name": "READER_USER",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-reader",
+                    "key": "MINIO_ACCESS_KEY"
+                  }
+                }
+              },
+              {
+                "name": "READER_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-reader",
+                    "key": "MINIO_SECRET_KEY"
+                  }
+                }
+              },
+              {
+                "name": "JUPYTER_USER",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-jupyter",
+                    "key": "MINIO_ACCESS_KEY"
+                  }
+                }
+              },
+              {
+                "name": "JUPYTER_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "minio-jupyter",
+                    "key": "MINIO_SECRET_KEY"
+                  }
+                }
+              },
+              {
+                "name": "MC_CONFIG_DIR",
+                "value": "/tmp/mc"
+              },
+              {
+                "name": "GOMEMLIMIT",
+                "value": "128MiB"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "policies",
+                "mountPath": "/policies",
+                "readOnly": true
+              },
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "10m",
+                "memory": "32Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "384Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "policies",
+            "configMap": {
+              "name": "phase-f-s3-policies"
+            }
+          },
+          {
+            "name": "tmp",
+            "emptyDir": {
+              "sizeLimit": "16Mi"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "annotations": {
+      "unsupported.operator.tigera.io/ignore": "true"
+    }
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "volumes": [
+          {"name": "sys-kernel-security", "$patch": "delete"}
+        ],
+        "containers": [
+          {
+            "name": "calico-node",
+            "volumeMounts": [
+              {"mountPath": "/sys/kernel/security", "$patch": "delete"}
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

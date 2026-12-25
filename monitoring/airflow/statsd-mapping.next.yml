@@ -1,0 +1,20 @@
+mappings:
+  - match: "airflow.mobility.task_runtime.*.*"
+    name: airflow_task_verified_duration_seconds
+    help: Actual successful DockerOperator execution span, including ingest, in seconds.
+    labels:
+      dag_id: "$1"
+      task_id: "$2"
+    observer_type: histogram
+    histogram_options:
+      buckets: [0.1, 0.5, 1, 5, 10, 30, 60, 300, 900, 3600]
+  - match: "airflow.dag.*.*.duration"
+    name: airflow_task_duration_seconds
+    labels:
+      dag_id: "$1"
+      task_id: "$2"
+    observer_type: histogram
+  - match: ".+"
+    match_type: regex
+    name: airflow_unmapped_metric
+    action: drop

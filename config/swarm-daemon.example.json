@@ -1,0 +1,11 @@
+{
+  "insecure-registries": [
+    "mobility-registry:5000"
+  ],
+  "default-address-pools": [
+    {
+      "base": "10.241.0.0/16",
+      "size": 24
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+global:
+  scrape_timeout: 10s
+  max_connections: 1
+  max_idle_connections: 1
+
+target:
+  name: mobility_postgres
+  data_source_name: "postgres://$POSTGRES_EXPORTER_USER:$POSTGRES_EXPORTER_PASSWORD@postgres:5432/mobility?sslmode=disable"
+  collectors: [mobility_quality]
+  enable_ping: true
+
+collectors:
+  - collector_name: mobility_quality
+    metrics:
+      - metric_name: mobility_quality_rows_received
+        type: gauge
+        help: Rows received by the latest successful mobility pipeline load.
+        values: [rows_received]
+        query_ref: mobility_quality_snapshot
+      - metric_name: mobility_quality_rows_accepted
+        type: gauge
+        help: Rows accepted by the latest successful mobility pipeline load.
+        values: [rows_accepted]
+        query_ref: mobility_quality_snapshot
+      - metric_name: mobility_quality_rows_rejected
+        type: gauge
+        help: Rows rejected by the latest successful mobility pipeline load.
+        values: [rows_rejected]
+        query_ref: mobility_quality_snapshot
+      - metric_name: mobility_quality_rejection_ratio
+        type: gauge
+        help: Rejected row fraction for the latest successful mobility pipeline load, from 0 to 1.
+        values: [rejection_ratio]
+        query_ref: mobility_quality_snapshot
+      - metric_name: mobility_last_success_timestamp_seconds
+        type: gauge
+        help: Unix timestamp of the latest successful mobility pipeline load; zero means no load exists.
+        values: [last_success_timestamp_seconds]
+        query_ref: mobility_quality_snapshot
+    queries:
+      - query_name: mobility_quality_snapshot
+        query: |
+          SELECT
+            q.rows_received::double precision AS rows_received,
+            q.rows_accepted::double precision AS rows_accepted,
+            q.rows_rejected::double precision AS rows_rejected,
+            q.rejection_rate::double precision / 100 AS rejection_ratio,
+            COALESCE(EXTRACT(EPOCH FROM q.loaded_at), 0)::double precision
+              AS last_success_timestamp_seconds
+          FROM (SELECT 1) AS seed
+          LEFT JOIN LATERAL (
+            SELECT rows_received, rows_accepted, rows_rejected, rejection_rate, loaded_at
+            FROM mobility.quality
+            ORDER BY loaded_at DESC
+            LIMIT 1
+          ) AS q ON true;

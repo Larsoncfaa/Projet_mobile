@@ -1,0 +1,21 @@
+groups:
+  - name: mobility-kubernetes
+    rules:
+      - alert: KubernetesJobFailed
+        expr: kube_job_failed{namespace="mobility",condition="true",cluster="mobility-lab"} == 1
+        for: 30s
+        labels:
+          severity: warning
+          project: mobility
+          environment: lab
+        annotations:
+          summary: "Job Kubernetes échoué : {{ $labels.job_name }}"
+      - alert: KubernetesCollectorUnavailable
+        expr: (up{job=~"kubernetes-state|kubernetes-cadvisor|kubernetes-resource|kubernetes-alloy"} == 0) or absent(up{job="kubernetes-state"}) or absent(up{job="kubernetes-cadvisor"}) or absent(up{job="kubernetes-resource"}) or absent(up{job="kubernetes-alloy"})
+        for: 2m
+        labels:
+          severity: warning
+          project: mobility
+          environment: lab
+        annotations:
+          summary: "Collecteur du laboratoire Kubernetes indisponible ou absent."

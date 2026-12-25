@@ -1,0 +1,84 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "mobility-schema-migration-v1",
+    "namespace": "mobility",
+    "labels": {
+      "phase-f": "migration"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 180,
+    "template": {
+      "metadata": {
+        "labels": {
+          "role": "migration",
+          "app": "schema-migration"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "migration",
+        "automountServiceAccountToken": false,
+        "restartPolicy": "Never",
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "migrate",
+            "image": "mobility-phase-f-runtime:sql-v1",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-m",
+              "mobility.migrate"
+            ],
+            "env": [
+              {
+                "name": "MOBILITY_GRANT_LAB_ROLES",
+                "value": "true"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "app-config"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "db-migrator"
+                }
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "limits": {
+                "cpu": "200m",
+                "memory": "96Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

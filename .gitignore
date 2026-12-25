@@ -8,3 +8,16 @@ data/
 results/
 backups/
 secrets/
+.grafana-diagnostic/
+.security-work/
+
+.kind-lab/
+
+.tools/
+
+*.kubeconfig
+
+kind-debug/
+
+.phase-f/
+.foundation-work/

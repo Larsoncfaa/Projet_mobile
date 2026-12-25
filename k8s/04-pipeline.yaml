@@ -14,7 +14,7 @@ spec:
           securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
           initContainers:
             - name: ingest
-              image: registry.local:5000/mobility-ingest:1.0.0
+              image: mobility-registry:5000/mobility-ingest:1.1.1
               envFrom: &env
                 - configMapRef: {name: app-config}
                 - secretRef: {name: db-secret}
@@ -25,14 +25,14 @@ spec:
               volumeMounts: &tmp
                 - {name: tmp, mountPath: /tmp/mobility}
             - name: clean
-              image: registry.local:5000/mobility-clean:1.0.0
+              image: mobility-registry:5000/mobility-clean:1.1.1
               envFrom: *env
               resources:
                 requests: {cpu: 250m, memory: 512Mi}
                 limits: {cpu: "2", memory: 2Gi}
               volumeMounts: *tmp
             - name: aggregate-blue
-              image: registry.local:5000/mobility-aggregate:1.0.0
+              image: mobility-registry:5000/mobility-aggregate:1.1.1
               envFrom: *env
               env: [{name: AGG_SCHEMA, value: blue}]
               resources:
@@ -41,7 +41,7 @@ spec:
               volumeMounts: *tmp
           containers:
             - name: aggregate-green
-              image: registry.local:5000/mobility-aggregate:1.0.0
+              image: mobility-registry:5000/mobility-aggregate:1.1.1
               envFrom: *env
               env: [{name: AGG_SCHEMA, value: green}]
               resources:
@@ -68,7 +68,7 @@ spec:
           securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
           containers:
             - name: train
-              image: registry.local:5000/mobility-train:1.0.0
+              image: mobility-registry:5000/mobility-train:1.1.1
               envFrom:
                 - configMapRef: {name: app-config}
                 - secretRef: {name: db-secret}

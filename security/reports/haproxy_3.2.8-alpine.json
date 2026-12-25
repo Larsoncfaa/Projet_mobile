@@ -1,0 +1,1566 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "haproxy:3.2.8-alpine",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "haproxy:3.2.8-alpine (alpine 3.22.2)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r21",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r22",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-58251",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "In netstat in BusyBox through 1.37.0, local users can launch of networ ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r23",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-46394",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "In tar in BusyBox through 1.37.0, a TAR archive can have filenames hid ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r21",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r22",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-58251",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "In netstat in BusyBox through 1.37.0, local users can launch of networ ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r23",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-46394",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "In tar in BusyBox through 1.37.0, a TAR archive can have filenames hid ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-31789",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "CRITICAL",
+          "Title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15467",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Remote code execution or Denial of Service via oversized Initialization Vector in CMS parsing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15467"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69421",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via malformed PKCS#12 file processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69421"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-14456",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded memory growth in QUIC server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14456"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28387",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Arbitrary code execution due to use-after-free in DANE TLSA authentication",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28387"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28388",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in delta CRL processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28388"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28389",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service vulnerability in CMS processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28389"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28390",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in CMS EnvelopedData processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28390"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45447",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-11187",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Arbitrary code execution or denial of service through crafted PKCS#12 file",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-11187"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69419",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Arbitrary code execution due to out-of-bounds write in PKCS#12 processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69419"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107496",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121482",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-18798",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: QUIC server may trigger double free when processing INITIAL packet",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18798"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-2673",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL TLS 1.3 server may choose unexpected key agreement group",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-2673"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-31790",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Information Disclosure from Uninitialized Memory via Invalid RSA Public Key",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31790"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34182",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: CMS AuthEnvelopedData Processing May Accept Forged Messages",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34182"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34183",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: Unbounded Memory Growth in the QUIC PATH_CHALLENGE Handler",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34183"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42764",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: NULL pointer dereference in QUIC server initial packet handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42764"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45445",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: AES-OCB IV Ignored on EVP_Cipher() Path",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45445"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63072",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: heap buffer overflow in CMS key unwrapping",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63072"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63076",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: invalid pointer dereference in CMP server via crafted protectionAlg",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63076"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84786",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95691",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95692",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15468",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference in QUIC protocol handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15468"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15469",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Data integrity bypass in `openssl dgst` command due to silent truncation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15469"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-66199",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to excessive memory allocation in TLS 1.3 certificate compression",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66199"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-68160",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to out-of-bounds write in BIO filter",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-68160"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69418",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Information disclosure and data tampering via specific low-level OCB encryption/decryption calls",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69418"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69420",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via malformed TimeStamp Response",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69420"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107493",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-120666",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-14457",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: RPK server signature algorithm selection can dereference a missing certificate",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14457"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-22795",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to type confusion in PKCS#12 file processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22795"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-22796",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via type confusion in PKCS#7 signature verification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22796"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34180",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Heap buffer over-read in ASN.1 decoding can lead to denial of service or information disclosure.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34180"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34181",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: PKCS#12 Files with PBMAC1 Are Accepted with Short HMAC Keys",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34181"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42766",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Possible NULL Dereference in Password-Based CMS Decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42766"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42767",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: NULL Pointer Dereference in CRMF EncryptedValue Decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42767"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42768",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Multi-RecipientInfo Bleichenbacher Oracle in CMS_decrypt() and PKCS7_decrypt()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42768"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42769",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Trust-Anchor Substitution via cert/issuer Typo in CMP rootCaKeyUpdate",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42769"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42770",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: FFC-DH Peer Validation Uses Attacker-Supplied q",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42770"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45446",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Incorrect Tag Processing for Empty Messages in AES-GCM-SIV and AES-SIV modes",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45446"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54874",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: excessive memory use buffering DTLS records for a future epoch",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54874"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63073",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: untrusted sender DN used as format string in CMP response validation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63073"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63074",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: CMP indefinite cache growth of ExtraCerts",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63074"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63075",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: QUIC ACK-only packet retention can cause memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63075"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-7383",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Heap buffer overflow due to signed integer overflow in Unicode output sizing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7383"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-75803",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: AEAD forgeries possible with empty ciphertext in EVP_Cipher()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-75803"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84785",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88822",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88823",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9076",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to heap out-of-bounds read in CMS password-based decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9076"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-31789",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "CRITICAL",
+          "Title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15467",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Remote code execution or Denial of Service via oversized Initialization Vector in CMS parsing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15467"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69421",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via malformed PKCS#12 file processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69421"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-14456",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded memory growth in QUIC server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14456"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28387",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Arbitrary code execution due to use-after-free in DANE TLSA authentication",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28387"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28388",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in delta CRL processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28388"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28389",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service vulnerability in CMS processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28389"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-28390",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in CMS EnvelopedData processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28390"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45447",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-11187",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Arbitrary code execution or denial of service through crafted PKCS#12 file",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-11187"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69419",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Arbitrary code execution due to out-of-bounds write in PKCS#12 processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69419"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107496",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121482",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-18798",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: QUIC server may trigger double free when processing INITIAL packet",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18798"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-2673",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL TLS 1.3 server may choose unexpected key agreement group",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-2673"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-31790",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.6-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Information Disclosure from Uninitialized Memory via Invalid RSA Public Key",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31790"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34182",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: CMS AuthEnvelopedData Processing May Accept Forged Messages",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34182"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34183",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: Unbounded Memory Growth in the QUIC PATH_CHALLENGE Handler",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34183"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42764",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: NULL pointer dereference in QUIC server initial packet handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42764"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45445",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: AES-OCB IV Ignored on EVP_Cipher() Path",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45445"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63072",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: heap buffer overflow in CMS key unwrapping",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63072"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63076",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: invalid pointer dereference in CMP server via crafted protectionAlg",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63076"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84786",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95691",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95692",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15468",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference in QUIC protocol handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15468"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-15469",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Data integrity bypass in `openssl dgst` command due to silent truncation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15469"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-66199",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to excessive memory allocation in TLS 1.3 certificate compression",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66199"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-68160",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to out-of-bounds write in BIO filter",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-68160"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69418",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Information disclosure and data tampering via specific low-level OCB encryption/decryption calls",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69418"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69420",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via malformed TimeStamp Response",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69420"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107493",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-120666",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-14457",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: RPK server signature algorithm selection can dereference a missing certificate",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14457"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-22795",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to type confusion in PKCS#12 file processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22795"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-22796",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.5-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via type confusion in PKCS#7 signature verification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22796"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34180",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Heap buffer over-read in ASN.1 decoding can lead to denial of service or information disclosure.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34180"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-34181",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: PKCS#12 Files with PBMAC1 Are Accepted with Short HMAC Keys",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34181"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42766",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Possible NULL Dereference in Password-Based CMS Decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42766"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42767",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: NULL Pointer Dereference in CRMF EncryptedValue Decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42767"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42768",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Multi-RecipientInfo Bleichenbacher Oracle in CMS_decrypt() and PKCS7_decrypt()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42768"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42769",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Trust-Anchor Substitution via cert/issuer Typo in CMP rootCaKeyUpdate",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42769"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-42770",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: FFC-DH Peer Validation Uses Attacker-Supplied q",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42770"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45446",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: Incorrect Tag Processing for Empty Messages in AES-GCM-SIV and AES-SIV modes",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45446"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54874",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: excessive memory use buffering DTLS records for a future epoch",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54874"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63073",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: untrusted sender DN used as format string in CMP response validation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63073"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63074",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: CMP indefinite cache growth of ExtraCerts",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63074"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63075",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: QUIC ACK-only packet retention can cause memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63075"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-7383",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Heap buffer overflow due to signed integer overflow in Unicode output sizing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7383"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-75803",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: AEAD forgeries possible with empty ciphertext in EVP_Cipher()",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-75803"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84785",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88822",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88823",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9076",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.4-r0",
+          "FixedVersion": "3.5.7-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service due to heap out-of-bounds read in CMS password-based decryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9076"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107891",
+          "PkgName": "musl",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r13",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "musl: musl: Arbitrary code execution via integer overflow in regcomp",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107891"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-40200",
+          "PkgName": "musl",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r12",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "musl: musl libc: Arbitrary code execution and denial of service via stack-based memory corruption in qsort",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40200"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-6042",
+          "PkgName": "musl",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r11",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "musl libc: GB18030 4-byte Decoder: musl libc: Denial of Service via inefficient algorithmic complexity in iconv",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6042"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107891",
+          "PkgName": "musl-utils",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r13",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "musl: musl: Arbitrary code execution via integer overflow in regcomp",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107891"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-40200",
+          "PkgName": "musl-utils",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r12",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "musl: musl libc: Arbitrary code execution and denial of service via stack-based memory corruption in qsort",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40200"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-6042",
+          "PkgName": "musl-utils",
+          "InstalledVersion": "1.2.5-r10",
+          "FixedVersion": "1.2.5-r11",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "musl libc: GB18030 4-byte Decoder: musl libc: Denial of Service via inefficient algorithmic complexity in iconv",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6042"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-103111",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "pcre2: pcre2: Out-of-bounds write via crafted regular expression",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-103111"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86145",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "pcre2: PCRE2: Out-of-bounds write allows arbitrary code execution via crafted regular expressions",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86145"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89157",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "pcre2: PCRE2: Out-of-bounds write via large pattern input",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89157"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89161",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "pcre2: PCRE2: Memory corruption vulnerability in pcre2_jit_match",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89161"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89156",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "PCRE2: PCRE2: Out-of-bounds read via invalid UTF data during JIT fallback",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89156"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89158",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "PCRE2: PCRE2: Out-of-bounds write via integer overflow on 32-bit platforms",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89158"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89160",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "pcre2: PCRE2: Denial of Service via out-of-bounds read during invalid UTF matching",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89160"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-89162",
+          "PkgName": "pcre2",
+          "InstalledVersion": "10.46-r0",
+          "FixedVersion": "10.46-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "pcre2: PCRE2: Information disclosure via pcre2_serialize_encode",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89162"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56123",
+          "PkgName": "socat",
+          "InstalledVersion": "1.8.0.3-r1",
+          "FixedVersion": "1.8.1.2-r0",
+          "Status": "fixed",
+          "Severity": "CRITICAL",
+          "Title": "socat: Socat: Heap-based buffer overflow allows arbitrary code execution via malicious SOCKS5 proxy server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56123"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r21",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r22",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-58251",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "In netstat in BusyBox through 1.37.0, local users can launch of networ ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r23",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-46394",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r20",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "In tar in BusyBox through 1.37.0, a TAR archive can have filenames hid ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r19",
+          "FixedVersion": "1.37.0-r24",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-22184",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.1-r2",
+          "FixedVersion": "1.3.2-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "zlib: zlib: Arbitrary code execution via buffer overflow in untgz utility",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22184"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-85091",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.1-r2",
+          "FixedVersion": "1.3.2-r1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-27171",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.1-r2",
+          "FixedVersion": "1.3.2-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "zlib: zlib: Denial of Service via infinite loop in CRC32 combine functions",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27171"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-4738",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.1-r2",
+          "FixedVersion": "1.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "Improper Restriction of Operations within the Bounds of a Memory Buffe ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4738"
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "target": "haproxy:3.2.8-alpine"
+}

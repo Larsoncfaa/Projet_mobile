@@ -1,0 +1,11 @@
+{
+  "registry": "registry:2.8.3",
+  "host_endpoint": "localhost:5001",
+  "node_endpoint": "mobility-registry:5000",
+  "persistent_volume": "mobility_registry_data",
+  "host_bound_to_loopback": true,
+  "kind_hosts_configured": true,
+  "future_swarm_nodes_created": false,
+  "tls": false,
+  "scope": "Single-machine isolated kind/future dind lab only; remote machines require TLS/auth and routing before use"
+}

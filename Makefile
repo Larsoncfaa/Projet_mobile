@@ -1,26 +1,27 @@
-IMAGE_TAG ?= 1.0.0
+COMPOSE = docker compose --env-file .env --env-file config/release.env
+IMAGE_TAG ?= 1.1.1
 BACKUP_DIR ?=
 
 .PHONY: build push up down pipeline backup restore verify swarm-init swarm-deploy swarm-rm clean
 
 build:
-	docker compose --profile pipeline build
+	$(COMPOSE) --profile pipeline build
 
 push:
 	./scripts/build_and_push.sh
 
 up:
-	docker compose up -d --build
+	$(COMPOSE) up -d
 
 down:
-	docker compose down --remove-orphans
+	$(COMPOSE) down --remove-orphans
 
 pipeline:
-	docker compose --profile pipeline run --rm ingest
-	docker compose --profile pipeline run --rm clean
-	docker compose --profile pipeline run --rm aggregate-blue
-	docker compose --profile pipeline run --rm aggregate-green
-	docker compose --profile pipeline run --rm train
+	$(COMPOSE) --profile pipeline run --rm ingest
+	$(COMPOSE) --profile pipeline run --rm clean
+	$(COMPOSE) --profile pipeline run --rm aggregate-blue
+	$(COMPOSE) --profile pipeline run --rm aggregate-green
+	$(COMPOSE) --profile pipeline run --rm train
 
 backup:
 	./scripts/backup.sh
@@ -30,7 +31,7 @@ restore:
 	./scripts/restore.sh "$(BACKUP_DIR)"
 
 verify:
-	docker compose exec -T postgres sh -ec 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -f /dev/stdin' < role1-mobilite/sql/verify.sql
+	$(COMPOSE) exec -T postgres sh -ec 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -f /dev/stdin' < role1-mobilite/sql/verify.sql
 
 swarm-init:
 	./swarm/init_cluster.sh
@@ -42,4 +43,18 @@ swarm-rm:
 	docker stack rm mobility
 
 clean:
-	docker compose down --remove-orphans
+	$(COMPOSE) down --remove-orphans
+
+.PHONY: registry test foundations-test k8s-validate
+registry:
+	.venv/Scripts/python.exe scripts/setup_registry.py
+
+test:
+	.venv/Scripts/python.exe scripts/validate_foundations.py
+
+foundations-test:
+	.venv/Scripts/python.exe scripts/test_foundations.py
+	.venv/Scripts/python.exe scripts/test_airflow_foundations.py
+
+k8s-validate:
+	kubectl --kubeconfig .kind-lab/mobility-lab.kubeconfig apply --dry-run=server -k lab/phase-f

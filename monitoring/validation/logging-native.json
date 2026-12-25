@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-25T01:26:45.833054+00:00",
+  "checks": [
+    {
+      "name": "loki",
+      "exit_code": 0
+    },
+    {
+      "name": "alloy",
+      "exit_code": 0
+    },
+    {
+      "name": "proxy-python",
+      "exit_code": 0
+    }
+  ],
+  "images": [
+    {
+      "image": "grafana/loki:3.6.3",
+      "available": true,
+      "id": "sha256:cd6e176883a90c21755f0315688668991634143423f75bdedfef41441b0fdc3c",
+      "repo_digests": [
+        "grafana/loki@sha256:cd6e176883a90c21755f0315688668991634143423f75bdedfef41441b0fdc3c"
+      ]
+    },
+    {
+      "image": "grafana/alloy:v1.12.2",
+      "available": true,
+      "id": "sha256:f94b1c82957accb77cd11385fd5e3600758ef1b1ab79557c97319ad28590735a",
+      "repo_digests": [
+        "grafana/alloy@sha256:f94b1c82957accb77cd11385fd5e3600758ef1b1ab79557c97319ad28590735a"
+      ]
+    },
+    {
+      "image": "aquasec/trivy:0.68.2",
+      "available": true,
+      "id": "sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7",
+      "repo_digests": [
+        "aquasec/trivy@sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7"
+      ]
+    },
+    {
+      "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "available": true,
+      "id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "repo_digests": [
+        "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+      ]
+    }
+  ],
+  "success": true
+}

@@ -1,0 +1,1280 @@
+{
+  "timestamp_utc": "2026-12-25T11:13:08.400222+00:00",
+  "overlay_inventory": [
+    {
+      "kind": "Namespace",
+      "name": "mobility",
+      "namespace": null,
+      "labels": {
+        "kubernetes.io/metadata.name": "mobility"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Namespace",
+      "name": "mobility-monitoring",
+      "namespace": null,
+      "labels": {
+        "environment": "lab",
+        "kubernetes.io/metadata.name": "mobility-monitoring",
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "alloy-k8s",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "default",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "egress-proxy",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "kube-state-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "kubelet-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "bootstrap",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "dashboard",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "default",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "jupyter",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "migration",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "pipeline",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "train",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "untrusted",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Role",
+      "name": "phase-f-logs",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Role",
+      "name": "phase-f-state",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ClusterRole",
+      "name": "phase-f-node-metrics",
+      "namespace": null,
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "RoleBinding",
+      "name": "phase-f-logs",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "RoleBinding",
+      "name": "phase-f-state",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ClusterRoleBinding",
+      "name": "phase-f-node-metrics",
+      "namespace": null,
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ConfigMap",
+      "name": "app-config",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ConfigMap",
+      "name": "db-init",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ConfigMap",
+      "name": "phase-f-s3-policies",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "dashboard",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "name": "minio-data",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "name": "train-results",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "dashboard",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "dashboard",
+      "images": [
+        "registry.local:5000/mobility-dashboard:1.0.0"
+      ],
+      "secretRefs": [
+        "db-dashboard"
+      ],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "minio",
+      "images": [
+        "netvark/minio:20260213"
+      ],
+      "secretRefs": [
+        "minio-root"
+      ],
+      "suspend": null
+    },
+    {
+      "kind": "StatefulSet",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "postgres",
+      "images": [
+        "postgres:16-alpine"
+      ],
+      "secretRefs": [
+        "db-secret"
+      ],
+      "suspend": null
+    },
+    {
+      "kind": "CronJob",
+      "name": "pipeline-daily",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "pipeline",
+      "images": [
+        "mobility-phase-f-runtime:sql-v1",
+        "mobility-phase-f-runtime:sql-v1",
+        "mobility-phase-f-runtime:sql-v1",
+        "mobility-phase-f-runtime:sql-v1",
+        "mobility-phase-f-runtime:sql-v1"
+      ],
+      "secretRefs": [
+        "db-pipeline",
+        "minio-ingest",
+        "minio-reader"
+      ],
+      "suspend": true
+    },
+    {
+      "kind": "CronJob",
+      "name": "train-weekly",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "train",
+      "images": [
+        "mobility-phase-f-runtime:sql-v1",
+        "mobility-phase-f-runtime:sql-v1"
+      ],
+      "secretRefs": [
+        "db-train"
+      ],
+      "suspend": true
+    },
+    {
+      "kind": "Job",
+      "name": "mobility-schema-migration-v1",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "migration"
+      },
+      "serviceAccount": "migration",
+      "images": [
+        "mobility-phase-f-runtime:sql-v1"
+      ],
+      "secretRefs": [
+        "db-migrator"
+      ],
+      "suspend": false
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "api-discovery",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "default-deny",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "dns",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "egress-proxy-input",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "egress-proxy-public-https",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "kubelet-scrape",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "loki-write",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "monitoring-internal",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "monitoring-probes",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "default-deny",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "dns",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "minio-clients",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "minio-ingress",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "pipeline-tlc-proxy",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "postgres-clients",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "postgres-ingress",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    }
+  ],
+  "live_inventory": [
+    {
+      "kind": "Deployment",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "minio",
+      "images": [
+        "netvark/minio:20260213"
+      ],
+      "secretRefs": [
+        "minio-root"
+      ],
+      "suspend": null
+    },
+    {
+      "kind": "StatefulSet",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": "postgres",
+      "images": [
+        "postgres:16-alpine"
+      ],
+      "secretRefs": [
+        "db-secret"
+      ],
+      "suspend": null
+    },
+    {
+      "kind": "Job",
+      "name": "mobility-schema-migration-v1",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "migration"
+      },
+      "serviceAccount": "migration",
+      "images": [
+        "mobility-phase-f-runtime:sql-v1"
+      ],
+      "secretRefs": [
+        "db-migrator"
+      ],
+      "suspend": false
+    },
+    {
+      "kind": "Job",
+      "name": "mobility-schema-migration-v1-repeat",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "migration"
+      },
+      "serviceAccount": "migration",
+      "images": [
+        "mobility-phase-f-runtime:sql-v1"
+      ],
+      "secretRefs": [
+        "db-migrator"
+      ],
+      "suspend": false
+    },
+    {
+      "kind": "Job",
+      "name": "phase-f-cpu-1798195270",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "proof"
+      },
+      "serviceAccount": "pipeline",
+      "images": [
+        "registry.local:5000/mobility-ingest:1.0.0"
+      ],
+      "secretRefs": [],
+      "suspend": false
+    },
+    {
+      "kind": "Job",
+      "name": "phase-f-cpu-1798196741",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "proof"
+      },
+      "serviceAccount": "pipeline",
+      "images": [
+        "registry.local:5000/mobility-ingest:1.0.0"
+      ],
+      "secretRefs": [],
+      "suspend": false
+    },
+    {
+      "kind": "Job",
+      "name": "phase-f-minio-bootstrap",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": "bootstrap",
+      "images": [
+        "netvark/mc@sha256:e3f00efe7528001269aec430d74809b57123d8f280afaa8a31d5cc95000c8803"
+      ],
+      "secretRefs": [
+        "minio-root"
+      ],
+      "suspend": false
+    },
+    {
+      "kind": "Service",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "name": "data-postgres-0",
+      "namespace": "mobility",
+      "labels": {
+        "app": "postgres"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "name": "minio-data",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "bootstrap",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "dashboard",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "default",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "jupyter",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "migration",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "minio",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "pipeline",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "postgres",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "train",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "untrusted",
+      "namespace": "mobility",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "default-deny",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "dns",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "minio-clients",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "minio-ingress",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "pipeline-tlc-proxy",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "postgres-clients",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "postgres-ingress",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Role",
+      "name": "phase-f-logs",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Role",
+      "name": "phase-f-state",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "RoleBinding",
+      "name": "phase-f-logs",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "RoleBinding",
+      "name": "phase-f-state",
+      "namespace": "mobility",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "alloy-k8s",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": "alloy-k8s",
+      "images": [
+        "grafana/alloy:v1.12.2"
+      ],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "egress-proxy",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": "egress-proxy",
+      "images": [
+        "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+      ],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "kube-state-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": "kube-state-metrics",
+      "images": [
+        "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+      ],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Deployment",
+      "name": "kubelet-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": "kubelet-metrics",
+      "images": [
+        "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+      ],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "alloy-k8s",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "egress-proxy",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "kube-state-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "Service",
+      "name": "kubelet-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "alloy-k8s",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "default",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "egress-proxy",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "kube-state-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "kubelet-metrics",
+      "namespace": "mobility-monitoring",
+      "labels": {
+        "phase-f": "lab"
+      },
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "api-discovery",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "default-deny",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "dns",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "egress-proxy-input",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "egress-proxy-public-https",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "kubelet-scrape",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "loki-write",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "monitoring-internal",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    },
+    {
+      "kind": "NetworkPolicy",
+      "name": "monitoring-probes",
+      "namespace": "mobility-monitoring",
+      "labels": {},
+      "serviceAccount": null,
+      "images": [],
+      "secretRefs": [],
+      "suspend": null
+    }
+  ],
+  "business_images": [
+    {
+      "image": "registry.local:5000/mobility-ingest:1.0.0",
+      "present_in_cluster": true,
+      "image_id": "sha256:cbe7d9c302959bf7faf51a82f92e66c5c210a13987a2b9d709c2d4d322b3b626"
+    },
+    {
+      "image": "registry.local:5000/mobility-clean:1.0.0",
+      "present_in_cluster": true,
+      "image_id": "sha256:ade29b6e9c5387fd71421a6fd6785016bd4c775de55dd10822d22cfab5a427fe"
+    },
+    {
+      "image": "registry.local:5000/mobility-aggregate:1.0.0",
+      "present_in_cluster": true,
+      "image_id": "sha256:ceef0d97f92b3dfb5627dd9a50a20f77b900eada356c24bd94cba373a1cbda58"
+    },
+    {
+      "image": "registry.local:5000/mobility-train:1.0.0",
+      "present_in_cluster": true,
+      "image_id": "sha256:1440b665c1a548a2b46d0a7e8bbc5cdadc4c9c2aa2dbebf39a87090c67da08b5"
+    },
+    {
+      "image": "registry.local:5000/mobility-dashboard:1.0.0",
+      "present_in_cluster": true,
+      "image_id": "sha256:60f3830f88ebee0a73f75c9081e90f7fd5ae0cbd45b96a6b8d6cabc6f87b4b1e"
+    }
+  ],
+  "secret_names_types": [
+    "db-dashboard    Opaque",
+    "db-migrator     Opaque",
+    "db-pipeline     Opaque",
+    "db-secret       Opaque",
+    "db-train        Opaque",
+    "minio-ingest    Opaque",
+    "minio-jupyter   Opaque",
+    "minio-reader    Opaque",
+    "minio-root      Opaque"
+  ],
+  "exam_document_found": false,
+  "requirements_source": "User phase F request"
+}

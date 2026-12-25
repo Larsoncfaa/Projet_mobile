@@ -71,7 +71,7 @@ def run():
     if MODE == "local":
         return [local_month(m) for m in MONTHS]
     with db() as conn:
-        init_db(conn)
+        require_schema(conn)
         conn.commit()
         results = []
         for m in MONTHS:

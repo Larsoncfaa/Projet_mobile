@@ -1,0 +1,57 @@
+# Supplemental Compose checks
+
+- LOW aggregate-blue COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM aggregate-blue COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW aggregate-green COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM aggregate-green COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW airflow-init COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM airflow-init COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW airflow-postgres COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM airflow-postgres COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW airflow-scheduler COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM airflow-scheduler COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH airflow-scheduler COMPOSE-DOCKER-SOCKET: Docker socket access; read-only mount does not enforce read-only API.
+- LOW airflow-sql-exporter COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM airflow-sql-exporter COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW airflow-webserver COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM airflow-webserver COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH airflow-webserver COMPOSE-DOCKER-SOCKET: Docker socket access; read-only mount does not enforce read-only API.
+- HIGH airflow-webserver COMPOSE-PUBLIC-PORT: Port bound on all host interfaces; restrict exposure or require authentication/TLS.
+- LOW alertmanager COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM alertmanager COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH alloy-storage-init COMPOSE-ROOT: Explicit root user; review scope and isolate privileges.
+- CRITICAL cadvisor COMPOSE-PRIVILEGED: Privileged container; isolate host and review necessity.
+- LOW cadvisor COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM cadvisor COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH cadvisor COMPOSE-HOST-ROOT: Host filesystem mounted; privileged host observation requires isolation.
+- LOW clean COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM clean COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW dashboard COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM dashboard COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH dashboard COMPOSE-PUBLIC-PORT: Port bound on all host interfaces; restrict exposure or require authentication/TLS.
+- HIGH docker-log-proxy COMPOSE-DOCKER-SOCKET: Docker socket access; read-only mount does not enforce read-only API.
+- LOW grafana COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM grafana COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW ingest COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM ingest COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW jupyter COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM jupyter COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH jupyter COMPOSE-PUBLIC-PORT: Port bound on all host interfaces; restrict exposure or require authentication/TLS.
+- LOW loki COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- LOW minio COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM minio COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- HIGH minio COMPOSE-PUBLIC-PORT: Port bound on all host interfaces; restrict exposure or require authentication/TLS.
+- HIGH minio COMPOSE-PUBLIC-PORT: Port bound on all host interfaces; restrict exposure or require authentication/TLS.
+- LOW minio-init COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM minio-init COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- MEDIUM minio-init COMPOSE-IMAGE-TAG: Floating or missing image tag; pin a reviewed tag and digest.
+- LOW postgres COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM postgres COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW prometheus COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM prometheus COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW sql-exporter COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM sql-exporter COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW statsd-exporter COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM statsd-exporter COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.
+- LOW train COMPOSE-WRITABLE-ROOT: Writable root filesystem; consider read_only and scoped tmpfs.
+- MEDIUM train COMPOSE-CAPABILITIES: Default Linux capabilities retained; reduce where compatible.

@@ -1,0 +1,27 @@
+{
+  "release": "1.1.1",
+  "fixture": "Synthetic 2 zones, 3 months hourly grid plus 3 invalid rows; no NYC file downloaded",
+  "first": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "rejected": 3,
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7",
+    "blue_hash": "6c1c867621213632ab3f84f3c0ce6df1"
+  },
+  "second": {
+    "clean": 4320,
+    "blue": 4320,
+    "green": 4320,
+    "forecasts": 336,
+    "rejected": 3,
+    "forecast_hash": "e76df0ad879e0b29eb0385416e6703a7",
+    "blue_hash": "6c1c867621213632ab3f84f3c0ce6df1"
+  },
+  "idempotent": true,
+  "runtime_roles_without_ddl": true,
+  "dashboard_write_denied": true,
+  "migration_before_business": true,
+  "success": true
+}

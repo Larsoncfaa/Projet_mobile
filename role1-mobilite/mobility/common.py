@@ -8,6 +8,7 @@ from pathlib import Path
 from contextlib import contextmanager
 from tempfile import TemporaryDirectory
 import pandas as pd
+from .schema import require_schema
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"),
                     format="%(asctime)s %(levelname)s %(message)s")
@@ -76,8 +77,8 @@ def db():
                            user=os.environ["POSTGRES_USER"], password=os.environ["POSTGRES_PASSWORD"])
 
 def init_db(conn):
-    # Execute DDL only on first deployment or when schema is missing.
-    conn.execute((Path(__file__).resolve().parents[1] / "sql" / "init.sql").read_text(encoding="utf-8"))
+    """Compatibility alias: readiness only. Migrations are an explicit operation."""
+    require_schema(conn)
 
 @contextmanager
 def raw_file(name):

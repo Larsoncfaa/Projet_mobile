@@ -1,0 +1,51 @@
+﻿logging { level = "warn" }
+discovery.kubernetes "mobility" {
+  role = "pod"
+  namespaces { names = ["mobility"] }
+}
+discovery.relabel "logs" {
+  targets = discovery.kubernetes.mobility.targets
+  rule { source_labels = ["__meta_kubernetes_namespace"]
+    target_label = "namespace"
+  }
+  rule { source_labels = ["__meta_kubernetes_pod_container_name"]
+    target_label = "container"
+  }
+  rule { source_labels = ["__meta_kubernetes_pod_label_role"]
+    target_label = "service"
+  }
+  rule { source_labels = ["__meta_kubernetes_pod_label_app"]
+    regex = "(.+)"
+    target_label = "service"
+  }
+  rule { target_label = "project"
+    replacement = "mobility-k8s"
+  }
+  rule { target_label = "environment"
+    replacement = "lab"
+  }
+}
+loki.source.kubernetes "mobility" {
+  targets = discovery.relabel.logs.output
+  forward_to = [loki.process.safe.receiver]
+}
+loki.process "safe" {
+  stage.drop {
+    expression = "(?i)(password|passwd|secret([_-]?key)?|token|authorization|access[_-]?key|api[_-]?key)[\\\"']?\\s*[:=]"
+    drop_counter_reason = "credential_key"
+  }
+  stage.drop {
+    expression = "://[^/\\s:@]+:[^/@\\s]+@|-----BEGIN .*PRIVATE KEY-----"
+    drop_counter_reason = "credential_material"
+  }
+  stage.regex { expression = "(?i)\\b(?P<level>trace|debug|info|warn|warning|error|critical|fatal)\\b" }
+  stage.template { source = "level"
+    template = "{{ ToLower .Value }}"
+  }
+  stage.labels { values = {level = ""} }
+  stage.label_keep { values = ["namespace", "container", "service", "project", "environment", "level"] }
+  forward_to = [loki.write.existing.receiver]
+}
+loki.write "existing" {
+  endpoint { url = sys.env("LOKI_URL") }
+}

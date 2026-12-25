@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-25T02:25:14.981165+00:00",
+  "success": true,
+  "checks": {
+    "baseline_allowed": true,
+    "coredns_service_resolution": true,
+    "external_dns_resolution": true,
+    "policy_denied": true,
+    "unselected_control_still_allowed": true,
+    "communication_restored": true
+  },
+  "test_namespace": "mobility-np-check-692284a8",
+  "denial_attempts": [
+    {
+      "target_allowed": false,
+      "control_allowed": true
+    },
+    {
+      "target_allowed": false,
+      "control_allowed": true
+    },
+    {
+      "target_allowed": false,
+      "control_allowed": true
+    }
+  ],
+  "namespace_deleted": true
+}

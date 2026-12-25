@@ -48,11 +48,11 @@ if aggregates.empty:
     st.info("No aggregated trips yet. Run the pipeline first.")
 else:
     st.subheader("Most recent hourly indicators")
-    st.dataframe(aggregates, use_container_width=True)
+    st.dataframe(aggregates, width="stretch")
     st.metric("Trips in displayed rows", f"{int(aggregates.trip_count.sum()):,}")
 
 st.subheader("Forecasts")
 if forecasts.empty:
     st.info("No forecasts have been produced yet.")
 else:
-    st.dataframe(forecasts, use_container_width=True)
+    st.dataframe(forecasts, width="stretch")

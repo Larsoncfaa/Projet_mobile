@@ -1,0 +1,62 @@
+global:
+  scrape_timeout: 10s
+  max_connections: 1
+  max_idle_connections: 1
+
+target:
+  name: airflow_metadata
+  data_source_name: "postgres://$AIRFLOW_METRICS_DB_USER:$AIRFLOW_METRICS_DB_PASSWORD@airflow-postgres:5432/airflow?sslmode=disable"
+  collectors: [airflow_dag_runs]
+  enable_ping: true
+
+collectors:
+  - collector_name: airflow_dag_runs
+    metrics:
+      - metric_name: airflow_dag_runs_successful
+        type: gauge
+        help: Successful retained DAG runs for mobility_q1_pipeline.
+        values: [successful_runs]
+        query_ref: dag_run_snapshot
+      - metric_name: airflow_dag_runs_failed
+        type: gauge
+        help: Failed retained DAG runs for mobility_q1_pipeline.
+        values: [failed_runs]
+        query_ref: dag_run_snapshot
+      - metric_name: airflow_last_dag_run_state
+        type: gauge
+        help: One-hot state of the latest mobility_q1_pipeline DAG run; none means no run exists.
+        key_labels: [state]
+        values: [state_value]
+        query_ref: dag_run_snapshot
+      - metric_name: airflow_last_dag_run_timestamp_seconds
+        type: gauge
+        help: Unix timestamp associated with the latest mobility_q1_pipeline DAG run; zero means no run exists.
+        values: [last_run_timestamp_seconds]
+        query_ref: dag_run_snapshot
+    queries:
+      - query_name: dag_run_snapshot
+        query: |
+          WITH runs AS (
+            SELECT id, state, start_date, end_date, queued_at, execution_date
+            FROM dag_run
+            WHERE dag_id = 'mobility_q1_pipeline'
+          ), counts AS (
+            SELECT
+              COUNT(*) FILTER (WHERE state = 'success')::double precision AS successful_runs,
+              COUNT(*) FILTER (WHERE state = 'failed')::double precision AS failed_runs
+            FROM runs
+          ), latest AS (
+            SELECT state, COALESCE(end_date, start_date, queued_at, execution_date) AS run_timestamp
+            FROM runs
+            ORDER BY id DESC
+            LIMIT 1
+          )
+          SELECT
+            counts.successful_runs,
+            counts.failed_runs,
+            COALESCE(latest.state, 'none')::text AS state,
+            1::double precision AS state_value,
+            COALESCE(EXTRACT(EPOCH FROM latest.run_timestamp), 0)::double precision
+              AS last_run_timestamp_seconds
+          FROM counts
+          LEFT JOIN latest ON true;

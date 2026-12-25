@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+- /etc/prometheus/rules/*.yml
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager:9093
+scrape_configs:
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - localhost:9090
+- job_name: mobility-sql-exporter
+  scrape_interval: 30s
+  static_configs:
+  - targets:
+    - sql-exporter:9399
+- job_name: airflow-statsd-exporter
+  scrape_interval: 15s
+  static_configs:
+  - targets:
+    - statsd-exporter:9102
+- job_name: airflow-sql-exporter
+  scrape_interval: 30s
+  static_configs:
+  - targets:
+    - airflow-sql-exporter:9399
+- job_name: cadvisor
+  scrape_interval: 5s
+  static_configs:
+  - targets:
+    - cadvisor:8080
+- job_name: kubernetes-state
+  metrics_path: /metrics/state
+  static_configs:
+  - targets:
+    - host.docker.internal:19341
+    labels:
+      cluster: mobility-lab
+- job_name: kubernetes-cadvisor
+  metrics_path: /metrics/cadvisor
+  static_configs:
+  - targets:
+    - host.docker.internal:19341
+    labels:
+      cluster: mobility-lab
+- job_name: kubernetes-resource
+  metrics_path: /metrics/resource
+  static_configs:
+  - targets:
+    - host.docker.internal:19341
+    labels:
+      cluster: mobility-lab
+- job_name: kubernetes-alloy
+  metrics_path: /metrics/alloy
+  static_configs:
+  - targets:
+    - host.docker.internal:19341
+    labels:
+      cluster: mobility-lab

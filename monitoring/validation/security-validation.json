@@ -1,0 +1,12 @@
+{
+  "future_ci_gate_rejects_findings": true,
+  "scanner_exit_code": 1,
+  "reports_json_valid": true,
+  "no_secret_or_snippet_fields": true,
+  "scanned_image_references": 23,
+  "inventory_references": 25,
+  "secrets_findings": 0,
+  "tracked_files": 52,
+  "trivy_misconfigurations": 75,
+  "compose_supplemental_findings": 55
+}

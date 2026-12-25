@@ -1,0 +1,912 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "ghcr.io/google/cadvisor:0.61.1",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "ghcr.io/google/cadvisor:0.61.1 (alpine 3.23.8)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r31",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r32",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r31",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r32",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-137717",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "krb5: krb5: Denial of Service via KDC stack exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137717"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-144713",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "krb5: krb5: Unauthorized access via improper auth_to_local principal matching",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144713"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-131917",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "krb5: krb5: Denial of Service via password-change service ping-pong loop",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131917"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-131918",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "krb5: krb5: Unauthorized ticket parameter modification via skipped authenticator checksum validation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-131918"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-138338",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "krb5: krb5: Account lockout bypass via multiple PA-DATA elements",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-138338"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-144714",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "krb5: krb5: Denial of service via excessive memory consumption during cross-realm principal lookup",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144714"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-144716",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "krb5: krb5: Information disclosure via principal impersonation in iprop service",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144716"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-155441",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.3-r0",
+          "FixedVersion": "1.22.5-r0",
+          "Status": "fixed",
+          "Severity": "UNKNOWN",
+          "Title": "In MIT krb5 (aka Kerberos 5) 1.22.4, an authenticated attacker ca ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-155441"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107496",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121482",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84786",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95691",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95692",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107493",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-120666",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84785",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88822",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88823",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107496",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121482",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84786",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95691",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95692",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107493",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-120666",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84785",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88822",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88823",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r1",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r31",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r32",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r30",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-4738",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.2-r1",
+          "FixedVersion": "1.4-r0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "Improper Restriction of Operations within the Bounds of a Memory Buffe ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4738"
+        }
+      ]
+    },
+    {
+      "Target": "usr/bin/cadvisor",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-116591",
+          "PkgName": "github.com/klauspost/compress",
+          "InstalledVersion": "v1.18.0",
+          "FixedVersion": "1.20.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "github.com/klauspost/compress/zstd: klauspost/compress: Denial of Service via crafted zstd compressed input",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-116591"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-63209",
+          "PkgName": "github.com/klauspost/compress",
+          "InstalledVersion": "v1.18.0",
+          "FixedVersion": "1.18.7",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "github.com/klauspost/compress: klauspost/compress: Denial of Service via integer overflow in dictionary processing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63209"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-128085",
+          "PkgName": "go.opentelemetry.io/otel/trace",
+          "InstalledVersion": "v1.44.0",
+          "FixedVersion": "1.47.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "go.opentelemetry.io/otel/sdk: go.opentelemetry.io/otel/sdk/log: go.opentelemetry.io/otel/trace: OpenTelemetry-Go: Denial of Service via attribute truncation bypass using Unicode replacement characters",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-128085"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56854",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.55.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Authentication bypass due to unenforced source-address restrictions",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56854"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56855",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.56.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Denial of Service via crafted messages",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56855"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78662",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.56.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/crypto/ssh: golang.org/x/crypto/ssh: Denial of Service via channel request flooding",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78662"
+        },
+        {
+          "VulnerabilityID": "GO-2026-5932",
+          "PkgName": "golang.org/x/crypto",
+          "InstalledVersion": "v0.54.0",
+          "FixedVersion": "0.58.1-0.20261009181718-2f1f834330b2",
+          "Status": "fixed",
+          "Severity": "UNKNOWN",
+          "Title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78661",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.62.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/net/html: golang.org/x/net/html: Denial of Service via crafted HTML input",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78661"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78669",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78659",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78660",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78663",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: golang: flow control limit bypass via double refund in HTTP/2 server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97032",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.60.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: net/http: Denial of Service via concurrent HPACK encoder modification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97045",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.62.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "golang.org/x/net/html: golang.org/x/net/html: Cross-Site Scripting via improper namespace handling during HTML rendering",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97045"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "PkgName": "golang.org/x/net",
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56851",
+          "PkgName": "golang.org/x/text",
+          "InstalledVersion": "v0.40.0",
+          "FixedVersion": "0.41.0",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "golang.org/x/text: golang.org/x/text: Denial of Service via out-of-bounds slice error in Nickname profile",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56851"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84445",
+          "PkgName": "google.golang.org/grpc",
+          "InstalledVersion": "v1.83.1",
+          "FixedVersion": "1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "google.golang.org/grpc: gRPC-Go: Denial of Service via malformed RPC requests",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84445"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-111943",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.10, 1.27.3",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-111943"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78667",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78667"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78669",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97031",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "crypto/tls: golang: crypto/tls: Denial of Service via multiple ECH outer extension references",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97031"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97048",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97049",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "A Content-Disposition header containing a small field and/or file name ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97053",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56866",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang: Cross-user response poisoning via desynchronized HTTP CONNECT connections",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56866"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78659",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78660",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78663",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: golang: flow control limit bypass via double refund in HTTP/2 server",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94439",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: net/http: HTTP request smuggling via improper handling of HTTP/1 CONNECT responses",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94439"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94440",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/textproto: mime/multipart: golang: golang: Denial of Service via memory limit bypass in multipart form parsing",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94440"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-94448",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "html/template: golang: golang: cross-site scripting via consecutive expressions in JavaScript template literals",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94448"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97030",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "html/template: golang: html/template: Cross-site scripting via improper escaping of yield keyword",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97030"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97032",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: net/http/internal/http2: golang: golang.org/x/net/http2: net/http: Denial of Service via concurrent HPACK encoder modification",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97054",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.11, 1.27.4",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "net/http: golang: net/http: Denial of Service via race condition when handling oversized HTTP/1 requests",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97054"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-56857",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.25.14",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Status": "fixed",
+          "Severity": "LOW",
+          "Title": "os: golang: golang: Directory traversal via Windows junction handling",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56857"
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "target": "ghcr.io/google/cadvisor:0.61.1"
+}

@@ -1,0 +1,25 @@
+apiVersion: 1
+# Preserve existing UIDs: Grafana 13 cannot update a datasource by a different UID.
+# Match existing sources by (orgId, name); generate an UID only on first creation.
+prune: false
+deleteDatasources: []
+
+datasources:
+  - name: Prometheus
+    orgId: 1
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      manageAlerts: true
+  - name: Alertmanager
+    orgId: 1
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: false
+    jsonData:
+      implementation: prometheus
+      handleGrafanaManagedAlerts: false
