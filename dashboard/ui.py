@@ -5,10 +5,9 @@ import streamlit as st
 
 CSS = """
 <style>
-@import url('data:text/css,');
 :root { --ink:#153748; --teal:#087f82; --muted:#718591; }
 .stApp { background:#f6f8fa; }
-.block-container { max-width:1480px; padding-top:2.1rem; padding-bottom:2rem; }
+.block-container { max-width:1480px; padding-top:4rem; padding-bottom:2rem; }
 [data-testid="stSidebar"] { background:#fff; border-right:1px solid #e3eaef; }
 [data-testid="stSidebar"] .block-container { padding-top:1.5rem; }
 [data-testid="stSidebar"] label { font-size:12px; font-weight:600; color:#48616f; }
@@ -27,9 +26,10 @@ h3 { font-size:1.15rem !important; }
 .pill { padding:5px 10px; border-radius:6px; background:#e9eff4; color:#486273; font-size:11px; font-weight:600; }
 .pill.green { background:#e0f2eb; color:#08735f; }
 .pill.amber { background:#fff0d6; color:#875619; }
-[data-testid="stMetric"] { background:white; border:1px solid #e4ebef; border-radius:12px; padding:20px 21px; box-shadow:0 3px 10px rgba(20,49,68,.025); }
+[data-testid="stMetric"] { background:white; border:1px solid #e4ebef; border-radius:12px; padding:clamp(10px,1.3vw,20px); box-shadow:0 3px 10px rgba(20,49,68,.025); }
 [data-testid="stMetricLabel"] { color:#70848e; font-size:12px; }
-[data-testid="stMetricValue"] { font-size:clamp(23px,2.3vw,33px); color:#153748; letter-spacing:-1px; font-weight:650; }
+[data-testid="stMetricValue"] { font-size:clamp(18px,1.7vw,30px); color:#153748; letter-spacing:-.6px; font-weight:650; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] *, [data-testid="stMetricLabel"] p { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
 [data-testid="stVerticalBlockBorderWrapper"] { border-radius:12px; }
 [data-testid="stRadio"] div[role="radiogroup"] { gap:4px; padding:4px 0 12px; border-bottom:1px solid #dfe7ec; margin-bottom:16px; }
 [data-testid="stRadio"] div[role="radiogroup"] label { padding:9px 13px; background:transparent; border-radius:7px; font-size:13px; }
@@ -44,7 +44,7 @@ h3 { font-size:1.15rem !important; }
 .footer { border-top:1px solid #e0e9ed; color:#82949e; font-size:11px; padding-top:17px; margin-top:32px; }
 [data-testid="stCaptionContainer"] { color:#79909b; }
 button[kind="secondary"] { border-radius:7px; }
-@media(max-width:800px) { .block-container {padding-top:1rem;} .hero h1{font-size:28px;} [data-testid="stMetric"]{padding:12px;} }
+@media(max-width:800px) { .block-container {padding-top:3.5rem;} .hero h1{font-size:28px;} [data-testid="stMetric"]{padding:12px;} }
 </style>
 """
 

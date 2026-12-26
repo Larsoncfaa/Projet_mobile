@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-25T21:40:52.949951+00:00",
+  "image_id": "sha256:9715579791ec8bfa3ba8b458ce693a8c83dd4972e225048d80afe24c74a4e3d8",
+  "tests_scan_preview_same_image": true,
+  "source_hashes": {
+    "app.py": "2f9abb9b28a2010d0ae43d4ff201fdaa74dd596115cd73ff0c78306a91fc0245",
+    "data_access.py": "dbf9b6cb0f76d8b3be8a8b77c7034415e97651b33c18c5396dfd46951c97b735",
+    "visuals.py": "9e5ade4271fa6b254394ebb376e058e400fc24a8cfed9d0b67342cf6b3df7e93",
+    "ui.py": "d20a5c8a550a8fad7fe70c12825cc1c499e300c54cef06ebde726c6405980e11",
+    "requirements.txt": "8b3e110edcc289a54e113b3344cab8676df44104d32d47a31e005d663461f42c",
+    ".streamlit/config.toml": "4bf8d24ec2b8b37bd04e4a9e0dfb9ba1e130cb601df8b99bd0cfcc2caa7bc724",
+    "assets/taxi_zones.geojson": "8e7c20c6abc39723aa6d69fc6ece21d446edb5c5886a11e67263fb50bd970ad1",
+    "assets/provenance.json": "0040fc6f7afa64c588f37cf085bdeffaef2638c27e583d0d069fa95dd31057cf"
+  },
+  "host_http_health": {
+    "status": 200,
+    "body": "ok"
+  },
+  "functional_validation": true,
+  "security_accepted": false,
+  "security_reservation": "55 HIGH occurrences, including 2 with an available fix",
+  "automatic_production_deployment": false,
+  "kubernetes_deployment": false,
+  "visual_check_interrupted_by_user": true
+}

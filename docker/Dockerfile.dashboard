@@ -11,13 +11,17 @@ RUN groupadd --gid 10001 appuser && useradd --uid 10001 --gid 10001 --create-hom
     && mkdir -p /tmp/mobility \
     && chown -R appuser:appuser /tmp/mobility /opt/dashboard
 COPY --from=builder /wheels /wheels
-RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels streamlit pandas "psycopg[binary]" pillow==13.0.0 \
+COPY dashboard/requirements.txt ./requirements.txt
+RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt \
     && rm -rf /wheels
 COPY --chown=appuser:appuser dashboard/app.py ./app.py
+COPY --chown=appuser:appuser dashboard/data_access.py dashboard/visuals.py dashboard/ui.py ./
+COPY --chown=appuser:appuser dashboard/assets ./assets
+COPY --chown=appuser:appuser dashboard/.streamlit ./.streamlit
 COPY --chown=appuser:appuser docker/mobility-entrypoint.sh /usr/local/bin/mobility-entrypoint
 RUN chmod 0555 /usr/local/bin/mobility-entrypoint
 USER appuser
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD ["python", "-c", "import pathlib; assert pathlib.Path('app.py').is_file(); import streamlit"]
+    CMD ["python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).status == 200"]
 ENTRYPOINT ["/usr/local/bin/mobility-entrypoint"]
 CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]

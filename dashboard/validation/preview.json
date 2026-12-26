@@ -1,0 +1,7 @@
+{
+  "url": "http://localhost:18513",
+  "image_id": "sha256:9715579791ec8bfa3ba8b458ce693a8c83dd4972e225048d80afe24c74a4e3d8",
+  "health": "healthy",
+  "endpoint": "/_stcore/health",
+  "isolated_restored_database": true
+}

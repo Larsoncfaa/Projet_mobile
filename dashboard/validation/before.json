@@ -1,0 +1,10 @@
+{
+  "services": {
+    "mobility-dashboard-1": {
+      "id": "a3170e7c3cf1d00d1456fca5ce85665a62290b6a0cc97575dfe56dfd7cb75958",
+      "image": "sha256:07d29512625f7f889308ef813990b5b23cc23f594f33668ffd2145e596ff17a9",
+      "started": "2026-12-25T15:59:18.881672987Z"
+    }
+  },
+  "dashboard_1_2": "sha256:b5f98280aa6e82f19af9c33b71966e1d73290530fb15fde001411da410fe2f0f"
+}

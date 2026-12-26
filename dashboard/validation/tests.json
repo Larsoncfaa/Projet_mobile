@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-25T21:40:13.249103+00:00",
+  "image": "localhost:5001/mobility-dashboard:1.3.0",
+  "image_id": "sha256:9715579791ec8bfa3ba8b458ce693a8c83dd4972e225048d80afe24c74a4e3d8",
+  "database_read_only": true,
+  "restored_test_volume": "mobility-restore-1798218100-cold-pgdata",
+  "warehouse_before": {
+    "clean_rows": 10628641,
+    "blue_rows": 315546,
+    "green_rows": 315546,
+    "blue_trips": 10628641,
+    "green_trips": 10628641,
+    "forecast_rows": 44520,
+    "quality_rows": 3
+  },
+  "warehouse_after": {
+    "clean_rows": 10628641,
+    "blue_rows": 315546,
+    "green_rows": 315546,
+    "blue_trips": 10628641,
+    "green_trips": 10628641,
+    "forecast_rows": 44520,
+    "quality_rows": 3
+  },
+  "production_services_unchanged": {
+    "mobility-dashboard-1": true
+  },
+  "dashboard_1_2_unchanged": true,
+  "unit_tests": 7,
+  "failure_states": [
+    "database_unavailable",
+    "unsupported_schema"
+  ],
+  "render_checks": [
+    "complete_history_10628641",
+    "blue:Temporalité",
+    "blue:Territoires",
+    "blue:Prévisions",
+    "blue:Modèle & qualité",
+    "blue:Vue d’ensemble",
+    "green:Temporalité",
+    "green:Territoires",
+    "green:Prévisions",
+    "green:Modèle & qualité",
+    "green:Vue d’ensemble",
+    "filters_match_independent_sql",
+    "empty_filter_state",
+    "single_zone_forecast_168_hours"
+  ],
+  "success": true
+}

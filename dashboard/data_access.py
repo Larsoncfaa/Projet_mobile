@@ -88,6 +88,36 @@ def load_tips(start, end, zone_ids, weekdays, hours):
              list(zone_ids), list(weekdays), hours[0], hours[1])))
 
 
+@st.cache_data(ttl=300, show_spinner=False, max_entries=1)
+def complete_tip_months():
+    """Pipeline quality proves all accepted tips are present, with matching Green provenance."""
+    with connect() as connection:
+        return {pd.Timestamp(row[0]).strftime("%Y-%m") for row in connection.execute("""SELECT q.source_month
+            FROM mobility.quality q JOIN mobility.aggregate_runs a USING(source_month)
+            WHERE a.target_schema='green' AND a.source_sha256=q.source_sha256
+            AND a.trip_count=q.rows_accepted AND q.reasons ? 'invalid_tips_set_null'
+            AND (q.reasons->>'invalid_tips_set_null')::bigint=0""")}
+
+
+def tips_from_complete_aggregates(history, filtered, quality, complete_months):
+    """Use the Green hourly metric only where its denominator is provably trip_count.
+
+    Otherwise return None so the caller uses actual SUM/COUNT of non-NULL tips.
+    """
+    months = set(filtered.hour.dt.strftime("%Y-%m"))
+    if not months or not months.issubset(complete_months):
+        return None
+    if filtered.avg_tip_amount.isna().any():
+        return None
+    history_counts = history.groupby(history.hour.dt.strftime("%Y-%m")).trip_count.sum()
+    quality_counts = quality.set_index(quality.source_month.dt.strftime("%Y-%m")).rows_accepted
+    if any(month not in quality_counts or history_counts.get(month) != quality_counts[month] for month in months):
+        return None
+    result = filtered.assign(tip_sum=filtered.avg_tip_amount * filtered.trip_count,
+                             tip_n=filtered.trip_count).groupby("zone_id", as_index=False)[["tip_sum", "tip_n"]].sum()
+    return result
+
+
 def select_rows(data, start=None, end=None, zone_ids=None, weekdays=None, hours=(0, 23)):
     mask = pd.Series(True, index=data.index)
     if start is not None:

@@ -1,0 +1,101 @@
+﻿{
+    "utc":  "2026-12-25T22:09:36.2097177Z",
+    "targets":  12,
+    "files":  79,
+    "removed_bytes":  12959781,
+    "items":  [
+                  {
+                      "path":  ".pytest_cache",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  5,
+                      "bytes":  585,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "airflow/dags/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  1,
+                      "bytes":  8903,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "airflow/dags_next/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  1,
+                      "bytes":  1365,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "dashboard/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  5,
+                      "bytes":  81243,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "monitoring/docker-log-proxy/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  1,
+                      "bytes":  11488,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "role1-mobilite/.pytest_cache",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  4,
+                      "bytes":  853,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "role1-mobilite/mobility/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  16,
+                      "bytes":  146082,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "role1-mobilite/tests/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  3,
+                      "bytes":  40863,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "role1-mobilite/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  1,
+                      "bytes":  1025,
+                      "removed":  true
+                  },
+                  {
+                      "path":  "scripts/__pycache__",
+                      "reason":  "Regenerable Python/test cache",
+                      "files":  40,
+                      "bytes":  392715,
+                      "removed":  true
+                  },
+                  {
+                      "path":  ".security-work/cache/fanal",
+                      "reason":  "Unused regenerable Trivy layer cache; vulnerability DBs retained",
+                      "files":  1,
+                      "bytes":  8388608,
+                      "removed":  true
+                  },
+                  {
+                      "path":  ".foundation-work/dashboard-redesign/taxi_zones_download.geojson",
+                      "reason":  "Byte-identical download; dashboard asset and provenance retained",
+                      "files":  1,
+                      "bytes":  3886051,
+                      "removed":  true
+                  }
+              ],
+    "preserved":  [
+                      "production data and volumes",
+                      "backups",
+                      "audit reports",
+                      "Python dependencies",
+                      "Kubernetes tools and credentials",
+                      "Trivy vulnerability DBs",
+                      "all tracked source files"
+                  ]
+}

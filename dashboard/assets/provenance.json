@@ -1,0 +1,18 @@
+{
+  "source": "NYC Open Data / NYC TLC ? NYC Taxi Zones",
+  "dataset_url": "https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/8meu-9t5y",
+  "download_url": "https://data.cityofnewyork.us/resource/8meu-9t5y.geojson?$limit=500",
+  "retrieved_utc": "2026-12-25T20:44:48.126999+00:00",
+  "sha256": "8e7c20c6abc39723aa6d69fc6ece21d446edb5c5886a11e67263fb50bd970ad1",
+  "features": 263,
+  "distinct_location_ids": 260,
+  "missing_warehouse_ids": [
+    57,
+    104,
+    105,
+    264,
+    265
+  ],
+  "notes": "Unmodified source. Multiple features share locationid 56 or 103; no inferred reassignment.",
+  "coordinates": "GeoJSON longitude / latitude WGS84"
+}

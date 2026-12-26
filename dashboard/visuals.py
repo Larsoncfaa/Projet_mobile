@@ -30,7 +30,7 @@ def timeline(data, value="trips", label="Courses", field="period"):
         alt.GradientStop(color="#f8fbfa", offset=1)], x1=0, y1=0, x2=0, y2=1)).encode(
         x=alt.X(field+":T", title=None), y=alt.Y(value+":Q", title=label, scale=alt.Scale(zero=True)),
         tooltip=[alt.Tooltip(field+":T", title="Date / heure", format="%d/%m/%Y %H:%M"),
-                 alt.Tooltip(value+":Q", title=label, format=",.0f")],
+                 alt.Tooltip(value+":Q", title=label, format=",.0f" if value == "trips" else ",.2f")],
     ).interactive()
     return finish(chart)
 
@@ -110,6 +110,6 @@ def map_deck(zones, metric="trips", tile_background=False):
     deck = pdk.Deck(layers=[layer], map_provider="carto" if tile_background else None,
         map_style="light" if tile_background else None,
         initial_view_state=pdk.ViewState(latitude=40.70, longitude=-73.98, zoom=9.3, pitch=0),
-        tooltip={"html": "<b>{name}</b><br/>{borough} · zone {locationid}<br/>{value_display}",
+        tooltip={"html": "<b>{properties.name}</b><br/>{properties.borough} · zone {properties.locationid}<br/>{properties.value_display}",
                  "style": {"backgroundColor": "#123546", "color": "white", "fontSize": "13px"}})
     return deck, len(mapped)
